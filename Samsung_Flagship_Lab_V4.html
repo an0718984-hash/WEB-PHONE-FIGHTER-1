@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b12">
+<title>Samsung Flagship Lab V3 — Gacha & Dungeon</title>
+<style>
+:root{--bg:#080b12;--card:#111722;--card2:#182231;--line:#293548;--text:#eef4ff;--muted:#93a4ba;--blue:#69b9ff;--cyan:#62e0ef;--green:#55d69a;--amber:#ffc46b;--red:#ff687d;--shell1:#f6f7fa;--shell2:#d8dde5;--shell3:#aeb8c7;--shellEdge:#8995a6;--shadow:0 18px 50px #0008}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#1d2a3e 0,#0a0e16 48%,#07090e 100%);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:14px 12px 32px}button,input{font:inherit}button{cursor:pointer}.app{width:min(1050px,100%);margin:auto;display:grid;gap:13px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 15px;background:#101722eF;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.brand{display:flex;align-items:center;gap:10px}.brand-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(145deg,#f8fafc,#9eabba);color:#111827;display:grid;place-items:center;font-weight:900;letter-spacing:-2px}.brand strong{display:block;letter-spacing:.08em;font-size:13px}.brand small{color:var(--muted);font-size:11px}.tabs{display:flex;gap:5px;flex-wrap:wrap}.tab{border:1px solid transparent;background:transparent;color:var(--muted);padding:8px 12px;border-radius:10px;font-weight:700}.tab.active{background:#21354b;color:#dff2ff;border-color:#41627f}.metrics{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px}.metrics b{color:var(--text);font-size:13px}.card{background:linear-gradient(145deg,#131c29,#0f151f);border:1px solid var(--line);border-radius:19px;padding:15px;box-shadow:var(--shadow)}.stage-head,.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}.status{display:flex;align-items:center;gap:8px;color:#dce9f8;font-weight:700}.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 14px currentColor}.dot.warn{background:var(--amber)}.dot.danger{background:var(--red)}.actions{display:flex;gap:7px;flex-wrap:wrap}.btn{border:1px solid #34465b;background:#1b2939;color:#eaf4ff;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:700}.btn:hover{border-color:var(--blue);filter:brightness(1.08)}.btn.primary{background:linear-gradient(135deg,#276da4,#24527e);border-color:#4b91c5}.btn.good{background:#16392f;border-color:#286c55;color:#aaf2d1}.btn.danger{background:#42212b;border-color:#8a3c4e;color:#ffc1cb}.btn:disabled{opacity:.45;cursor:not-allowed}.arena{height:420px;position:relative;overflow:hidden;border-radius:15px;border:1px solid #29384b;background:radial-gradient(ellipse at 50% 45%,#1b2a3d 0,#0b111b 60%,#080c13 100%);display:grid;place-items:center;isolation:isolate}.arena:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#b9d8ff0b 1px,transparent 1px),linear-gradient(90deg,#b9d8ff0b 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(transparent,#000 18%,#000 80%,transparent)}.spotlight{position:absolute;width:260px;height:390px;background:#8abfff0d;filter:blur(35px);border-radius:50%}.phone{position:relative;width:174px;height:350px;border-radius:31px;background:linear-gradient(135deg,var(--shell1),var(--shell2) 52%,var(--shell3));border:2px solid var(--shellEdge);box-shadow:0 25px 55px #000b,inset 0 0 0 2px #ffffff55;transition:transform .12s,opacity .2s;z-index:2;overflow:visible}.phone:before{content:"";position:absolute;right:-5px;top:95px;width:4px;height:56px;border-radius:0 4px 4px 0;background:var(--shellEdge)}.phone:after{content:"";position:absolute;left:-5px;top:75px;width:4px;height:39px;border-radius:4px 0 0 4px;background:var(--shellEdge)}.back{position:absolute;inset:0;border-radius:29px;overflow:hidden;background:linear-gradient(145deg,#ffffff2b,transparent 38%,#00000010)}.back-logo{position:absolute;left:0;right:0;top:57%;text-align:center;color:#394454;font-weight:800;letter-spacing:.2em;font-size:14px;text-shadow:0 1px #fff9}.camera-island{position:absolute;top:14px;left:13px;width:83px;height:112px;border-radius:21px;background:linear-gradient(145deg,#f9fbffb8,#aeb8c8a8);border:1px solid #ffffffa8;box-shadow:0 4px 12px #26364b55,inset 0 0 0 1px #ffffff88;padding:8px;display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.lens{border-radius:50%;width:31px;height:31px;background:radial-gradient(circle at 35% 30%,#8da3bd 0 8%,#182536 20%,#03070d 57%,#50617a 70%,#101722 78%);border:2px solid #6d7888;box-shadow:inset 0 0 5px #8cbaff}.flash{width:10px;height:10px;border-radius:50%;background:#fff3bd;box-shadow:0 0 7px #fff}.camera-island .flash{align-self:center;justify-self:center}.camera-label{position:absolute;top:132px;left:17px;color:#596575;font-size:6px;letter-spacing:.12em}.antenna{position:absolute;left:7px;right:7px;height:2px;background:#ffffff8a}.antenna.a{top:8px}.antenna.b{bottom:8px}.front{display:none;position:absolute;inset:0;border-radius:29px;background:#03060c;overflow:hidden;border:4px solid #252d39}.screen-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,#294a70 0,#101d31 42%,#05080e 80%)}.screen-ui{position:absolute;inset:24px 12px 15px;display:flex;flex-direction:column;justify-content:space-between;text-align:center}.screen-time{font-size:34px;font-weight:300;letter-spacing:-2px}.screen-date{font-size:9px;color:#b9cbe0}.screen-apps{display:flex;justify-content:center;gap:9px}.app-icon{width:24px;height:24px;border-radius:8px;background:linear-gradient(135deg,#8dcaff,#315d94)}.camera-hole{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;background:#000;border:1px solid #344052;z-index:3}.phone.front-view .back{display:none}.phone.front-view .front{display:block}.phone.front-view{background:#03060c}.heat{position:absolute;inset:0;border-radius:29px;background:radial-gradient(circle,#ff453c77,transparent 68%);opacity:0;pointer-events:none;z-index:5}.part{position:absolute;left:50%;top:50%;z-index:4;opacity:0;display:grid;place-items:center;color:white;font-size:9px;font-weight:800;text-shadow:0 1px 3px #000;transform:translate(-50%,-50%)}.part.show{opacity:1}.chip{width:46px;height:46px;background:linear-gradient(135deg,#33475f,#101a2a);border:2px solid #77c7ff;border-radius:8px}.battery{width:54px;height:80px;background:linear-gradient(135deg,#4b5e76,#1d2c40);border:2px solid #b8c9df;border-radius:8px}.camera-part{width:46px;height:46px;border-radius:12px;background:#111b2b;border:3px solid #8798ad}.glass{width:27px;height:39px;background:#b9d5edaa;border:1px solid white;clip-path:polygon(10% 0,100% 10%,80% 100%,0 80%)}#fx{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}.telemetry{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:11px}.tile{background:#182333;border:1px solid #2a3a4f;border-radius:12px;padding:10px}.tile small{display:block;color:var(--muted);font-size:11px}.tile b{font-size:19px}.panel{display:none;gap:13px}.panel.active{display:grid}.panel-title{font-size:17px;font-weight:800}.muted{color:var(--muted);font-size:12px}.control-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.control{background:#182333;border:1px solid #2a3a4f;border-radius:13px;padding:12px;display:grid;gap:8px}.control label{display:flex;justify-content:space-between;gap:8px;font-size:13px}.control label b{color:var(--cyan)}input[type=range]{width:100%;accent-color:#69b9ff}.presets{display:flex;gap:5px;flex-wrap:wrap}.preset{padding:5px 8px;border:1px solid #34465b;background:#111b29;color:#dceaff;border-radius:7px;font-size:11px}.game-buttons,.colors{display:flex;gap:7px;flex-wrap:wrap}.game-btn,.color-btn{padding:8px 11px;border:1px solid #34465b;background:#111b29;color:#dceaff;border-radius:9px;font-size:12px}.game-btn.active,.color-btn.active{border-color:var(--blue);background:#1c3851}.bar{height:12px;border-radius:20px;background:#273548;overflow:hidden}.bar>i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#52d79a,#ffcb70,#ff667e);transition:width .2s}.dungeon-hero{padding:15px;border-radius:14px;background:linear-gradient(120deg,#172a3d,#202038 65%,#3a2638);border:1px solid #43516c;display:grid;gap:9px}.dungeon-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dungeon-stat{padding:9px;background:#0b1320a8;border:1px solid #ffffff16;border-radius:10px}.dungeon-stat small{display:block;color:#aebbd0;font-size:10px}.dungeon-stat b{font-size:17px}.log{min-height:70px;max-height:140px;overflow:auto;background:#0b121d;border:1px solid #26364a;border-radius:10px;padding:10px;color:#c4d4e8;font-size:12px}.log p{margin:0 0 5px}.reward{font-size:13px;color:#b7f5d7}.note{color:var(--muted);font-size:12px;line-height:1.55}.section-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.pill{border:1px solid #3b526b;color:#c5e4ff;border-radius:99px;padding:4px 9px;font-size:11px}.hidden{display:none!important}.footer{text-align:center;color:#75869d;font-size:11px;padding:5px}
+
+/* VISUAL FIX v2: force the rear hardware details to remain visible on mobile browsers */
+.phone:not(.front-view) .back{display:block!important;visibility:visible!important;z-index:2;background:linear-gradient(145deg,#ffffff55 0%,#e4eaf2 36%,#cbd4df 100%)!important;border-radius:29px;}
+.phone:not(.front-view) .camera-island{display:grid!important;visibility:visible!important;z-index:5!important;top:15px;left:13px;width:91px;height:132px;border-radius:25px;background:linear-gradient(145deg,#f8fbff,#b8c4d3)!important;border:1px solid #7c899b;box-shadow:0 5px 15px #17263d66,inset 0 0 0 2px #ffffffb0;padding:8px;grid-template-columns:repeat(2,1fr);gap:7px;}
+.phone:not(.front-view) .lens{display:block!important;visibility:visible!important;width:33px;height:33px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#d7eaff 0 5%,#405a78 12%,#07111f 37%,#02050a 62%,#5e718b 72%,#101a29 82%)!important;border:3px solid #65748a;box-shadow:0 0 0 2px #dce5ef,inset 0 0 7px #8bc5ff;}
+.phone:not(.front-view) .flash{display:block!important;visibility:visible!important;width:12px;height:12px;border-radius:50%;background:#fff4c9!important;border:1px solid #d4c99e;box-shadow:0 0 9px #fff8c9;}
+.phone:not(.front-view) .camera-label{display:block!important;visibility:visible!important;z-index:5;top:153px;left:15px;color:#4a5667;font-size:6px;font-weight:900;letter-spacing:.13em;}
+.phone:not(.front-view) .back-logo{display:block!important;visibility:visible!important;z-index:5;top:58%;left:0;right:0;color:#263548!important;font-size:15px;font-weight:950;letter-spacing:.24em;text-align:center;text-shadow:0 1px 1px #fff;}
+.phone:not(.front-view) .antenna{z-index:4;background:#ffffffb8;height:2px;}
+.boss-panel{display:grid;grid-template-columns:82px 1fr;gap:12px;align-items:center;padding:12px;border:1px solid #65465d;border-radius:14px;background:linear-gradient(120deg,#211a2a,#141c2b 70%,#2d1c2a);}
+.boss-art{height:92px;border-radius:12px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 42%,#ff806b55,transparent 55%),linear-gradient(145deg,#38253b,#101725);border:1px solid #76536b;}
+.boss-art:before{content:'♟';position:absolute;inset:0;display:grid;place-items:center;color:#ff9b83;font-size:57px;text-shadow:0 0 18px #ff5b63;transform:scaleX(1.12);}
+.boss-art:after{content:'BOSS';position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:8px;font-weight:900;letter-spacing:.2em;color:#ffd5c8;}
+.boss-info{display:grid;gap:5px;min-width:0}.boss-info strong{font-size:13px}.boss-info small{font-size:11px;color:#b7c2d4}.boss-hp{height:8px;border-radius:20px;background:#402b37;overflow:hidden}.boss-hp i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ffb36b,#ff536b);transition:width .2s;}
+.boss-phase{font-size:10px;color:#ffbdad;font-weight:800;letter-spacing:.08em;}
+@media(max-width:640px){.boss-panel{grid-template-columns:68px 1fr;padding:9px;gap:9px}.boss-art{height:78px}.boss-art:before{font-size:48px}}
+@media(max-width:640px){body{padding:8px 8px 24px}.top{padding:10px}.tabs{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}.tab{padding:8px 4px;font-size:12px}.metrics{width:100%;justify-content:space-between;gap:6px}.arena{height:380px}.phone{transform:scale(.94)}.telemetry{grid-template-columns:repeat(2,1fr)}.tile b{font-size:17px}.card{padding:12px}.dungeon-stats{grid-template-columns:repeat(3,1fr)}.actions .btn{font-size:11px;padding:7px 9px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Gacha + turn-based dungeon V3 */
+.gacha-banner{border:1px solid #6651a6;border-radius:16px;padding:18px;background:radial-gradient(circle at 50% 0,#754bd955,transparent 55%),linear-gradient(135deg,#211b3b,#111827 70%);text-align:center;position:relative;overflow:hidden}
+.gacha-banner:before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent,#a78bfa22,transparent 30%);animation:spinGlow 9s linear infinite;pointer-events:none}
+@keyframes spinGlow{to{transform:rotate(360deg)}}
+.gacha-orb{width:116px;height:116px;margin:12px auto;border-radius:50%;display:grid;place-items:center;font-size:42px;background:radial-gradient(circle at 35% 28%,#fff,#c4b5fd 12%,#754bd9 42%,#21133e 72%);box-shadow:0 0 22px #a78bfa99,0 0 65px #8b5cf655;transition:transform .3s}
+.gacha-banner.rolling .gacha-orb{animation:rollPulse .45s ease-in-out infinite alternate}
+@keyframes rollPulse{to{transform:rotate(18deg) scale(1.13);filter:brightness(1.5)}}
+.gacha-result{display:none;margin:12px auto 0;max-width:420px;padding:14px;border-radius:14px;background:linear-gradient(145deg,#1d2c43,#171a31);border:1px solid #8b79d8;box-shadow:0 0 28px #8b5cf644;animation:resultIn .45s ease both}
+.gacha-result.show{display:block}.gacha-result.common{border-color:#9aa8b8}.gacha-result.rare{border-color:#bd8cff;box-shadow:0 0 30px #a855f766}
+@keyframes resultIn{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:none}}
+.machine-icon{font-size:38px;margin:6px}.odds-grid,.machine-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px}
+.machine-card{padding:12px;border-radius:12px;background:#182333;border:1px solid #34465b}.machine-card strong{display:block}.machine-card small{color:var(--muted)}
+.odds-line{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-bottom:1px solid #ffffff12;font-size:13px}.history{max-height:230px;overflow:auto;display:grid;gap:7px}.history-item{display:flex;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:10px;background:#101a28;border:1px solid #2a3a4f;font-size:12px}
+.coin-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:99px;background:#493817;border:1px solid #a77b2b;color:#ffdc83;font-weight:800}
+.action-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.combat-btn{padding:13px 8px;border:1px solid #3a526e;border-radius:12px;background:linear-gradient(145deg,#1b2c41,#111b29);color:#eef4ff;font-weight:800}.combat-btn.attack{border-color:#9c4e5c;background:linear-gradient(145deg,#482433,#211722)}.combat-btn.defend{border-color:#4c83a6;background:linear-gradient(145deg,#183c55,#142331)}.combat-btn.retreat{border-color:#8a7042;background:linear-gradient(145deg,#41351e,#211d17)}
+.combat-btn:disabled{opacity:.4}.combat-status{display:grid;gap:7px}.health-bar{height:11px;border-radius:20px;background:#273548;overflow:hidden}.health-bar i{display:block;height:100%;background:linear-gradient(90deg,#55d69a,#ffc46b,#ff687d);transition:width .2s}
+.login-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.login-row input{min-width:0;flex:1;padding:9px 11px;border-radius:9px;background:#0c1420;border:1px solid #34465b;color:var(--text)}
+@media(max-width:640px){.action-grid{grid-template-columns:1fr 1fr}.combat-btn.retreat{grid-column:1/-1}.gacha-orb{width:96px;height:96px}}
+
+
+.machine-select-row{display:grid;gap:8px;margin-bottom:12px}
+.machine-select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--text)}
+.battle-scene{position:relative;overflow:hidden;border:1px solid #52617d;border-radius:18px;padding:14px;margin:12px 0;background:radial-gradient(ellipse at 50% 0%,#394b79 0%,#171f38 48%,#090e1b 100%);box-shadow:inset 0 0 45px #738cff18;transition:filter .25s,transform .25s}
+.battle-scene.scene-change{animation:sceneChange .65s ease}
+@keyframes sceneChange{0%{opacity:.35;transform:scale(.97);filter:blur(5px)}55%{opacity:1;transform:scale(1.015);filter:blur(0)}100%{transform:scale(1)}}
+.scene-top,.scene-versus{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.scene-top{font-size:11px;letter-spacing:1.3px;color:#b8c9ff;font-weight:900}
+.scene-top span:last-child{padding:5px 9px;border-radius:99px;background:#ffffff15}
+.scene-versus{padding:18px 0 12px}
+.scene-unit{display:flex;flex:1;min-width:0;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.unit-phone{width:66px;height:94px;border:3px solid #d7e5f9;border-radius:15px;background:linear-gradient(145deg,#f8fbff,#8e9cb1);display:grid;place-items:center;font-size:32px;box-shadow:0 0 22px #83baff45}
+.enemy-phone{background:linear-gradient(145deg,#ffdfdf,#a83249);border-color:#ffb1b9;box-shadow:0 0 22px #ff4b6a55}
+.scene-unit b{font-size:12px;line-height:1.3}
+.scene-unit small{font-size:9px;color:#a9b8d2;letter-spacing:.7px}
+.versus-mark{font-weight:1000;font-size:18px;color:#ffcc76;text-shadow:0 0 14px #ff9f43}
+.scene-caption{border-top:1px solid #ffffff20;padding-top:10px;color:#c9d7f1;font-size:12px;text-align:center}
+.self-destruct{grid-column:1/-1!important;border-color:#a83b4c!important;background:linear-gradient(135deg,#501b2a,#24101c)!important;color:#ffd5dc!important}
+.self-destruct:disabled{opacity:.38}
+.tower-locked{text-align:center;padding:36px 18px;background:radial-gradient(circle at 50% 0%,#37436d,#111722 60%);border:1px solid var(--line);border-radius:18px}
+.tower-icon{font-size:58px;filter:drop-shadow(0 0 18px #9e8aff)}
+.tower-locked h2{letter-spacing:3px;margin:12px 0 4px}
+.tower-locked p{max-width:420px;margin:12px auto 20px;color:var(--muted);line-height:1.6}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="brand-mark">S</div><div><strong>SAMSUNG · FLAGSHIP LAB</strong><small>Snapdragon 8s Gen 4 · Interactive simulation</small></div></div>
+ <nav class="tabs"><button class="tab" data-tab="home">Home</button><button class="tab active" data-tab="test">Test</button><button class="tab" data-tab="dungeon">Dungeon</button><button class="tab" data-tab="tower">Solo Tháp 🔒</button><button class="tab" data-tab="gacha">Gacha</button><button class="tab" data-tab="edit">Edit</button></nav>
+ <div class="metrics"><span>Tải <b id="topLoad">25%</b></span><span>Nhiệt <b id="topTemp">36.5°C</b></span><span>Pin <b id="topBattery">85%</b></span><span class="coin-pill">🪙 <b id="topCoins">0</b></span></div>
+</header>
+<section class="card">
+ <div class="stage-head"><div class="status"><i class="dot" id="statusDot"></i><span id="statusText">Sẵn sàng · Mô phỏng</span></div><div class="actions"><button class="btn" id="autoBtn">Tự tăng tải: Tắt</button><button class="btn danger" id="boomBtn">Mô phỏng bung máy</button><button class="btn good" id="restoreBtn">Khôi phục</button></div></div>
+ <div class="arena" id="arena"><div class="spotlight"></div><canvas id="fx"></canvas><div class="phone" id="phone">
+  <div class="back"><div class="antenna a"></div><div class="antenna b"></div><div class="camera-island"><span class="lens"></span><span class="lens"></span><span class="lens"></span><span class="flash"></span></div><div class="camera-label">PRO CAMERA SYSTEM</div><div class="back-logo">SAMSUNG</div></div>
+  <div class="front"><div class="screen-glow"></div><div class="camera-hole"></div><div class="screen-ui"><div><div class="screen-time" id="mockTime">09:41</div><div class="screen-date">Wednesday, December 13</div></div><div class="screen-apps"><i class="app-icon"></i><i class="app-icon"></i><i class="app-icon"></i><i class="app-icon"></i></div></div></div><div class="heat" id="heat"></div>
+ </div><div id="parts"></div></div>
+ <div class="telemetry"><div class="tile"><small>FPS mô phỏng</small><b id="fps">60 FPS</b></div><div class="tile"><small>Nhiệt độ SoC</small><b id="temp">36.5°C</b></div><div class="tile"><small>Mức pin</small><b id="battery">85%</b></div><div class="tile"><small>Nhiệt độ phòng</small><b id="ambient">26°C</b></div></div>
+</section>
+<section class="card panel" id="panel-home">
+ <div class="panel-head"><div><div class="panel-title">Tổng quan thiết bị</div><div class="muted">Chọn kịch bản sử dụng để thay đổi mức tải mô phỏng.</div></div><span class="pill">Samsung-style concept</span></div>
+ <div class="game-buttons"><button class="game-btn active" data-game="stress">Stress Test</button><button class="game-btn" data-game="freefire">Free Fire</button><button class="game-btn" data-game="lienquan">Liên Quân</button><button class="game-btn" data-game="genshin">Genshin Impact</button></div>
+ <div class="control-grid" data-controls="home"></div><p class="note">Các chỉ số FPS, nhiệt độ và pin là giá trị mô phỏng để trải nghiệm giao diện, không phải kết quả đo phần cứng thật.</p>
+</section>
+<section class="card panel active" id="panel-test">
+ <div class="panel-head"><div><div class="panel-title">Stress test & môi trường</div><div class="muted">Điều chỉnh tải, pin và nhiệt độ phòng theo thời gian thực.</div></div><span class="pill">LIVE SIMULATION</span></div>
+ <div class="game-buttons"><button class="game-btn active" data-game="stress">Stress Test</button><button class="game-btn" data-game="freefire">Free Fire</button><button class="game-btn" data-game="lienquan">Liên Quân</button><button class="game-btn" data-game="genshin">Genshin Impact</button></div>
+ <div class="control-grid" data-controls="test"></div><p class="note">Khi chọn 100%, mô phỏng hiệu ứng bung vỏ và linh kiện bằng hoạt ảnh trên màn hình. Đây chỉ là hiệu ứng đồ họa, không tác động đến điện thoại thật.</p>
+</section>
+<section class="card panel" id="panel-dungeon">
+ <div class="panel-head"><div><div class="panel-title">Dungeon · Samsung Battle</div><div class="muted">Đấu theo lượt · Mỗi tầng là một trận mới với cảnh chuyển tiếp.</div></div><span class="pill" id="runState">CHƯA BẮT ĐẦU</span></div>
+ <div class="control machine-select-row"><label for="machineSelect"><strong>Điện thoại xuất trận</strong></label><select id="machineSelect" class="machine-select"><option value="j5">Samsung Galaxy J5 Prime · Khởi đầu</option></select><small id="machineStats" class="muted">Máy khởi đầu · Sát thương 22 · Phòng thủ 10</small></div>
+ <div class="dungeon-hero">
+  <div class="section-row"><strong id="floorTitle">Tầng 1/4 · Hành lang băng giá</strong><span class="coin-pill">🪙 <b id="dungeonCoins">0</b></span></div>
+  <div class="battle-scene" id="battleScene">
+   <div class="scene-top"><span id="sceneStage">DUNGEON · TẦNG 1</span><span id="sceneTag">ĐỐI THỦ</span></div>
+   <div class="scene-versus"><div class="scene-unit player-unit"><div class="unit-phone">📱</div><b id="playerSceneName">Samsung Galaxy J5 Prime</b><small>ĐIỆN THOẠI CỦA BẠN</small></div><div class="versus-mark">VS</div><div class="scene-unit enemy-unit"><div class="unit-phone enemy-phone">📱</div><b id="enemySceneName">Samsung Galaxy J5 Prime</b><small id="enemySceneRole">ĐỐI THỦ · COMMON</small></div></div>
+   <div class="scene-caption" id="sceneCaption">Bạn bước vào tầng đầu tiên của Dungeon.</div>
+  </div>
+  <div class="boss-panel"><div class="boss-art" aria-hidden="true"></div><div class="boss-info"><strong id="bossName">Samsung Galaxy J5 Prime</strong><small id="bossDesc">Đối thủ ở tầng 1 · Samsung Galaxy J5 Prime.</small><div class="muted">HP đối thủ: <b id="enemyHpText">100/100</b></div><div class="health-bar"><i id="enemyHpBar" style="width:100%"></i></div><span class="boss-phase" id="bossPhase">ĐANG CHỜ</span></div></div>
+  <div class="combat-status"><div class="section-row"><span>HP điện thoại của bạn</span><b id="playerHpText">100/100</b></div><div class="health-bar"><i id="playerHpBar" style="width:100%"></i></div></div>
+  <div class="section-row"><span class="muted" id="floorHint">Bắt đầu để vào trận.</span><span class="reward" id="rewardText">Tầng thường: +1 xu · Boss cuối: +8 xu</span></div>
+ </div>
+ <div class="actions"><button class="btn primary" id="startDungeon">Bắt đầu Dungeon</button><button class="btn" id="nextFloor" disabled>Tầng tiếp theo</button><button class="btn danger" id="resetDungeon">Chơi lại</button></div>
+ <div class="action-grid"><button class="combat-btn attack" id="attackAction" disabled>⚔️ Tấn công</button><button class="combat-btn defend" id="defendAction" disabled>🛡️ Phòng thủ</button><button class="combat-btn retreat" id="retreatAction" disabled>🏳️ Bỏ cuộc</button><button class="combat-btn self-destruct" id="skillAction" disabled>☢️ Tự hủy · Hy sinh 50% HP</button></div>
+ <div class="control"><div class="section-row"><strong>Nhật ký chiến đấu</strong><span class="muted">Theo lượt</span></div><div class="log" id="dungeonLog"><p>• Chọn Bắt đầu Dungeon để vào tầng 1.</p></div></div>
+ <p class="note">Tầng 1–3: đối thủ là Samsung Galaxy J5 Prime. Boss tầng 4: Samsung Galaxy A03. Máy mạnh có chỉ số tấn công và phòng thủ cao hơn. J5 Prime có kỹ năng Tự hủy: gây sát thương lớn và mất một nửa HP hiện tại.</p>
+</section>
+<section class="card panel" id="panel-tower">
+ <div class="panel-head"><div><div class="panel-title">Solo Tháp · Leo tháp</div><div class="muted">Chế độ thử thách vô tận · Độ khó tăng theo từng tầng.</div></div><span class="pill">ĐANG KHÓA</span></div>
+ <div class="tower-locked"><div class="tower-icon">🏰</div><h2>SOLO TOWER</h2><strong>Sắp được cập nhật</strong><p>Leo càng cao, đối thủ càng mạnh. Chế độ Solo Tháp hiện đang khóa và sẽ mở trong bản cập nhật tiếp theo.</p><button class="btn" disabled>🔒 Coming soon</button></div>
+</section>
+<section class="card panel" id="panel-gacha">
+ <div class="panel-head"><div><div class="panel-title">Gacha · Triệu hồi điện thoại</div><div class="muted">Mỗi lượt quay tốn 5 xu vàng. Kết quả được lưu trong lịch sử trên thiết bị này.</div></div><span class="coin-pill">🪙 <b id="gachaCoins">0</b> xu</span></div>
+ <div class="gacha-banner" id="gachaBanner"><div class="pill">PHONE SUMMON · PREMIUM CAPSULE</div><div class="gacha-orb" id="gachaOrb">✦</div><strong id="gachaStatus">Sẵn sàng triệu hồi</strong><div class="muted">Chạm nút bên dưới để mở capsule</div><div class="gacha-result" id="gachaResult"><div class="machine-icon" id="resultIcon">📱</div><strong id="resultName">Tên máy</strong><div id="resultRarity" class="pill">RARITY</div></div></div>
+ <div class="actions"><button class="btn primary" id="rollGacha">✦ Gacha · 5 xu</button><button class="btn" id="clearGachaHistory">Xóa lịch sử</button></div>
+ <div class="panel-head"><div><div class="panel-title">Danh sách máy & tỷ lệ</div><div class="muted">Tỷ lệ đang cấu hình cho 3 máy hiện có.</div></div></div>
+ <div class="machine-grid"><div class="machine-card"><span class="pill">COMMON</span><div class="machine-icon">📱</div><strong>Samsung Galaxy A03</strong><small>20% · Đại diện hạng Common</small></div><div class="machine-card"><span class="pill" style="border-color:#a77bff;color:#d5baff">RARE</span><div class="machine-icon">📱</div><strong>Infinix Hot 50 Pro</strong><small>9% · Hạng Rare</small></div><div class="machine-card"><span class="pill" style="border-color:#a77bff;color:#d5baff">RARE</span><div class="machine-icon">📱</div><strong>realme Narzo 50i Prime</strong><small>9% · Hạng Rare</small></div></div>
+ <div class="control"><strong>Bảng tỷ lệ Gacha</strong><div class="odds-line"><span>Samsung Galaxy A03 · Common</span><b>20%</b></div><div class="odds-line"><span>Infinix Hot 50 Pro · Rare</span><b>9%</b></div><div class="odds-line"><span>realme Narzo 50i Prime · Rare</span><b>9%</b></div><div class="odds-line"><span>Không trúng máy</span><b>62%</b></div><p class="note">Ba tỷ lệ máy cộng lại là 38%; 62% còn lại được tính là lượt không trúng máy, không hoàn xu.</p></div>
+ <div class="control"><div class="section-row"><strong>Lịch sử quay</strong><span class="muted" id="historyCount">0 lượt</span></div><div class="history" id="gachaHistory"><p class="note">Chưa có lượt quay nào.</p></div></div>
+ <div class="control"><strong>Đăng nhập bằng Google</strong><div class="muted" id="loginStatus">Chưa đăng nhập. Đăng nhập Google cần cấu hình OAuth Client ID của chủ website.</div><div class="login-row"><input id="googleClientId" placeholder="Dán Google OAuth Client ID vào đây"><button class="btn" id="saveGoogleClient">Lưu Client ID</button></div><div id="googleButton"></div><p class="note">Để bật đăng nhập thật, tạo OAuth Client ID loại Web trong Google Cloud Console và thêm nguồn gốc GitHub Pages vào Authorized JavaScript origins. Không nhập mật khẩu Google vào trang này.</p></div>
+</section>
+<section class="card panel" id="panel-edit">
+ <div class="panel-head"><div><div class="panel-title">Tùy chỉnh ngoại hình</div><div class="muted">Đổi màu khung và góc nhìn của concept flagship.</div></div></div>
+ <div class="colors"><button class="color-btn active" data-color="silver">Titanium Silver</button><button class="color-btn" data-color="black">Titanium Black</button><button class="color-btn" data-color="blue">Titanium Blue</button><button class="color-btn" data-color="green">Jade Green</button></div>
+ <div class="actions"><button class="btn primary" id="backView">Mặt lưng</button><button class="btn" id="frontView">Mặt trước</button><button class="btn" id="toggleSound">Âm thanh: Bật</button></div>
+ <div class="control-grid" data-controls="edit"></div><div class="control"><label>Lực văng hiệu ứng <b id="forceLabel">1.0×</b></label><input type="range" id="force" min="0.6" max="1.8" step="0.1" value="1"></div>
+ <p class="note">Logo SAMSUNG và thiết kế mặt lưng trong bản mô phỏng là yếu tố nhận diện minh họa; đây không phải bản dựng CAD hay hình ảnh sản phẩm chính thức.</p>
+</section>
+<div class="footer">SAMSUNG FLAGSHIP LAB · Fan-made interactive concept · Không phải công cụ benchmark thực tế</div>
+</div>
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const profiles={stress:{name:'Stress Test',load:25,fps:60},freefire:{name:'Free Fire',load:48,fps:120},lienquan:{name:'Liên Quân',load:56,fps:120},genshin:{name:'Genshin Impact',load:78,fps:60}};
+const floors=[{name:'Hành lang băng giá',hint:'Khởi động lõi. Giữ tải dưới 70% để tích lũy tiến độ.',limit:62},{name:'Lò phản ứng đỏ',hint:'Nhiệt môi trường tăng. Dùng kỹ năng làm mát khi cần.',limit:67},{name:'Mê cung silicon',hint:'Nhiễu tải thất thường. Cân bằng hiệu năng và nhiệt độ.',limit:70},{name:'Boss · Rồng Quá Nhiệt',hint:'Tầng cuối! Giữ lõi ổn định cho đến khi thanh tiến độ đầy.',limit:72}];
+const savedCoins=Number(localStorage.getItem('sfl_coins')||0);const state={tab:'test',game:'stress',load:25,battery:85,ambient:26,temp:36.5,fps:60,auto:false,exploded:false,sound:true,force:1,view:'back',color:'silver',last:performance.now(),batteryAcc:0,run:false,finished:false,floor:0,progress:0,integrity:100,score:0,skill:true,log:[],coins:savedCoins,enemyHp:100,playerHp:100,defending:false,floorCleared:false,history:JSON.parse(localStorage.getItem('sfl_gacha_history')||'[]'),machine:localStorage.getItem('sfl_active_machine')||'j5',ownedMachines:JSON.parse(localStorage.getItem('sfl_owned_machines')||'["j5"]'),skillUsed:false};
+const phone=$('#phone'),heat=$('#heat'),partsRoot=$('#parts'),arena=$('#arena'),canvas=$('#fx'),ctx=canvas.getContext('2d');
+const parts=[['chip','8s G4'],['battery','BATTERY'],['camera-part','CAM'],['glass','GLASS'],['glass','GLASS'],['chip','VC'],['camera-part','LENS']].map(([c,t])=>{let e=document.createElement('div');e.className='part '+c;e.textContent=t;partsRoot.append(e);return{e,x:0,y:0,vx:0,vy:0,r:0,vr:0,active:false}});
+function makeControls(){const html=(kind)=>`<div class="control"><label>Mức tải SoC <b class="loadLabel">${state.load}%</b></label><input class="loadRange" type="range" min="0" max="100" value="${state.load}"><div class="presets"><button class="preset" data-load="25">25%</button><button class="preset" data-load="50">50%</button><button class="preset" data-load="75">75%</button><button class="preset" data-load="100">100%</button></div></div><div class="control"><label>Mức pin <b class="batLabel">${state.battery}%</b></label><input class="batRange" type="range" min="0" max="100" value="${state.battery}"></div><div class="control"><label>Nhiệt độ phòng <b class="ambLabel">${state.ambient}°C</b></label><input class="ambRange" type="range" min="15" max="45" value="${state.ambient}"></div>`;
+$$('[data-controls]').forEach(el=>{el.innerHTML=html(el.dataset.controls);el.querySelector('.loadRange').addEventListener('input',e=>setLoad(+e.target.value));el.querySelector('.batRange').addEventListener('input',e=>setBattery(+e.target.value));el.querySelector('.ambRange').addEventListener('input',e=>setAmbient(+e.target.value));el.querySelectorAll('[data-load]').forEach(b=>b.addEventListener('click',()=>setLoad(+b.dataset.load)));});}
+function sync(){let target=state.ambient+state.load*.48+(100-state.battery)*.025;state.temp=+(state.temp*.78+target*.22).toFixed(1);let p=profiles[state.game];state.fps=state.exploded?0:Math.max(15,Math.min(p.fps,Math.round(p.fps-Math.max(0,state.load-48)*.72)));
+$('#topLoad').textContent=state.load+'%';$('#topTemp').textContent=state.temp.toFixed(1)+'°C';$('#topBattery').textContent=state.battery+'%';$('#topCoins').textContent=state.coins;$('#dungeonCoins').textContent=state.coins;$('#gachaCoins').textContent=state.coins;$('#fps').textContent=state.fps+' FPS';$('#temp').textContent=state.temp.toFixed(1)+'°C';$('#battery').textContent=state.battery+'%';$('#ambient').textContent=state.ambient+'°C';
+$$('.loadRange').forEach(x=>x.value=state.load);$$('.loadLabel').forEach(x=>x.textContent=state.load+'%');$$('.batRange').forEach(x=>x.value=state.battery);$$('.batLabel').forEach(x=>x.textContent=state.battery+'%');$$('.ambRange').forEach(x=>x.value=state.ambient);$$('.ambLabel').forEach(x=>x.textContent=state.ambient+'°C');
+$('#autoBtn').textContent='Tự tăng tải: '+(state.auto?'Bật':'Tắt');$('#toggleSound').textContent='Âm thanh: '+(state.sound?'Bật':'Tắt');$('#forceLabel').textContent=state.force.toFixed(1)+'×';heat.style.opacity=state.exploded?0:Math.max(0,Math.min(.72,(state.load-35)/80));
+let danger=state.exploded||state.temp>78;$('#statusDot').className='dot'+(danger?' danger':state.temp>60||state.load>75?' warn':'');$('#statusText').textContent=state.exploded?'Đã bung máy · Hiệu ứng mô phỏng':danger?'Cảnh báo nhiệt độ cao':state.temp>60?'Nhiệt độ tăng · Theo dõi tải':'Sẵn sàng · '+p.name;
+}
+function setLoad(v){state.load=Math.max(0,Math.min(100,Math.round(v)));state.auto=false;if(state.load>=100){sync();explode();return;}if(state.exploded)restore();sync();}
+function setBattery(v){state.battery=Math.max(0,Math.min(100,Math.round(v)));sync();}function setAmbient(v){state.ambient=Math.max(15,Math.min(45,Math.round(v)));sync();}
+function setTab(t){state.tab=t;$$('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));$$('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+t));}
+$$('.tab').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
+$$('.game-btn').forEach(b=>b.addEventListener('click',()=>{state.game=b.dataset.game;$$('.game-btn').forEach(x=>x.classList.toggle('active',x.dataset.game===state.game));setLoad(profiles[state.game].load);}));
+function explode(){if(state.exploded)return;state.exploded=true;state.auto=false;sound();phone.style.opacity='0';parts.forEach((p,i)=>{let a=i*2.399;p.x=0;p.y=0;p.vx=Math.cos(a)*(110+Math.random()*170)*state.force;p.vy=Math.sin(a)*(110+Math.random()*170)*state.force-80;p.r=0;p.vr=(Math.random()-.5)*450;p.active=true;p.e.classList.add('show')});sync();}
+function restore(){state.exploded=false;state.load=25;state.auto=false;phone.style.opacity='1';parts.forEach(p=>{p.active=false;p.e.classList.remove('show');p.e.style.transform='translate(-50%,-50%)'});sync();}
+$('#boomBtn').addEventListener('click',explode);$('#restoreBtn').addEventListener('click',restore);$('#autoBtn').addEventListener('click',()=>{if(state.exploded)restore();state.auto=!state.auto;sync()});
+function resize(){let r=arena.getBoundingClientRect();canvas.width=Math.max(1,Math.floor(r.width*devicePixelRatio));canvas.height=Math.max(1,Math.floor(r.height*devicePixelRatio));ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);}new ResizeObserver(resize).observe(arena);resize();
+function sound(){if(!state.sound)return;try{let ac=new(window.AudioContext||window.webkitAudioContext)(),o=ac.createOscillator(),g=ac.createGain();o.frequency.value=95;g.gain.setValueAtTime(.08,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.2);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.21);}catch(e){}}
+$('#force').addEventListener('input',e=>{state.force=+e.target.value;sync()});$('#toggleSound').addEventListener('click',()=>{state.sound=!state.sound;sync()});
+$$('.color-btn').forEach(b=>b.addEventListener('click',()=>{state.color=b.dataset.color;$$('.color-btn').forEach(x=>x.classList.toggle('active',x===b));let colors={silver:['#f6f7fa','#d8dde5','#aeb8c7','#8995a6'],black:['#566171','#283242','#111925','#080e17'],blue:['#c8e3f5','#739bbd','#345d80','#24435f'],green:['#d4e9df','#8ab7a2','#426e5c','#315746']};let c=colors[state.color];['--shell1','--shell2','--shell3','--shellEdge'].forEach((v,i)=>document.documentElement.style.setProperty(v,c[i]));}));
+$('#backView').addEventListener('click',()=>{phone.classList.remove('front-view');state.view='back'});$('#frontView').addEventListener('click',()=>{phone.classList.add('front-view');state.view='front'});
+function saveCoins(){localStorage.setItem('sfl_coins',String(state.coins));sync();}
+function log(msg){state.log.unshift('• '+msg);state.log=state.log.slice(0,20);$('#dungeonLog').innerHTML=state.log.map(x=>`<p>${x}</p>`).join('');}
+
+const machineCatalog={
+ j5:{id:'j5',name:'Samsung Galaxy J5 Prime',rarity:'STARTER',attack:22,defense:10,hp:100,skill:'Tự hủy'},
+ a03:{id:'a03',name:'Samsung Galaxy A03',rarity:'COMMON',attack:32,defense:17,hp:115,skill:'Cường hóa'},
+ infinix:{id:'infinix',name:'Infinix Hot 50 Pro',rarity:'RARE',attack:42,defense:23,hp:130,skill:'Bứt tốc'},
+ realme:{id:'realme',name:'realme Narzo 50i Prime',rarity:'RARE',attack:37,defense:21,hp:125,skill:'Khiên năng lượng'}
+};
+function currentMachine(){return machineCatalog[state.machine]||machineCatalog.j5;}
+function renderMachineSelect(){
+ const sel=$('#machineSelect'); if(!sel)return;
+ const owned=[...new Set(['j5',...(state.ownedMachines||[])])];
+ sel.innerHTML=owned.map(id=>{let m=machineCatalog[id];return m?`<option value="${id}">${m.name}${id==='j5'?' · Khởi đầu':''}</option>`:''}).join('');
+ if(!owned.includes(state.machine))state.machine='j5';
+ sel.value=state.machine;
+ const m=currentMachine();$('#machineStats').textContent=`${m.rarity} · Tấn công ${m.attack} · Phòng thủ ${m.defense} · HP ${m.hp}`;
+}
+$('#machineSelect').addEventListener('change',e=>{
+ if(state.run){e.target.value=state.machine;return;}
+ state.machine=e.target.value;localStorage.setItem('sfl_active_machine',state.machine);
+ renderMachineSelect();resetDungeon();
+});
+function floorNames(){return ['Khu vực 1 · J5 Prime','Khu vực 2 · J5 Prime','Khu vực 3 · J5 Prime','Boss cuối · Galaxy A03'];}
+function floorEnemy(){
+ if(state.floor===3)return {name:'Samsung Galaxy A03',desc:'BOSS CUỐI · Samsung Galaxy A03',hp:210,attack:20,role:'BOSS · COMMON'};
+ return {name:'Samsung Galaxy J5 Prime',desc:`Đối thủ tầng ${state.floor+1} · Samsung Galaxy J5 Prime`,hp:[90,115,145][state.floor],attack:[10,13,16][state.floor],role:`ĐỐI THỦ · TẦNG ${state.floor+1}`};
+}
+function sceneTransition(){
+ const scene=$('#battleScene');scene.classList.remove('scene-change');void scene.offsetWidth;scene.classList.add('scene-change');
+}
+function dungeonUi(){
+ const m=currentMachine(),enemy=floorEnemy();
+ $('#floorTitle').textContent=state.finished?'Dungeon hoàn thành':`Tầng ${state.floor+1}/4 · ${floorNames()[state.floor]}`;
+ $('#bossName').textContent=enemy.name;$('#bossDesc').textContent=enemy.desc;
+ $('#enemySceneName').textContent=enemy.name;$('#enemySceneRole').textContent=enemy.role;
+ $('#playerSceneName').textContent=m.name;$('#sceneStage').textContent=`DUNGEON · TẦNG ${state.floor+1}/4`;
+ $('#sceneTag').textContent=state.floor===3?'FINAL BOSS':'ĐỐI THỦ';
+ $('#sceneCaption').textContent=state.floor===3?'Cửa ải cuối mở ra: Samsung Galaxy A03 xuất hiện!':`Bạn chạm trán Samsung Galaxy J5 Prime tại khu vực ${state.floor+1}.`;
+ $('#enemyHpText').textContent=Math.max(0,state.enemyHp)+'/'+enemy.hp;
+ $('#enemyHpBar').style.width=Math.max(0,state.enemyHp)/enemy.hp*100+'%';
+ $('#playerHpText').textContent=state.playerHp+'/'+m.hp;$('#playerHpBar').style.width=state.playerHp/m.hp*100+'%';
+ $('#bossPhase').textContent=state.finished?'BOSS DEFEATED':state.floorCleared?'TẦNG ĐÃ VƯỢT QUA':state.run?'ĐANG GIAO TRANH':'ĐANG CHỜ';
+ $('#runState').textContent=state.finished?'HOÀN THÀNH':state.run?'ĐANG CHƠI':state.floorCleared?'ĐÃ VƯỢT TẦNG':'CHƯA BẮT ĐẦU';
+ $('#floorHint').textContent=state.finished?'Bạn đã chinh phục cả 4 tầng!':state.floorCleared?'Nhận thưởng thành công. Sang tầng tiếp theo khi sẵn sàng.':state.run?'Chọn chiêu của bạn trong lượt này.':'Nhấn Bắt đầu Dungeon để vào trận.';
+ $('#startDungeon').disabled=state.run||state.floorCleared||state.finished;
+ $('#nextFloor').disabled=!state.floorCleared||state.finished;
+ $('#attackAction').disabled=!state.run;$('#defendAction').disabled=!state.run;
+ $('#retreatAction').disabled=!state.run;
+ $('#skillAction').disabled=!state.run||state.skillUsed||state.machine!=='j5';
+ $('#skillAction').textContent=state.machine==='j5'?(state.skillUsed?'☢️ Đã dùng Tự hủy':'☢️ Tự hủy · Hy sinh 50% HP'):`✨ Kỹ năng ${m.skill} · Sắp cập nhật`;
+ $('#skillAction').title=state.machine==='j5'?'Gây 58 sát thương và hy sinh một nửa HP hiện tại.':'Kỹ năng riêng của máy này sẽ được cập nhật sau.';
+ $('#rewardText').textContent=state.floor===3?'Boss cuối: +8 xu':'Tầng thường: +1 xu';
+ renderMachineSelect();sync();
+}
+function resetDungeon(){
+ state.run=false;state.finished=false;state.floor=0;state.progress=0;state.integrity=100;state.score=0;
+ state.enemyHp=floorEnemy().hp;state.playerHp=currentMachine().hp;state.defending=false;
+ state.floorCleared=false;state.skillUsed=false;state.load=42;state.temp=36.5;state.log=[];
+ $('#dungeonLog').innerHTML='<p>• Samsung Galaxy J5 Prime là máy khởi đầu. Chọn Bắt đầu để vào trận.</p>';
+ dungeonUi();
+}
+function beginFloor(){
+ const enemy=floorEnemy();state.run=true;state.floorCleared=false;state.enemyHp=enemy.hp;
+ state.playerHp=Math.min(currentMachine().hp,Math.max(1,state.playerHp));
+ state.defending=false;state.skillUsed=false;
+ log(state.floor===3?'CẢNH BÁO: BOSS SAMSUNG GALAXY A03!':'Đối thủ xuất hiện: Samsung Galaxy J5 Prime.');
+ sceneTransition();dungeonUi();
+}
+function enemyTurn(){
+ const enemy=floorEnemy(),m=currentMachine();
+ const base=enemy.attack;
+ const blocked=state.defending?m.defense:0;
+ const damage=Math.max(2,base-blocked);
+ state.defending=false;state.playerHp=Math.max(0,state.playerHp-damage);
+ log(`${enemy.name} phản công: -${damage} HP${blocked?' (đã giảm nhờ phòng thủ)':''}.`);
+ if(state.playerHp<=0){state.run=false;state.floorCleared=false;log('Điện thoại của bạn đã hết HP. Chọn Chơi lại để thử lần nữa.');}
+}
+function clearFloor(){
+ if(state.floorCleared)return;state.run=false;state.floorCleared=true;
+ const reward=state.floor===3?8:1;state.coins+=reward;saveCoins();
+ log((state.floor===3?'Đã đánh bại Boss Samsung Galaxy A03! ':'Đã vượt qua tầng '+(state.floor+1)+'! ')+`Nhận +${reward} xu vàng.`);
+ if(state.floor===3){state.finished=true;log('CHÚC MỪNG! Bạn đã hoàn thành Dungeon 4/4.');}
+ dungeonUi();
+}
+$('#startDungeon').addEventListener('click',()=>{if(state.finished||state.run||state.floorCleared)return;setTab('dungeon');beginFloor();});
+$('#attackAction').addEventListener('click',()=>{
+ if(!state.run)return;const m=currentMachine(),enemy=floorEnemy();
+ const damage=m.attack;state.enemyHp=Math.max(0,state.enemyHp-damage);
+ log(`${m.name} tấn công ${enemy.name}, gây ${damage} sát thương.`);
+ if(state.enemyHp<=0){clearFloor();return;}enemyTurn();dungeonUi();
+});
+$('#defendAction').addEventListener('click',()=>{
+ if(!state.run)return;state.defending=true;
+ const heal=Math.round(currentMachine().defense*.35);
+ state.playerHp=Math.min(currentMachine().hp,state.playerHp+heal);
+ log(`${currentMachine().name} dựng khiên: giảm sát thương đòn kế tiếp và hồi ${heal} HP.`);
+ enemyTurn();dungeonUi();
+});
+$('#skillAction').addEventListener('click',()=>{
+ if(!state.run||state.skillUsed||state.machine!=='j5')return;
+ const cost=Math.ceil(state.playerHp/2);state.playerHp=Math.max(1,state.playerHp-cost);
+ const damage=58;state.enemyHp=Math.max(0,state.enemyHp-damage);state.skillUsed=true;
+ log(`J5 PRIME kích hoạt TỰ HỦY: gây ${damage} sát thương, hy sinh ${cost} HP!`);
+ if(state.enemyHp<=0){clearFloor();return;}enemyTurn();dungeonUi();
+});
+$('#retreatAction').addEventListener('click',()=>{if(!state.run)return;state.run=false;state.floorCleared=false;log('Bạn đã bỏ cuộc. Không nhận xu cho tầng này.');dungeonUi();});
+$('#nextFloor').addEventListener('click',()=>{if(!state.floorCleared||state.finished)return;state.floor++;beginFloor();});
+$('#resetDungeon').addEventListener('click',resetDungeon);
+function renderHistory(){let el=$('#gachaHistory');$('#historyCount').textContent=state.history.length+' lượt';if(!state.history.length){el.innerHTML='<p class="note">Chưa có lượt quay nào.</p>';return;}el.innerHTML=state.history.slice(0,30).map(h=>`<div class="history-item"><span>${h.icon} ${h.name}</span><b>${h.rarity}</b><small>${h.time}</small></div>`).join('');}
+const prizes=[{name:'Samsung Galaxy A03',rarity:'COMMON',chance:20,icon:'📱',cls:'common'},{name:'Infinix Hot 50 Pro',rarity:'RARE',chance:9,icon:'📱',cls:'rare'},{name:'realme Narzo 50i Prime',rarity:'RARE',chance:9,icon:'📱',cls:'rare'}];
+function rollGacha(){if(state.coins<5){$('#gachaStatus').textContent='Không đủ xu · Cần 5 xu';return;}let btn=$('#rollGacha');btn.disabled=true;state.coins-=5;saveCoins();$('#gachaBanner').classList.add('rolling');$('#gachaResult').className='gacha-result';$('#gachaStatus').textContent='Đang mở capsule...';setTimeout(()=>{let n=Math.random()*100,chosen=null;if(n<20)chosen=prizes[0];else if(n<29)chosen=prizes[1];else if(n<38)chosen=prizes[2];let result=$('#gachaResult');if(chosen){$('#resultIcon').textContent=chosen.icon;$('#resultName').textContent=chosen.name;$('#resultRarity').textContent=chosen.rarity;result.className='gacha-result show '+chosen.cls;$('#gachaStatus').textContent='✨ CHÚC MỪNG! BẠN ĐÃ NHẬN ĐƯỢC MÁY';state.history.unshift({name:chosen.name,rarity:chosen.rarity,icon:chosen.icon,time:new Date().toLocaleString('vi-VN')});
+let id=chosen.name==='Samsung Galaxy A03'?'a03':chosen.name==='Infinix Hot 50 Pro'?'infinix':'realme';
+if(!state.ownedMachines.includes(id)){state.ownedMachines.push(id);localStorage.setItem('sfl_owned_machines',JSON.stringify(state.ownedMachines));}
+state.machine=id;localStorage.setItem('sfl_active_machine',id);renderMachineSelect();}else{$('#resultIcon').textContent='🌫️';$('#resultName').textContent='Chưa trúng máy';$('#resultRarity').textContent='NO DROP · 62%';result.className='gacha-result show';$('#gachaStatus').textContent='Lần này capsule không có máy. Chúc may mắn lần sau!';state.history.unshift({name:'Không trúng máy',rarity:'NO DROP',icon:'🌫️',time:new Date().toLocaleString('vi-VN')});}localStorage.setItem('sfl_gacha_history',JSON.stringify(state.history));renderHistory();$('#gachaBanner').classList.remove('rolling');btn.disabled=false;},1900);}
+$('#rollGacha').addEventListener('click',rollGacha);
+$('#clearGachaHistory').addEventListener('click',()=>{state.history=[];localStorage.removeItem('sfl_gacha_history');renderHistory();});
+// Google Identity Services: requires the site's own OAuth Web Client ID.
+function initGoogle(){let id=localStorage.getItem('sfl_google_client_id')||'';$('#googleClientId').value=id;if(!id){$('#loginStatus').textContent='Chưa đăng nhập. Hãy thêm OAuth Client ID để bật Google Sign-In.';return;}if(!window.google?.accounts?.id){let sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.defer=true;sc.onload=()=>initGoogle();document.head.appendChild(sc);return;}google.accounts.id.initialize({client_id:id,callback:(response)=>{try{let payload=JSON.parse(atob(response.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));$('#loginStatus').textContent='Đã đăng nhập: '+(payload.name||payload.email||'Google account');localStorage.setItem('sfl_google_profile',JSON.stringify({name:payload.name,email:payload.email,picture:payload.picture}));}catch(e){$('#loginStatus').textContent='Không đọc được hồ sơ Google.';}}});$('#googleButton').innerHTML='';google.accounts.id.renderButton($('#googleButton'),{theme:'filled_black',size:'large',shape:'pill',text:'signin_with'});}
+$('#saveGoogleClient').addEventListener('click',()=>{let id=$('#googleClientId').value.trim();if(!id){$('#loginStatus').textContent='Bạn chưa nhập OAuth Client ID.';return;}localStorage.setItem('sfl_google_client_id',id);$('#loginStatus').textContent='Đã lưu Client ID. Đang tải Google Sign-In...';initGoogle();});
+function frame(now){let dt=Math.min(.05,Math.max(.001,(now-state.last)/1000));state.last=now;if(state.auto&&!state.exploded){state.load=Math.min(100,state.load+dt*13);if(state.load>=100)explode();else sync();}
+ if(!state.exploded&&state.load>55&&state.battery>0){state.batteryAcc+=dt*(state.load-50)*.012;if(state.batteryAcc>=1){let d=Math.floor(state.batteryAcc);state.batteryAcc-=d;state.battery=Math.max(0,state.battery-d);sync();}}
+ let w=arena.clientWidth,h=arena.clientHeight;ctx.clearRect(0,0,w,h);parts.forEach(p=>{if(!p.active)return;p.vy+=420*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;let bx=w*.42,by=h*.38;if(Math.abs(p.x)>bx){p.x=Math.sign(p.x)*bx;p.vx*=-.55}if(Math.abs(p.y)>by){p.y=Math.sign(p.y)*by;p.vy*=-.4;p.vx*=.8}p.e.style.transform=`translate(calc(-50% + ${p.x}px),calc(-50% + ${p.y}px)) rotate(${p.r}deg)`;});requestAnimationFrame(frame);}
+makeControls();renderMachineSelect();resetDungeon();renderHistory();sync();initGoogle();requestAnimationFrame(frame);
+})();
+</script>
+</body></html>
