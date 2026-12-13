@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snapdragon 8s Gen 4 — Mô Phỏng Nhiệt Độ &amp; Tải</title>
+  <style>
+    :root {
+      --bg-main: #090b10;
+      --bg-card: #111520;
+      --bg-card-2: #161c2b;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #eef2ff;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --shell-top: #f8fafc;
+      --shell-mid: #e2e8f0;
+      --shell-bot: #cbd5e1;
+      --shell-border: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 10%, #151c2e 0%, var(--bg-main) 68%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 12px 28px;
+      gap: 12px;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 980px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 12px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .tab-btn.active {
+      color: #06101a;
+      background: var(--accent);
+    }
+
+    .quick-metrics {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .quick-metrics strong {
+      color: var(--text);
+    }
+
+    .btn-mini {
+      background: var(--bg-card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-mini:hover {
+      border-color: var(--accent);
+    }
+
+    .btn-mini.active-toggle {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent);
+      color: #bae6fd;
+    }
+
+    .stage-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      z-index: 5;
+      position: relative;
+    }
+
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-2);
+    }
+
+    .status-dot.warn {
+      background: var(--warn);
+    }
+
+    .status-dot.danger {
+      background: var(--danger);
+    }
+
+    .stage-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-action {
+      background: var(--bg-card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-action:hover {
+      border-color: var(--accent);
+    }
+
+    .btn-restore {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #86efac;
+    }
+
+    .phone-arena {
+      position: relative;
+      width: 100%;
+      height: 410px;
+      border-radius: 14px;
+      background-color: #0b0f18;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 26px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .phone-body {
+      position: relative;
+      width: 166px;
+      height: 332px;
+      border-radius: 26px;
+      background: linear-gradient(155deg, var(--shell-top) 0%, var(--shell-mid) 55%, var(--shell-bot) 100%);
+      border: 2px solid var(--shell-border);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      transform: translate3d(0, 0, 0);
+      will-change: transform, opacity;
+      transition: transform 0.08s linear, opacity 0.12s ease;
+    }
+
+    .phone-body::before {
+      content: "";
+      position: absolute;
+      right: -4px;
+      top: 76px;
+      width: 3px;
+      height: 34px;
+      border-radius: 0 3px 3px 0;
+      background: var(--shell-border);
+    }
+
+    .phone-body::after {
+      content: "";
+      position: absolute;
+      right: -4px;
+      top: 122px;
+      width: 3px;
+      height: 54px;
+      border-radius: 0 3px 3px 0;
+      background: var(--shell-border);
+    }
+
+    .phone-body.exploded {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(0, 0, 0) scale(0.92);
+    }
+
+    .phone-inner-tint {
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(239, 68, 68, 0.45), transparent 72%);
+      transition: opacity 0.15s ease;
+    }
+
+    #fxCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    #partsLayer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .part-piece {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate3d(-50%, -50%, 0);
+      will-change: transform, opacity;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: #f8fafc;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+      opacity: 0;
+    }
+
+    .part-piece.visible {
+      opacity: 1;
+    }
+
+    .part-chip {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid #38bdf8;
+    }
+
+    .part-battery {
+      width: 56px;
+      height: 82px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #334155, #1e293b);
+      border: 1px solid #94a3b8;
+    }
+
+    .part-camera {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: #0f172a;
+      border: 2px solid #475569;
+    }
+
+    .part-vc {
+      width: 64px;
+      height: 36px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #b45309, #f59e0b);
+      color: #090b10;
+      text-shadow: none;
+    }
+
+    .part-coil {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 3px dashed #e2e8f0;
+      background: rgba(30, 41, 59, 0.85);
+    }
+
+    .part-shard {
+      width: 28px;
+      height: 36px;
+      clip-path: polygon(15% 0%, 100% 18%, 78% 100%, 0% 82%);
+      background: var(--shell-mid);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .part-screw {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      border: 1px solid #475569;
+    }
+
+    .telemetry-grid {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .metric-box {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .metric-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .metric-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .tab-panel {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .game-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .game-btn {
+      background: var(--bg-card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .game-btn.active {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--accent);
+      color: #e0f2fe;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+
+    .control-box {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .control-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+    }
+
+    .control-top strong {
+      color: var(--accent);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-btn {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .color-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .color-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.84rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .color-chip.active {
+      border-color: var(--accent);
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .dungeon-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .dungeon-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--accent-2), var(--warn), var(--danger));
+      transition: width 0.15s ease;
+    }
+
+    .info-note {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    @media (max-width: 640px) {
+      .telemetry-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .phone-arena {
+        height: 360px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <nav class="tabs" aria-label="Điều hướng chính">
+        <button type="button" class="tab-btn" data-tab="home">Home</button>
+        <button type="button" class="tab-btn active" data-tab="test">Test</button>
+        <button type="button" class="tab-btn" data-tab="dungeon">Dungeon</button>
+        <button type="button" class="tab-btn" data-tab="edit">Edit</button>
+      </nav>
+
+      <div class="quick-metrics">
+        <span>Tải: <strong id="topLoadText">25%</strong></span>
+        <span>Nhiệt: <strong id="topTempText">34.0°C</strong></span>
+        <span>Pin: <strong id="topBatText">85%</strong></span>
+        <button type="button" id="soundToggleBtn" class="btn-mini active-toggle">Âm thanh: Bật</button>
+      </div>
+    </header>
+
+    <section class="stage-card" id="simStage">
+      <div class="stage-header">
+        <div class="mode-pill">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Stress Test · Ổn định</span>
+        </div>
+
+        <div class="stage-actions">
+          <button type="button" id="autoRampBtn" class="btn-action">Tự động tăng tải: Tắt</button>
+          <button type="button" id="triggerBoomBtn" class="btn-action">Đẩy 100% (Nổ)</button>
+          <button type="button" id="restoreBtn" class="btn-action btn-restore">Khôi phục máy</button>
+        </div>
+      </div>
+
+      <div class="phone-arena" id="phoneArena">
+        <canvas id="fxCanvas"></canvas>
+        <div id="partsLayer"></div>
+        <div class="phone-body" id="phoneBody">
+          <div class="phone-inner-tint" id="phoneHeatTint"></div>
+        </div>
+      </div>
+
+      <div class="telemetry-grid">
+        <div class="metric-box">
+          <div class="metric-label">FPS mô phỏng</div>
+          <div class="metric-val" id="fpsVal">60 FPS</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Nhiệt độ SoC</div>
+          <div class="metric-val" id="tempVal">34.0°C</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Mức pin</div>
+          <div class="metric-val" id="batVal">85%</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Nhiệt độ phòng</div>
+          <div class="metric-val" id="ambVal">26°C</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="panel-home">
+      <div class="panel-title">
+        <span>Tổng quan Snapdragon 8s Gen 4</span>
+        <span class="info-note">Chọn nhanh kịch bản tải hoặc chỉnh pin &amp; nhiệt độ phòng</span>
+      </div>
+      <div class="game-row">
+        <button type="button" class="game-btn active" data-game="stress">Stress Test</button>
+        <button type="button" class="game-btn" data-game="freefire">Free Fire</button>
+        <button type="button" class="game-btn" data-game="lienquan">Liên Quân</button>
+        <button type="button" class="game-btn" data-game="genshin">Genshin</button>
+      </div>
+      <div class="controls-grid">
+        <div class="control-box">
+          <div class="control-top">
+            <span>Mức tải SoC</span>
+            <strong class="sync-load-label">25%</strong>
+          </div>
+          <input type="range" class="sync-load-slider" min="0" max="100" step="1" value="25" />
+          <div class="preset-row">
+            <button type="button" class="preset-btn load-preset" data-val="0">0%</button>
+            <button type="button" class="preset-btn load-preset" data-val="25">25%</button>
+            <button type="button" class="preset-btn load-preset" data-val="50">50%</button>
+            <button type="button" class="preset-btn load-preset" data-val="80">80%</button>
+            <button type="button" class="preset-btn load-preset" data-val="100">100%</button>
+          </div>
+        </div>
+
+        <div class="control-box">
+          <div class="control-top">
+            <span>Mức pin</span>
+            <strong class="sync-bat-label">85%</strong>
+          </div>
+          <input type="range" class="sync-bat-slider" min="0" max="100" step="1" value="85" />
+          <div class="preset-row">
+            <button type="button" class="preset-btn bat-preset" data-val="15">15% Yếu</button>
+            <button type="button" class="preset-btn bat-preset" data-val="50">50%</button>
+            <button type="button" class="preset-btn bat-preset" data-val="100">Sạc 100%</button>
+          </div>
+        </div>
+
+        <div class="control-box">
+          <div class="control-top">
+            <span>Nhiệt độ phòng</span>
+            <strong class="sync-amb-label">26°C</strong>
+          </div>
+          <input type="range" class="sync-amb-slider" min="15" max="45" step="1" value="26" />
+          <div class="preset-row">
+            <button type="button" class="preset-btn amb-preset" data-val="20">20°C Mát</button>
+            <button type="button" class="preset-btn amb-preset" data-val="28">28°C</button>
+            <button type="button" class="preset-btn amb-preset" data-val="40">40°C Nóng</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel active" id="panel-test">
+      <div class="panel-title">
+        <span>Bảng điều khiển kiểm tra tải &amp; môi trường</span>
+        <span class="info-note">Kéo trực tiếp để khóa tự động drift · Đạt 100% sẽ phát nổ &amp; văng linh kiện</span>
+      </div>
+      <div class="game-row">
+        <button type="button" class="game-btn active" data-game="stress">Stress Test</button>
+        <button type="button" class="game-btn" data-game="freefire">Free Fire</button>
+        <button type="button" class="game-btn" data-game="lienquan">Liên Quân</button>
+        <button type="button" class="game-btn" data-game="genshin">Genshin</button>
+      </div>
+      <div class="controls-grid">
+        <div class="control-box">
+          <div class="control-top">
+            <span>Mức tải Snapdragon 8s Gen 4</span>
+            <strong class="sync-load-label">25%</strong>
+          </div>
+          <input type="range" class="sync-load-slider" min="0" max="100" step="1" value="25" />
+          <div class="preset-row">
+            <button type="button" class="preset-btn load-preset" data-val="0">0%</button>
+            <button type="button" class="preset-btn load-preset" data-val="25">25%</button>
+            <button type="button" class="preset-btn load-preset" data-val="50">50%</button>
+            <button type="button" class="preset-btn load-preset" data-val="80">80%</button>
+            <button type="button" class="preset-btn load-preset" data-val="100">100%</button>
+          </div>
+        </div>
+
+        <div class="control-box">
+          <div class="control-top">
+            <span>Mức pin (%)</span>
+            <strong class="sync-bat-label">85%</strong>
+          </div>
+          <input type="range" class="sync-bat-slider" min="0" max="100" step="1" value="85" />
+          <div class="preset-row">
+            <button type="button" class="preset-btn bat-preset" data-val="15">15% Yếu</button>
+            <button type="button" class="preset-btn bat-preset" data-val="50">50%</button>
+            <button type="button" class="preset-btn bat-preset" data-val="100">Sạc 100%</button>
+          </div>
+        </div>
+
+        <div class="control-box">
+          <div class="control-top">
+            <span>Nhiệt độ phòng (°C)</span>
+            <strong class="sync-amb-label">26°C</strong>
+          </div>
+          <input type="range" class="sync-amb-slider" min="15" max="45" step="1" value="26" />
+          <div class="preset-row">
+            <button type="button" class="preset-btn amb-preset" data-val="20">20°C</button>
+            <button type="button" class="preset-btn amb-preset" data-val="28">28°C</button>
+            <button type="button" class="preset-btn amb-preset" data-val="40">40°C</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="panel-dungeon">
+      <div class="panel-title">
+        <span id="dungeonStageTitle">Hầm Ngục Quá Nhiệt · Tầng 1/4</span>
+        <button type="button" id="coolSkillBtn" class="btn-mini">Tản Nhiệt Băng (-25% Tải)</button>
+      </div>
+      <div class="dungeon-bar">
+        <div class="dungeon-fill" id="dungeonHpFill"></div>
+      </div>
+      <div class="info-note" id="dungeonDesc">
+        Giữ tải dưới ngưỡng nguy hiểm và sống sót qua 4 tầng nhiệt độ. Đạt 100% sẽ kích nổ thiết bị.
+      </div>
+      <div class="controls-grid">
+        <div class="control-box">
+          <div class="control-top">
+            <span>Mức tải hầm ngục</span>
+            <strong class="sync-load-label">25%</strong>
+          </div>
+          <input type="range" class="sync-load-slider" min="0" max="100" step="1" value="25" />
+        </div>
+        <div class="control-box">
+          <div class="control-top">
+            <span>Mức pin (%)</span>
+            <strong class="sync-bat-label">85%</strong>
+          </div>
+          <input type="range" class="sync-bat-slider" min="0" max="100" step="1" value="85" />
+        </div>
+        <div class="control-box">
+          <div class="control-top">
+            <span>Nhiệt độ phòng (°C)</span>
+            <strong class="sync-amb-label">26°C</strong>
+          </div>
+          <input type="range" class="sync-amb-slider" min="15" max="45" step="1" value="26" />
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="panel-edit">
+      <div class="panel-title">
+        <span>Tùy chỉnh khung máy &amp; điều kiện môi trường</span>
+        <span class="info-note">Mặt lưng trơn trước khi nổ · Văng linh kiện khi đạt 100%</span>
+      </div>
+
+      <div class="color-row" id="colorPicker">
+        <button type="button" class="color-chip active" data-theme="silver">
+          <span class="swatch" style="background:#e2e8f0;"></span> Trắng Sứ
+        </button>
+        <button type="button" class="color-chip" data-theme="obsidian">
+          <span class="swatch" style="background:#1e293b;"></span> Đen Obsidian
+        </button>
+        <button type="button" class="color-chip" data-theme="emerald">
+          <span class="swatch" style="background:#10b981;"></span> Xanh Ngọc
+        </button>
+        <button type="button" class="color-chip" data-theme="crimson">
+          <span class="swatch" style="background:#ef4444;"></span> Đỏ Racing
+        </button>
+      </div>
+
+      <div class="controls-grid">
+        <div class="control-box">
+          <div class="control-top">
+            <span>Mức tải (%)</span>
+            <strong class="sync-load-label">25%</strong>
+          </div>
+          <input type="range" class="sync-load-slider" min="0" max="100" step="1" value="25" />
+        </div>
+
+        <div class="control-box">
+          <div class="control-top">
+            <span>Mức pin (%)</span>
+            <strong class="sync-bat-label">85%</strong>
+          </div>
+          <input type="range" class="sync-bat-slider" min="0" max="100" step="1" value="85" />
+        </div>
+
+        <div class="control-box">
+          <div class="control-top">
+            <span>Nhiệt độ phòng (°C)</span>
+            <strong class="sync-amb-label">26°C</strong>
+          </div>
+          <input type="range" class="sync-amb-slider" min="15" max="45" step="1" value="26" />
+        </div>
+
+        <div class="control-box">
+          <div class="control-top">
+            <span>Lực văng linh kiện</span>
+            <strong id="blastForceLabel">1.0x</strong>
+          </div>
+          <input type="range" id="blastForceSlider" min="0.6" max="1.6" step="0.1" value="1.0" />
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      const THEMES = {
+        silver: { top: "#f8fafc", mid: "#e2e8f0", bot: "#cbd5e1", border: "#94a3b8" },
+        obsidian: { top: "#334155", mid: "#1e293b", bot: "#0f172a", border: "#475569" },
+        emerald: { top: "#34d399", mid: "#10b981", bot: "#047857", border: "#6ee7b7" },
+        crimson: { top: "#f87171", mid: "#ef4444", bot: "#991b1b", border: "#fca5a5" }
+      };
+
+      const GAME_PROFILES = {
+        stress: { name: "Stress Test", baseLoad: 25, fpsCap: 60 },
+        freefire: { name: "Free Fire", baseLoad: 48, fpsCap: 120 },
+        lienquan: { name: "Liên Quân", baseLoad: 56, fpsCap: 120 },
+        genshin: { name: "Genshin", baseLoad: 78, fpsCap: 60 }
+      };
+
+      const state = {
+        tab: "test",
+        game: "stress",
+        load: 25,
+        battery: 85,
+        ambient: 26,
+        temp: 34.0,
+        fps: 60,
+        autoRamp: false,
+        exploded: false,
+        restoring: false,
+        soundEnabled: true,
+        blastForce: 1.0,
+        dungeonIntegrity: 100,
+        isDraggingSlider: false,
+        lastSimTime: performance.now(),
+        fxActiveUntil: 0,
+        batDrainAcc: 0
+      };
+
+      const phoneBody = document.getElementById("phoneBody");
+      const phoneHeatTint = document.getElementById("phoneHeatTint");
+      const phoneArena = document.getElementById("phoneArena");
+      const partsLayer = document.getElementById("partsLayer");
+      const fxCanvas = document.getElementById("fxCanvas");
+      const ctx = fxCanvas.getContext("2d");
+
+      const loadSliders = Array.from(document.querySelectorAll(".sync-load-slider"));
+      const loadLabels = Array.from(document.querySelectorAll(".sync-load-label"));
+      const batSliders = Array.from(document.querySelectorAll(".sync-bat-slider"));
+      const batLabels = Array.from(document.querySelectorAll(".sync-bat-label"));
+      const ambSliders = Array.from(document.querySelectorAll(".sync-amb-slider"));
+      const ambLabels = Array.from(document.querySelectorAll(".sync-amb-label"));
+
+      const topLoadText = document.getElementById("topLoadText");
+      const topTempText = document.getElementById("topTempText");
+      const topBatText = document.getElementById("topBatText");
+      const statusDot = document.getElementById("statusDot");
+      const statusText = document.getElementById("statusText");
+
+      const fpsVal = document.getElementById("fpsVal");
+      const tempVal = document.getElementById("tempVal");
+      const batVal = document.getElementById("batVal");
+      const ambVal = document.getElementById("ambVal");
+
+      const autoRampBtn = document.getElementById("autoRampBtn");
+      const triggerBoomBtn = document.getElementById("triggerBoomBtn");
+      const restoreBtn = document.getElementById("restoreBtn");
+      const soundToggleBtn = document.getElementById("soundToggleBtn");
+      const blastForceSlider = document.getElementById("blastForceSlider");
+      const blastForceLabel = document.getElementById("blastForceLabel");
+      const coolSkillBtn = document.getElementById("coolSkillBtn");
+      const dungeonHpFill = document.getElementById("dungeonHpFill");
+      const dungeonStageTitle = document.getElementById("dungeonStageTitle");
+
+      let audioCtx = null;
+      function playExplosionSound() {
+        if (!state.soundEnabled) return;
+        try {
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(140, now);
+          osc.frequency.exponentialRampToValueAtTime(34, now + 0.36);
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.39);
+        } catch (_) {}
+      }
+
+      const PART_SPECS = [
+        { cls: "part-chip", label: "8s G4", mass: 1.0 },
+        { cls: "part-battery", label: "PIN", mass: 1.3 },
+        { cls: "part-camera", label: "CAM", mass: 1.1 },
+        { cls: "part-vc", label: "VC", mass: 0.9 },
+        { cls: "part-coil", label: "QI", mass: 0.9 },
+        { cls: "part-shard", label: "", mass: 0.7 },
+        { cls: "part-shard", label: "", mass: 0.75 },
+        { cls: "part-shard", label: "", mass: 0.8 },
+        { cls: "part-shard", label: "", mass: 0.7 },
+        { cls: "part-screw", label: "", mass: 0.5 },
+        { cls: "part-screw", label: "", mass: 0.5 },
+        { cls: "part-screw", label: "", mass: 0.5 }
+      ];
+
+      const parts = PART_SPECS.map((spec, idx) => {
+        const el = document.createElement("div");
+        el.className = `part-piece ${spec.cls}`;
+        if (spec.label) el.textContent = spec.label;
+        partsLayer.appendChild(el);
+        return {
+          el,
+          idx,
+          mass: spec.mass,
+          x: 0,
+          y: 0,
+          vx: 0,
+          vy: 0,
+          rot: 0,
+          vrot: 0,
+          active: false
+        };
+      });
+
+      let shockwaves = [];
+      let sparks = [];
+
+      function resizeCanvas() {
+        const rect = phoneArena.getBoundingClientRect();
+        fxCanvas.width = Math.max(1, Math.floor(rect.width));
+        fxCanvas.height = Math.max(1, Math.floor(rect.height));
+      }
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      function triggerExplosion() {
+        if (state.exploded) return;
+        state.exploded = true;
+        state.restoring = false;
+        state.autoRamp = false;
+        state.load = 100;
+        phoneBody.classList.add("exploded");
+
+        const rect = phoneArena.getBoundingClientRect();
+        const maxX = rect.width * 0.42;
+        const maxY = rect.height * 0.36;
+
+        parts.forEach((p, i) => {
+          const angle = ((i * 137.5) % 360) * (Math.PI / 180) + (Math.random() - 0.5) * 0.4;
+          const speed = (150 + Math.random() * 210) * state.blastForce / p.mass;
+          p.x = (Math.random() - 0.5) * 30;
+          p.y = (Math.random() - 0.5) * 40;
+          p.vx = Math.cos(angle) * speed;
+          p.vy = Math.sin(angle) * speed - 90 * state.blastForce;
+          p.rot = 0;
+          p.vrot = (Math.random() - 0.5) * 520;
+          p.active = true;
+          p.el.classList.add("visible");
+          p.el.style.maxWidth = `${maxX * 2}px`;
+          p.el.style.maxHeight = `${maxY * 2}px`;
+        });
+
+        shockwaves.push({
+          x: fxCanvas.width * 0.5,
+          y: fxCanvas.height * 0.5,
+          r: 12,
+          maxR: 135,
+          alpha: 0.7
+        });
+
+        for (let i = 0; i < 16; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const sp = 70 + Math.random() * 150;
+          sparks.push({
+            x: fxCanvas.width * 0.5,
+            y: fxCanvas.height * 0.5,
+            vx: Math.cos(a) * sp,
+            vy: Math.sin(a) * sp,
+            life: 0.35 + Math.random() * 0.25
+          });
+        }
+
+        state.fxActiveUntil = performance.now() + 900;
+        playExplosionSound();
+        syncSimulationState();
+      }
+
+      function restoreDevice() {
+        state.exploded = false;
+        state.restoring = true;
+        state.autoRamp = false;
+        state.load = 25;
+        state.dungeonIntegrity = 100;
+        phoneBody.classList.remove("exploded");
+        parts.forEach((p) => {
+          p.active = true;
+          p.el.classList.add("visible");
+        });
+        state.fxActiveUntil = performance.now() + 700;
+        syncSimulationState();
+      }
+
+      function setLoadValue(val, fromUser = true) {
+        const clamped = Math.max(0, Math.min(100, Math.round(Number(val) || 0)));
+        if (fromUser) {
+          state.autoRamp = false;
+        }
+        if (clamped >= 100) {
+          state.load = 100;
+          syncSimulationState();
+          triggerExplosion();
+          return;
+        }
+        if (state.exploded && clamped < 100) {
+          state.exploded = false;
+          state.restoring = false;
+          phoneBody.classList.remove("exploded");
+          parts.forEach((p) => {
+            p.active = false;
+            p.el.classList.remove("visible");
+            p.el.style.transform = "translate3d(-50%, -50%, 0)";
+          });
+        }
+        state.load = clamped;
+        syncSimulationState();
+      }
+
+      function setBatteryValue(val) {
+        state.battery = Math.max(0, Math.min(100, Math.round(Number(val) || 0)));
+        syncSimulationState();
+      }
+
+      function setAmbientValue(val) {
+        state.ambient = Math.max(15, Math.min(45, Math.round(Number(val) || 26)));
+        syncSimulationState();
+      }
+
+      function syncSimulationState() {
+        const targetTemp = state.ambient + state.load * 0.42 + (100 - state.battery) * 0.03;
+        state.temp = Number((state.temp * 0.75 + targetTemp * 0.25).toFixed(1));
+
+        const profile = GAME_PROFILES[state.game] || GAME_PROFILES.stress;
+        const loadPenalty = Math.max(0, (state.load - 45) * 0.75);
+        state.fps = state.exploded
+          ? 0
+          : Math.max(18, Math.min(profile.fpsCap, Math.round(profile.fpsCap - loadPenalty)));
+
+        loadSliders.forEach((s) => {
+          if (Number(s.value) !== state.load) s.value = String(state.load);
+        });
+        loadLabels.forEach((l) => {
+          l.textContent = `${state.load}%`;
+        });
+
+        batSliders.forEach((s) => {
+          if (Number(s.value) !== state.battery) s.value = String(state.battery);
+        });
+        batLabels.forEach((l) => {
+          l.textContent = `${state.battery}%`;
+        });
+
+        ambSliders.forEach((s) => {
+          if (Number(s.value) !== state.ambient) s.value = String(state.ambient);
+        });
+        ambLabels.forEach((l) => {
+          l.textContent = `${state.ambient}°C`;
+        });
+
+        topLoadText.textContent = `${state.load}%`;
+        topTempText.textContent = `${state.temp.toFixed(1)}°C`;
+        topBatText.textContent = `${state.battery}%`;
+
+        fpsVal.textContent = `${state.fps} FPS`;
+        tempVal.textContent = `${state.temp.toFixed(1)}°C`;
+        batVal.textContent = `${state.battery}%`;
+        ambVal.textContent = `${state.ambient}°C`;
+
+        autoRampBtn.textContent = `Tự động tăng tải: ${state.autoRamp ? "Bật" : "Tắt"}`;
+        autoRampBtn.classList.toggle("active-toggle", state.autoRamp);
+
+        soundToggleBtn.textContent = `Âm thanh: ${state.soundEnabled ? "Bật" : "Tắt"}`;
+        soundToggleBtn.classList.toggle("active-toggle", state.soundEnabled);
+
+        blastForceLabel.textContent = `${state.blastForce.toFixed(1)}x`;
+
+        const heatRatio = Math.max(0, Math.min(1, (state.load - 35) / 65));
+        phoneHeatTint.style.opacity = state.exploded ? "0" : String(heatRatio * 0.7);
+        if (!state.exploded && state.load >= 75) {
+          const jx = (Math.random() - 0.5) * ((state.load - 70) * 0.14);
+          const jy = (Math.random() - 0.5) * ((state.load - 70) * 0.14);
+          phoneBody.style.transform = `translate3d(${jx.toFixed(1)}px, ${jy.toFixed(1)}px, 0)`;
+        } else if (!state.exploded) {
+          phoneBody.style.transform = "translate3d(0, 0, 0)";
+        }
+
+        statusDot.classList.remove("warn", "danger");
+        if (state.exploded) {
+          statusDot.classList.add("danger");
+          statusText.textContent = "Đã phát nổ · Văng linh kiện";
+        } else if (state.load >= 75 || state.temp >= 58) {
+          statusDot.classList.add("warn");
+          statusText.textContent = `${profile.name} · Quá nhiệt cao`;
+        } else {
+          statusText.textContent = `${profile.name} · Ổn định`;
+        }
+
+        const floor = Math.min(4, Math.floor((100 - state.dungeonIntegrity) / 25) + 1);
+        dungeonStageTitle.textContent = `Hầm Ngục Quá Nhiệt · Tầng ${floor}/4`;
+        dungeonHpFill.style.width = `${Math.max(0, Math.min(100, state.dungeonIntegrity))}%`;
+      }
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.tab;
+          state.tab = target;
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          document.querySelectorAll(".tab-panel").forEach((p) => {
+            p.classList.toggle("active", p.id === `panel-${target}`);
+          });
+        });
+      });
+
+      document.querySelectorAll(".game-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const g = btn.dataset.game;
+          state.game = g;
+          document.querySelectorAll(".game-btn").forEach((b) => {
+            b.classList.toggle("active", b.dataset.game === g);
+          });
+          setLoadValue(GAME_PROFILES[g].baseLoad, true);
+        });
+      });
+
+      function bindSliderGroup(sliders, setter) {
+        sliders.forEach((slider) => {
+          const onStart = () => {
+            state.isDraggingSlider = true;
+            state.autoRamp = false;
+          };
+          const onEnd = () => {
+            state.isDraggingSlider = false;
+            setter(slider.value, true);
+          };
+          slider.addEventListener("pointerdown", onStart);
+          slider.addEventListener("mousedown", onStart);
+          slider.addEventListener("touchstart", onStart, { passive: true });
+          slider.addEventListener("input", () => {
+            state.autoRamp = false;
+            setter(slider.value, true);
+          });
+          slider.addEventListener("change", onEnd);
+          slider.addEventListener("pointerup", onEnd);
+          slider.addEventListener("mouseup", onEnd);
+          slider.addEventListener("touchend", onEnd);
+        });
+      }
+
+      bindSliderGroup(loadSliders, setLoadValue);
+      bindSliderGroup(batSliders, setBatteryValue);
+      bindSliderGroup(ambSliders, setAmbientValue);
+
+      document.querySelectorAll(".load-preset").forEach((b) => {
+        b.addEventListener("click", () => setLoadValue(Number(b.dataset.val), true));
+      });
+      document.querySelectorAll(".bat-preset").forEach((b) => {
+        b.addEventListener("click", () => setBatteryValue(Number(b.dataset.val)));
+      });
+      document.querySelectorAll(".amb-preset").forEach((b) => {
+        b.addEventListener("click", () => setAmbientValue(Number(b.dataset.val)));
+      });
+
+      document.querySelectorAll(".color-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const theme = THEMES[chip.dataset.theme];
+          if (!theme) return;
+          document.querySelectorAll(".color-chip").forEach((c) => c.classList.toggle("active", c === chip));
+          const root = document.documentElement.style;
+          root.setProperty("--shell-top", theme.top);
+          root.setProperty("--shell-mid", theme.mid);
+          root.setProperty("--shell-bot", theme.bot);
+          root.setProperty("--shell-border", theme.border);
+        });
+      });
+
+      autoRampBtn.addEventListener("click", () => {
+        if (state.exploded) restoreDevice();
+        state.autoRamp = !state.autoRamp;
+        syncSimulationState();
+      });
+
+      triggerBoomBtn.addEventListener("click", () => {
+        setLoadValue(100, true);
+      });
+
+      restoreBtn.addEventListener("click", () => {
+        restoreDevice();
+      });
+
+      soundToggleBtn.addEventListener("click", () => {
+        state.soundEnabled = !state.soundEnabled;
+        syncSimulationState();
+      });
+
+      blastForceSlider.addEventListener("input", () => {
+        state.blastForce = Number(blastForceSlider.value) || 1.0;
+        syncSimulationState();
+      });
+
+      coolSkillBtn.addEventListener("click", () => {
+        setLoadValue(Math.max(0, state.load - 25), true);
+      });
+
+      function frameLoop(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - state.lastSimTime) / 1000));
+        state.lastSimTime = now;
+
+        if (!state.isDraggingSlider && state.autoRamp && !state.exploded) {
+          const nextLoad = state.load + dt * 16;
+          if (nextLoad >= 100) {
+            setLoadValue(100, false);
+          } else {
+            state.load = Math.round(nextLoad);
+            syncSimulationState();
+          }
+        }
+
+        if (!state.isDraggingSlider && !state.exploded && state.load >= 60 && state.battery > 0) {
+          state.batDrainAcc += dt * ((state.load - 50) * 0.03 + Math.max(0, state.ambient - 28) * 0.02);
+          if (state.batDrainAcc >= 1) {
+            const drop = Math.floor(state.batDrainAcc);
+            state.batDrainAcc -= drop;
+            state.battery = Math.max(0, state.battery - drop);
+            syncSimulationState();
+          }
+        }
+
+        if (!state.exploded && state.tab === "dungeon" && state.load > 70) {
+          state.dungeonIntegrity = Math.max(0, state.dungeonIntegrity - dt * (state.load - 65) * 0.45);
+          syncSimulationState();
+        }
+
+        const arenaRect = phoneArena.getBoundingClientRect();
+        const boundX = arenaRect.width * 0.43;
+        const boundY = arenaRect.height * 0.37;
+        let anyPartMoving = false;
+
+        parts.forEach((p) => {
+          if (!p.active) return;
+          if (state.exploded) {
+            p.vy += 520 * dt * p.mass;
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.rot += p.vrot * dt;
+
+            if (p.x > boundX) {
+              p.x = boundX;
+              p.vx *= -0.55;
+            } else if (p.x < -boundX) {
+              p.x = -boundX;
+              p.vx *= -0.55;
+            }
+
+            if (p.y > boundY) {
+              p.y = boundY;
+              p.vy *= -0.45;
+              p.vx *= 0.82;
+              p.vrot *= 0.78;
+            } else if (p.y < -boundY) {
+              p.y = -boundY;
+              p.vy *= -0.45;
+            }
+
+            if (Math.abs(p.vx) > 2 || Math.abs(p.vy) > 2) anyPartMoving = true;
+            p.el.style.transform = `translate3d(calc(-50% + ${p.x.toFixed(1)}px), calc(-50% + ${p.y.toFixed(1)}px), 0) rotate(${p.rot.toFixed(1)}deg)`;
+          } else if (state.restoring) {
+            p.x += (0 - p.x) * Math.min(1, dt * 11);
+            p.y += (0 - p.y) * Math.min(1, dt * 11);
+            p.rot += (0 - p.rot) * Math.min(1, dt * 11);
+            p.el.style.transform = `translate3d(calc(-50% + ${p.x.toFixed(1)}px), calc(-50% + ${p.y.toFixed(1)}px), 0) rotate(${p.rot.toFixed(1)}deg)`;
+            if (Math.hypot(p.x, p.y) < 1.5 && Math.abs(p.rot) < 1) {
+              p.x = 0;
+              p.y = 0;
+              p.rot = 0;
+              p.active = false;
+              p.el.classList.remove("visible");
+              p.el.style.transform = "translate3d(-50%, -50%, 0)";
+            } else {
+              anyPartMoving = true;
+            }
+          }
+        });
+
+        if (state.restoring && !anyPartMoving) {
+          state.restoring = false;
+        }
+
+        if (shockwaves.length > 0 || sparks.length > 0 || now < state.fxActiveUntil) {
+          ctx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+
+          for (let i = shockwaves.length - 1; i >= 0; i--) {
+            const sw = shockwaves[i];
+            sw.r += 340 * dt;
+            sw.alpha -= 1.8 * dt;
+            if (sw.alpha <= 0 || sw.r >= sw.maxR) {
+              shockwaves.splice(i, 1);
+              continue;
+            }
+            ctx.beginPath();
+            ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+            ctx.strokeStyle = `rgba(251, 191, 36, ${sw.alpha.toFixed(2)})`;
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+          }
+
+          for (let i = sparks.length - 1; i >= 0; i--) {
+            const sp = sparks[i];
+            sp.x += sp.vx * dt;
+            sp.y += sp.vy * dt;
+            sp.life -= dt;
+            if (sp.life <= 0) {
+              sparks.splice(i, 1);
+              continue;
+            }
+            ctx.fillStyle = `rgba(253, 224, 71, ${Math.min(1, sp.life * 2.5).toFixed(2)})`;
+            ctx.fillRect(sp.x - 1.5, sp.y - 1.5, 3, 3);
+          }
+        } else if (fxCanvas.width > 0) {
+          ctx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+        }
+
+        requestAnimationFrame(frameLoop);
+      }
+
+      syncSimulationState();
+      requestAnimationFrame(frameLoop);
+    })();
+  </script>
+</body>
+</html>
