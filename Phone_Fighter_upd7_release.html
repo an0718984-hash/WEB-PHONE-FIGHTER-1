@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b12">
+<title>Phone Fighter · upd7 release</title>
+<meta name="claude:search" content="Phone Fighter: game điện thoại đối kháng theo lượt. Quay gacha máy và trang bị, Dungeon 6 tầng, Solo Tháp vô tận có Boss Genshin Impact tầng 60, Balo, kim cương, nhạc nền và hiệu ứng, nền chiến đấu động, tài khoản lưu tiến trình. Giao diện tối, tối ưu cho điện thoại. Giống game gacha roguelike nhỏ.">
+<style>
+:root{--bg:#080b12;--card:#111722;--card2:#182231;--line:#293548;--text:#eef4ff;--muted:#93a4ba;--blue:#69b9ff;--cyan:#62e0ef;--green:#55d69a;--amber:#ffc46b;--red:#ff687d;--shell1:#f6f7fa;--shell2:#d8dde5;--shell3:#aeb8c7;--shellEdge:#8995a6;--shadow:0 18px 50px #0008}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#1d2a3e 0,#0a0e16 48%,#07090e 100%);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:14px 12px 32px}button,input{font:inherit}button{cursor:pointer}.app{width:min(1050px,100%);margin:auto;display:grid;gap:13px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 15px;background:#101722eF;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.brand{display:flex;align-items:center;gap:10px}.brand-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(145deg,#f8fafc,#9eabba);color:#111827;display:grid;place-items:center;font-weight:900;letter-spacing:-2px}.brand strong{display:block;letter-spacing:.08em;font-size:13px}.brand small{color:var(--muted);font-size:11px}.tabs{display:flex;gap:5px;flex-wrap:wrap}.tab{border:1px solid transparent;background:transparent;color:var(--muted);padding:8px 12px;border-radius:10px;font-weight:700}.tab.active{background:#21354b;color:#dff2ff;border-color:#41627f}.metrics{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px}.metrics b{color:var(--text);font-size:13px}.card{background:linear-gradient(145deg,#131c29,#0f151f);border:1px solid var(--line);border-radius:19px;padding:15px;box-shadow:var(--shadow)}.stage-head,.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}.status{display:flex;align-items:center;gap:8px;color:#dce9f8;font-weight:700}.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 14px currentColor}.dot.warn{background:var(--amber)}.dot.danger{background:var(--red)}.actions{display:flex;gap:7px;flex-wrap:wrap}.btn{border:1px solid #34465b;background:#1b2939;color:#eaf4ff;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:700}.btn:hover{border-color:var(--blue);filter:brightness(1.08)}.btn.primary{background:linear-gradient(135deg,#276da4,#24527e);border-color:#4b91c5}.btn.good{background:#16392f;border-color:#286c55;color:#aaf2d1}.btn.danger{background:#42212b;border-color:#8a3c4e;color:#ffc1cb}.btn:disabled{opacity:.45;cursor:not-allowed}.arena{height:420px;position:relative;overflow:hidden;border-radius:15px;border:1px solid #29384b;background:radial-gradient(ellipse at 50% 45%,#1b2a3d 0,#0b111b 60%,#080c13 100%);display:grid;place-items:center;isolation:isolate}.arena:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#b9d8ff0b 1px,transparent 1px),linear-gradient(90deg,#b9d8ff0b 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(transparent,#000 18%,#000 80%,transparent)}.spotlight{position:absolute;width:260px;height:390px;background:#8abfff0d;filter:blur(35px);border-radius:50%}.phone{position:relative;width:174px;height:350px;border-radius:31px;background:linear-gradient(135deg,var(--shell1),var(--shell2) 52%,var(--shell3));border:2px solid var(--shellEdge);box-shadow:0 25px 55px #000b,inset 0 0 0 2px #ffffff55;transition:transform .12s,opacity .2s;z-index:2;overflow:visible}.phone:before{content:"";position:absolute;right:-5px;top:95px;width:4px;height:56px;border-radius:0 4px 4px 0;background:var(--shellEdge)}.phone:after{content:"";position:absolute;left:-5px;top:75px;width:4px;height:39px;border-radius:4px 0 0 4px;background:var(--shellEdge)}.back{position:absolute;inset:0;border-radius:29px;overflow:hidden;background:linear-gradient(145deg,#ffffff2b,transparent 38%,#00000010)}.back-logo{position:absolute;left:0;right:0;top:57%;text-align:center;color:#394454;font-weight:800;letter-spacing:.2em;font-size:14px;text-shadow:0 1px #fff9}.camera-island{position:absolute;top:14px;left:13px;width:83px;height:112px;border-radius:21px;background:linear-gradient(145deg,#f9fbffb8,#aeb8c8a8);border:1px solid #ffffffa8;box-shadow:0 4px 12px #26364b55,inset 0 0 0 1px #ffffff88;padding:8px;display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.lens{border-radius:50%;width:31px;height:31px;background:radial-gradient(circle at 35% 30%,#8da3bd 0 8%,#182536 20%,#03070d 57%,#50617a 70%,#101722 78%);border:2px solid #6d7888;box-shadow:inset 0 0 5px #8cbaff}.flash{width:10px;height:10px;border-radius:50%;background:#fff3bd;box-shadow:0 0 7px #fff}.camera-island .flash{align-self:center;justify-self:center}.camera-label{position:absolute;top:132px;left:17px;color:#596575;font-size:6px;letter-spacing:.12em}.antenna{position:absolute;left:7px;right:7px;height:2px;background:#ffffff8a}.antenna.a{top:8px}.antenna.b{bottom:8px}.front{display:none;position:absolute;inset:0;border-radius:29px;background:#03060c;overflow:hidden;border:4px solid #252d39}.screen-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,#294a70 0,#101d31 42%,#05080e 80%)}.screen-ui{position:absolute;inset:24px 12px 15px;display:flex;flex-direction:column;justify-content:space-between;text-align:center}.screen-time{font-size:34px;font-weight:300;letter-spacing:-2px}.screen-date{font-size:9px;color:#b9cbe0}.screen-apps{display:flex;justify-content:center;gap:9px}.app-icon{width:24px;height:24px;border-radius:8px;background:linear-gradient(135deg,#8dcaff,#315d94)}.camera-hole{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;background:#000;border:1px solid #344052;z-index:3}.phone.front-view .back{display:none}.phone.front-view .front{display:block}.phone.front-view{background:#03060c}.heat{position:absolute;inset:0;border-radius:29px;background:radial-gradient(circle,#ff453c77,transparent 68%);opacity:0;pointer-events:none;z-index:5}.part{position:absolute;left:50%;top:50%;z-index:4;opacity:0;display:grid;place-items:center;color:white;font-size:9px;font-weight:800;text-shadow:0 1px 3px #000;transform:translate(-50%,-50%)}.part.show{opacity:1}.chip{width:46px;height:46px;background:linear-gradient(135deg,#33475f,#101a2a);border:2px solid #77c7ff;border-radius:8px}.battery{width:54px;height:80px;background:linear-gradient(135deg,#4b5e76,#1d2c40);border:2px solid #b8c9df;border-radius:8px}.camera-part{width:46px;height:46px;border-radius:12px;background:#111b2b;border:3px solid #8798ad}.glass{width:27px;height:39px;background:#b9d5edaa;border:1px solid white;clip-path:polygon(10% 0,100% 10%,80% 100%,0 80%)}#fx{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}.telemetry{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:11px}.tile{background:#182333;border:1px solid #2a3a4f;border-radius:12px;padding:10px}.tile small{display:block;color:var(--muted);font-size:11px}.tile b{font-size:19px}.panel{display:none;gap:13px}.panel.active{display:grid}.panel-title{font-size:17px;font-weight:800}.muted{color:var(--muted);font-size:12px}.control-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.control{background:#182333;border:1px solid #2a3a4f;border-radius:13px;padding:12px;display:grid;gap:8px}.control label{display:flex;justify-content:space-between;gap:8px;font-size:13px}.control label b{color:var(--cyan)}input[type=range]{width:100%;accent-color:#69b9ff}.presets{display:flex;gap:5px;flex-wrap:wrap}.preset{padding:5px 8px;border:1px solid #34465b;background:#111b29;color:#dceaff;border-radius:7px;font-size:11px}.game-buttons,.colors{display:flex;gap:7px;flex-wrap:wrap}.game-btn,.color-btn{padding:8px 11px;border:1px solid #34465b;background:#111b29;color:#dceaff;border-radius:9px;font-size:12px}.game-btn.active,.color-btn.active{border-color:var(--blue);background:#1c3851}.bar{height:12px;border-radius:20px;background:#273548;overflow:hidden}.bar>i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#52d79a,#ffcb70,#ff667e);transition:width .2s}.dungeon-hero{padding:15px;border-radius:14px;background:linear-gradient(120deg,#172a3d,#202038 65%,#3a2638);border:1px solid #43516c;display:grid;gap:9px}.dungeon-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dungeon-stat{padding:9px;background:#0b1320a8;border:1px solid #ffffff16;border-radius:10px}.dungeon-stat small{display:block;color:#aebbd0;font-size:10px}.dungeon-stat b{font-size:17px}.log{min-height:70px;max-height:140px;overflow:auto;background:#0b121d;border:1px solid #26364a;border-radius:10px;padding:10px;color:#c4d4e8;font-size:12px}.log p{margin:0 0 5px}.reward{font-size:13px;color:#b7f5d7}.note{color:var(--muted);font-size:12px;line-height:1.55}.section-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.pill{border:1px solid #3b526b;color:#c5e4ff;border-radius:99px;padding:4px 9px;font-size:11px}.hidden{display:none!important}.footer{text-align:center;color:#75869d;font-size:11px;padding:5px}
+
+/* VISUAL FIX v2: force the rear hardware details to remain visible on mobile browsers */
+.phone:not(.front-view) .back{display:block!important;visibility:visible!important;z-index:2;background:linear-gradient(145deg,#ffffff55 0%,#e4eaf2 36%,#cbd4df 100%)!important;border-radius:29px;}
+.phone:not(.front-view) .camera-island{display:grid!important;visibility:visible!important;z-index:5!important;top:15px;left:13px;width:91px;height:132px;border-radius:25px;background:linear-gradient(145deg,#f8fbff,#b8c4d3)!important;border:1px solid #7c899b;box-shadow:0 5px 15px #17263d66,inset 0 0 0 2px #ffffffb0;padding:8px;grid-template-columns:repeat(2,1fr);gap:7px;}
+.phone:not(.front-view) .lens{display:block!important;visibility:visible!important;width:33px;height:33px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#d7eaff 0 5%,#405a78 12%,#07111f 37%,#02050a 62%,#5e718b 72%,#101a29 82%)!important;border:3px solid #65748a;box-shadow:0 0 0 2px #dce5ef,inset 0 0 7px #8bc5ff;}
+.phone:not(.front-view) .flash{display:block!important;visibility:visible!important;width:12px;height:12px;border-radius:50%;background:#fff4c9!important;border:1px solid #d4c99e;box-shadow:0 0 9px #fff8c9;}
+.phone:not(.front-view) .camera-label{display:block!important;visibility:visible!important;z-index:5;top:153px;left:15px;color:#4a5667;font-size:6px;font-weight:900;letter-spacing:.13em;}
+.phone:not(.front-view) .back-logo{display:block!important;visibility:visible!important;z-index:5;top:58%;left:0;right:0;color:#263548!important;font-size:15px;font-weight:950;letter-spacing:.24em;text-align:center;text-shadow:0 1px 1px #fff;}
+.phone:not(.front-view) .antenna{z-index:4;background:#ffffffb8;height:2px;}
+.boss-panel{display:grid;grid-template-columns:82px 1fr;gap:12px;align-items:center;padding:12px;border:1px solid #65465d;border-radius:14px;background:linear-gradient(120deg,#211a2a,#141c2b 70%,#2d1c2a);}
+.boss-art{height:92px;border-radius:12px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 42%,#ff806b55,transparent 55%),linear-gradient(145deg,#38253b,#101725);border:1px solid #76536b;}
+.boss-art:before{content:'♟';position:absolute;inset:0;display:grid;place-items:center;color:#ff9b83;font-size:57px;text-shadow:0 0 18px #ff5b63;transform:scaleX(1.12);}
+.boss-art:after{content:'BOSS';position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:8px;font-weight:900;letter-spacing:.2em;color:#ffd5c8;}
+.boss-info{display:grid;gap:5px;min-width:0}.boss-info strong{font-size:13px}.boss-info small{font-size:11px;color:#b7c2d4}.boss-hp{height:8px;border-radius:20px;background:#402b37;overflow:hidden}.boss-hp i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ffb36b,#ff536b);transition:width .2s;}
+.boss-phase{font-size:10px;color:#ffbdad;font-weight:800;letter-spacing:.08em;}
+@media(max-width:640px){.boss-panel{grid-template-columns:68px 1fr;padding:9px;gap:9px}.boss-art{height:78px}.boss-art:before{font-size:48px}}
+@media(max-width:640px){body{padding:8px 8px 24px}.top{padding:10px}.tabs{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}.tab{padding:8px 4px;font-size:12px}.metrics{width:100%;justify-content:space-between;gap:6px}.arena{height:380px}.phone{transform:scale(.94)}.telemetry{grid-template-columns:repeat(2,1fr)}.tile b{font-size:17px}.card{padding:12px}.dungeon-stats{grid-template-columns:repeat(3,1fr)}.actions .btn{font-size:11px;padding:7px 9px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Gacha + turn-based dungeon V3 */
+.gacha-banner{border:1px solid #6651a6;border-radius:16px;padding:18px;background:radial-gradient(circle at 50% 0,#754bd955,transparent 55%),linear-gradient(135deg,#211b3b,#111827 70%);text-align:center;position:relative;overflow:hidden}
+.gacha-banner:before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent,#a78bfa22,transparent 30%);animation:spinGlow 9s linear infinite;pointer-events:none}
+@keyframes spinGlow{to{transform:rotate(360deg)}}
+.gacha-orb{width:116px;height:116px;margin:12px auto;border-radius:50%;display:grid;place-items:center;font-size:42px;background:radial-gradient(circle at 35% 28%,#fff,#c4b5fd 12%,#754bd9 42%,#21133e 72%);box-shadow:0 0 22px #a78bfa99,0 0 65px #8b5cf655;transition:transform .3s}
+.gacha-banner.rolling .gacha-orb{animation:rollPulse .45s ease-in-out infinite alternate}
+@keyframes rollPulse{to{transform:rotate(18deg) scale(1.13);filter:brightness(1.5)}}
+.gacha-result{display:none;margin:12px auto 0;max-width:420px;padding:14px;border-radius:14px;background:linear-gradient(145deg,#1d2c43,#171a31);border:1px solid #8b79d8;box-shadow:0 0 28px #8b5cf644;animation:resultIn .45s ease both}
+.gacha-result.show{display:block}.gacha-result.common{border-color:#9aa8b8}.gacha-result.rare{border-color:#bd8cff;box-shadow:0 0 30px #a855f766}
+@keyframes resultIn{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:none}}
+.machine-icon{font-size:38px;margin:6px}.odds-grid,.machine-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px}
+.machine-card{padding:12px;border-radius:12px;background:#182333;border:1px solid #34465b}.machine-card strong{display:block}.machine-card small{color:var(--muted)}
+.odds-line{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-bottom:1px solid #ffffff12;font-size:13px}.history{max-height:230px;overflow:auto;display:grid;gap:7px}.history-item{display:flex;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:10px;background:#101a28;border:1px solid #2a3a4f;font-size:12px}
+.coin-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:99px;background:#493817;border:1px solid #a77b2b;color:#ffdc83;font-weight:800}
+.action-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.combat-btn{padding:13px 8px;border:1px solid #3a526e;border-radius:12px;background:linear-gradient(145deg,#1b2c41,#111b29);color:#eef4ff;font-weight:800}.combat-btn.attack{border-color:#9c4e5c;background:linear-gradient(145deg,#482433,#211722)}.combat-btn.defend{border-color:#4c83a6;background:linear-gradient(145deg,#183c55,#142331)}.combat-btn.retreat{border-color:#8a7042;background:linear-gradient(145deg,#41351e,#211d17)}
+.combat-btn:disabled{opacity:.4}.combat-status{display:grid;gap:7px}.health-bar{height:11px;border-radius:20px;background:#273548;overflow:hidden}.health-bar i{display:block;height:100%;background:linear-gradient(90deg,#55d69a,#ffc46b,#ff687d);transition:width .2s}
+.login-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.login-row input{min-width:0;flex:1;padding:9px 11px;border-radius:9px;background:#0c1420;border:1px solid #34465b;color:var(--text)}
+@media(max-width:640px){.action-grid{grid-template-columns:1fr 1fr}.combat-btn.retreat{grid-column:1/-1}.gacha-orb{width:96px;height:96px}}
+
+
+.machine-select-row{display:grid;gap:8px;margin-bottom:12px}
+.machine-select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--text)}
+.battle-scene{position:relative;overflow:hidden;border:1px solid #52617d;border-radius:18px;padding:14px;margin:12px 0;background:radial-gradient(ellipse at 50% 0%,#394b79 0%,#171f38 48%,#090e1b 100%);box-shadow:inset 0 0 45px #738cff18;transition:filter .25s,transform .25s}
+.battle-scene.scene-change{animation:sceneChange .65s ease}
+@keyframes sceneChange{0%{opacity:.35;transform:scale(.97);filter:blur(5px)}55%{opacity:1;transform:scale(1.015);filter:blur(0)}100%{transform:scale(1)}}
+.scene-top,.scene-versus{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.scene-top{font-size:11px;letter-spacing:1.3px;color:#b8c9ff;font-weight:900}
+.scene-top span:last-child{padding:5px 9px;border-radius:99px;background:#ffffff15}
+.scene-versus{padding:18px 0 12px}
+.scene-unit{display:flex;flex:1;min-width:0;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.unit-phone{width:66px;height:94px;border:3px solid #d7e5f9;border-radius:15px;background:linear-gradient(145deg,#f8fbff,#8e9cb1);display:grid;place-items:center;font-size:32px;box-shadow:0 0 22px #83baff45}
+.enemy-phone{background:linear-gradient(145deg,#ffdfdf,#a83249);border-color:#ffb1b9;box-shadow:0 0 22px #ff4b6a55}
+.scene-unit b{font-size:12px;line-height:1.3}
+.scene-unit small{font-size:9px;color:#a9b8d2;letter-spacing:.7px}
+.versus-mark{font-weight:1000;font-size:18px;color:#ffcc76;text-shadow:0 0 14px #ff9f43}
+.scene-caption{border-top:1px solid #ffffff20;padding-top:10px;color:#c9d7f1;font-size:12px;text-align:center}
+.self-destruct{grid-column:1/-1!important;border-color:#a83b4c!important;background:linear-gradient(135deg,#501b2a,#24101c)!important;color:#ffd5dc!important}
+.self-destruct:disabled{opacity:.38}
+.tower-locked{text-align:center;padding:36px 18px;background:radial-gradient(circle at 50% 0%,#37436d,#111722 60%);border:1px solid var(--line);border-radius:18px}
+.tower-icon{font-size:58px;filter:drop-shadow(0 0 18px #9e8aff)}
+.tower-locked h2{letter-spacing:3px;margin:12px 0 4px}
+.tower-locked p{max-width:420px;margin:12px auto 20px;color:var(--muted);line-height:1.6}
+
+/* V5: rarity, skills fx, account */
+.gacha-result.legend{border-color:#ffc46b;box-shadow:0 0 34px #ffc46b77}.gacha-result.mythic{border-color:#ff687d;box-shadow:0 0 38px #ff687d88}.gacha-result.ultra{border-color:#62e0ef;box-shadow:0 0 44px #62e0efaa}.gacha-result.secret{border-color:#fff;box-shadow:0 0 55px #fffc;animation:resultIn .45s ease both,spinGlow 0s}
+.acc-input{width:100%;padding:10px 12px;border-radius:9px;background:#0c1420;border:1px solid #34465b;color:var(--text)}textarea.acc-input{resize:vertical;font-size:11px}
+.unit-phone{transition:filter .3s}.skin-spin{animation:jumpSpin 2.8s ease-in-out infinite}
+@keyframes jumpSpin{0%,55%,100%{transform:translateY(0) rotate(0)}15%{transform:translateY(-52px) rotate(180deg)}30%{transform:translateY(-52px) rotate(360deg)}45%{transform:translateY(0) rotate(360deg)}}
+.fx-spin{animation:bigSpin 1s ease!important}@keyframes bigSpin{0%{transform:translateY(0) rotate(0)}35%{transform:translateY(-80px) rotate(360deg) scale(1.15)}70%{transform:translateY(-80px) rotate(720deg) scale(1.15)}100%{transform:translateY(0) rotate(720deg)}}
+.is-frozen{filter:hue-rotate(160deg) brightness(1.35) saturate(1.6);box-shadow:0 0 30px #8ee9ff,inset 0 0 18px #fff!important}.fx-ice{animation:iceHit .9s ease}@keyframes iceHit{0%{filter:brightness(3) hue-rotate(160deg)}100%{filter:hue-rotate(160deg) brightness(1.35)}}
+.is-burning{animation:burnPulse .5s ease-in-out infinite alternate!important}@keyframes burnPulse{from{box-shadow:0 0 14px #ff7a1a}to{box-shadow:0 0 36px #ff2a00;transform:scale(1.05)}}
+.shake{animation:shk .12s linear 6}@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.roar{position:absolute;inset:0;z-index:9;display:grid;place-items:center;text-align:center;background:radial-gradient(circle,#ff1e3c66,#000a);color:#ff3b57;font-weight:1000;font-size:30px;line-height:1.1;text-shadow:0 0 22px #f03;pointer-events:none;animation:roarIn 1.3s ease both}.roar small{font-size:22px;color:#fff}@keyframes roarIn{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.25)}100%{opacity:0;transform:scale(1.5)}}
+.eq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:8px 0}.eq-grid select{margin-top:4px;padding:9px;font-size:12px}
+.scene-unit{position:relative}.pop{position:absolute;top:2px;left:50%;transform:translateX(-50%);font-weight:1000;font-size:20px;color:#ff687d;text-shadow:0 2px 6px #000;pointer-events:none;white-space:nowrap;z-index:6;animation:popUp .95s ease-out forwards}
+.pop.heal{color:#55d69a}.pop.good{color:#62e0ef}.pop.crit{color:#ffc46b;font-size:24px}@keyframes popUp{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}20%{opacity:1;transform:translate(-50%,-4px) scale(1.25)}100%{opacity:0;transform:translate(-50%,-46px) scale(1)}}
+.lunge-r{animation:lungeR .42s ease!important}.lunge-l{animation:lungeL .42s ease!important}
+@keyframes lungeR{0%{transform:translateX(0)}40%{transform:translateX(70px) scale(1.12) rotate(8deg)}100%{transform:none}}@keyframes lungeL{0%{transform:translateX(0)}40%{transform:translateX(-70px) scale(1.12) rotate(-8deg)}100%{transform:none}}
+.hurt{animation:hurtK .42s ease!important}@keyframes hurtK{0%,100%{filter:none;transform:none}25%{filter:brightness(2.6) sepia(1) hue-rotate(-40deg) saturate(5);transform:translateX(-8px)}60%{transform:translateX(7px)}}
+.guard{animation:guardK .8s ease!important}@keyframes guardK{0%,100%{box-shadow:0 0 22px #83baff45}40%{box-shadow:0 0 0 6px #62e0efcc,0 0 40px #62e0ef}}
+.cards-row{display:grid;gap:8px;padding:12px;border:1px solid #6651a6;border-radius:14px;background:linear-gradient(145deg,#211b3b,#111827)}.card-pick{text-align:left;padding:12px;border-color:#8b79d8}
+.battle-scene>:not(.roar){position:relative;z-index:1}.battle-scene::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.75}
+.bg-lab{background:radial-gradient(ellipse at 50% 0%,#394b79 0%,#171f38 48%,#090e1b 100%)!important}.bg-lab::before{background-image:linear-gradient(#5b8cff26 1px,transparent 1px),linear-gradient(90deg,#5b8cff26 1px,transparent 1px);background-size:28px 28px;animation:gridMove 7s linear infinite}
+.bg-forest{background:radial-gradient(ellipse at 50% 0%,#2f7d57 0%,#0f3025 55%,#04100c 100%)!important;border-color:#3d9b6f!important}.bg-forest::before{background-image:radial-gradient(circle,#7dffb8cc 1.5px,transparent 2.5px);background-size:38px 38px;animation:bgRise 5s linear infinite}
+.bg-lava{background:radial-gradient(ellipse at 50% 100%,#d9480f 0%,#6b1d0b 45%,#1a0709 100%)!important;border-color:#c2410c!important}.bg-lava::before{background-image:radial-gradient(circle,#ffb347 1.5px,transparent 3px);background-size:46px 46px;animation:bgRise 3.5s linear infinite}
+.bg-ice{background:radial-gradient(ellipse at 50% 0%,#63cdf5 0%,#1a4a70 50%,#06182b 100%)!important;border-color:#62e0ef!important}.bg-ice::before{background-image:radial-gradient(circle,#fff 1.5px,transparent 3px);background-size:42px 42px;animation:bgFall 6s linear infinite}
+.bg-space{background:radial-gradient(ellipse at 30% 20%,#3d2c80 0%,#0c0a26 55%,#02020a 100%)!important;border-color:#7a62d6!important}.bg-space::before{background-image:radial-gradient(circle,#fff 1px,transparent 2px),radial-gradient(circle,#b8a8ff 1px,transparent 2px);background-size:57px 57px,91px 91px;background-position:0 0,23px 41px;animation:bgTw 3s ease-in-out infinite}
+.bg-neon{background:linear-gradient(180deg,#2d0b52 0%,#0b0721 60%,#1d0836 100%)!important;border-color:#ff4fd8!important}.bg-neon::before{background-image:linear-gradient(#ff4fd855 1px,transparent 1px),linear-gradient(90deg,#4fe0ff44 1px,transparent 1px);background-size:34px 34px;animation:gridMove 3s linear infinite}
+@keyframes gridMove{to{background-position:28px 28px}}@keyframes bgRise{to{background-position:0 -76px}}@keyframes bgFall{to{background-position:0 84px}}@keyframes bgTw{50%{opacity:.25}}
+.tab{display:flex;align-items:center;justify-content:center;gap:6px}.tab .ti{font-size:16px}.howto summary{cursor:pointer}.howto ol{margin:8px 0 0 18px;padding:0;line-height:1.55;font-size:13px;color:#c9d6ee}
+@media(max-width:640px){
+ .tabs{position:fixed!important;left:0;right:0;bottom:0;z-index:60;display:flex!important;gap:4px;width:100%!important;overflow-x:auto;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:#0a111fee;border-top:1px solid #33435e;backdrop-filter:blur(10px);scrollbar-width:none}
+ .tabs::-webkit-scrollbar{display:none}.tab{flex:0 0 auto;min-width:66px;flex-direction:column!important;gap:1px!important;font-size:11px!important;padding:6px 8px!important;border-radius:12px}.tab .ti{font-size:21px}
+ body{padding-bottom:92px!important}.btn{min-height:46px;font-size:14px}.combat-btn{min-height:54px;font-size:14px}.pop{font-size:22px}
+}
+:where(.unit-phone){animation:idleFloat 3.2s ease-in-out infinite}:where(.enemy-phone){animation-delay:-1.5s}@keyframes idleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.unit-phone{position:relative;border-color:var(--rc,#d7e5f9);box-shadow:0 0 22px var(--rc,#83baff),inset 0 0 14px #ffffff55}
+.unit-phone::before{content:"";position:absolute;top:6px;left:6px;width:20px;height:20px;border-radius:7px;background:#1b2436cc;box-shadow:inset 0 0 0 2px #ffffff40}
+.unit-phone::after{content:"";position:absolute;top:12px;left:12px;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle,#bcd8ff,#2b4f8f);box-shadow:9px 0 0 -1px #2b4f8f}
+.unit-phone.big-boss{width:84px;height:118px;font-size:40px}.boss-aura{filter:drop-shadow(0 0 14px #ff3b57)}.genshin-aura{filter:drop-shadow(0 0 18px #ffd36b) drop-shadow(0 0 30px #8b5cf6)}
+.health-bar{position:relative;overflow:hidden}.health-bar::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--gw,100%);background:#ffffffaa;transition:width .8s ease .35s;z-index:0}.health-bar>i{position:relative;z-index:1;transition:width .28s ease}
+.battle-scene>#fxCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.battle-scene>#flashLayer{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0}.battle-scene>#flashLayer.on{animation:flashA .38s ease-out}@keyframes flashA{0%{opacity:.85}100%{opacity:0}}
+.battle-scene.lowhp::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;box-shadow:inset 0 0 80px #ff1e3ccc;animation:lowPulse 1.1s ease-in-out infinite}@keyframes lowPulse{0%,100%{opacity:.35}50%{opacity:1}}
+.gacha-banner>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}.gflash{animation:gFlash .7s ease-out}@keyframes gFlash{0%{filter:brightness(2.4) saturate(1.6)}100%{filter:none}}
+.gacha-result.show{animation:resultPop .6s cubic-bezier(.2,1.4,.4,1) both}@keyframes resultPop{0%{opacity:0;transform:scale(.4) rotate(-6deg)}100%{opacity:1;transform:none}}
+.sheet{position:fixed;inset:0;z-index:200;background:#000b;display:grid;place-items:end center}.sheet.hidden{display:none!important}.sheet-card{width:min(520px,100%);background:#121a2b;border:1px solid #3a4a68;border-radius:20px 20px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));display:grid;gap:12px;max-height:88vh;overflow:auto}
+.sl{display:grid;gap:6px;font-size:13px;color:#b9c8e2}.sl input[type=range]{width:100%;accent-color:#8b79d8;height:28px}
+/* v8: skins, panels, bag, buttons, performance */
+.phone[data-skin=infinix]:not(.front-view) .back{background:linear-gradient(145deg,#5ff0c5,#0b8a6c 55%,#04382f)!important}.phone[data-skin=infinix]:not(.front-view) .back-logo{color:#eafff8!important}
+.phone[data-skin=realme]:not(.front-view) .back{background:linear-gradient(145deg,#fff09a,#f5b800 55%,#b87f00)!important}.phone[data-skin=realme]:not(.front-view) .back-logo{color:#3b2a00!important}
+.phone[data-skin=shark]:not(.front-view) .back{background:linear-gradient(115deg,#1f2428 0 64%,#2cff7a 64% 66%,#0a0d0f 66%)!important}.phone[data-skin=shark]:not(.front-view) .back-logo{color:#2cff7a!important;text-shadow:0 0 8px #2cff7a99!important}.phone[data-skin=shark]:not(.front-view) .camera-label{color:#9fffc4!important}
+.phone[data-skin=redmagic]:not(.front-view) .back{background:linear-gradient(145deg,#262a33,#0b0c10 60%,#5a0010)!important}.phone[data-skin=redmagic]:not(.front-view) .back-logo{color:#ff2a3d!important;text-shadow:0 0 10px #ff2a3d99!important}.phone[data-skin=redmagic]:not(.front-view) .camera-label{color:#ff9aa5!important}
+.phone[data-skin=rog]:not(.front-view) .back{background:linear-gradient(115deg,#0d0d10 0 58%,#c1121f 58% 62%,#0d0d10 62% 70%,#e5e5e5 70% 71%,#0d0d10 71%)!important}.phone[data-skin=rog]:not(.front-view) .back-logo{color:#fff!important;text-shadow:0 0 10px #ff2a3d!important}.phone[data-skin=rog]:not(.front-view) .camera-label{color:#ff9aa5!important}
+.phone[data-skin=iqoo]:not(.front-view) .back{background:linear-gradient(90deg,transparent 60%,#ff6a00 60% 66%,#17171c 66% 72%,transparent 72%),linear-gradient(145deg,#fff,#e8e8ee 55%,#cfd2da)!important}.phone[data-skin=iqoo]:not(.front-view) .back-logo{color:#111!important;text-shadow:none!important}
+.phone[data-skin=nokia]:not(.front-view) .back{background:linear-gradient(145deg,#3b62a8,#12264d)!important}.phone[data-skin=nokia]:not(.front-view) .back-logo{color:#dfe9ff!important;text-shadow:none!important}.phone[data-skin=nokia]:not(.front-view) .camera-label{color:#bcd0ff!important}
+.dmap{display:flex;align-items:center;justify-content:center;gap:0;padding:10px 4px;overflow-x:auto}.dmap .node{display:grid;place-items:center;gap:2px;min-width:44px}.dmap .node span{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:#162033;border:2px solid #34455f}.dmap .node small{font-size:10px;color:#8ea0bd}.dmap .node.cur span{border-color:#ffd36b;box-shadow:0 0 14px #ffd36b88;transform:scale(1.12)}.dmap .node.done span{border-color:#55d69a;background:#123225}.dmap .node.boss span{border-color:#ff4d6d}.dmap .lk{flex:0 0 14px;height:2px;background:#34455f}
+.tinfo{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 8px}.chip{padding:5px 10px;border-radius:999px;background:#18233a;border:1px solid #34455f;font-size:12px;font-weight:700;color:#dbe6fb}
+.bag-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.bag-grid{display:grid;gap:8px}.bag-card{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;padding:10px;border-radius:14px;border:1px solid var(--rc,#34455f);background:linear-gradient(145deg,#172033,#0f1624)}.bag-card.on{box-shadow:0 0 0 2px var(--rc),0 0 18px var(--rc)}.bag-card.lock{opacity:.5;filter:grayscale(.7)}.bag-ico{font-size:30px;text-align:center}.bag-info{display:grid;gap:2px;min-width:0}.bag-info b{font-size:14px}.bag-info small{color:#9fb0cc;font-size:11px;line-height:1.35}.bag-info .rk{font-size:10px;font-weight:900;color:var(--rc);letter-spacing:.08em}.bag-card .btn{min-height:40px;padding:6px 12px;font-size:13px}
+#toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,20px);max-width:90vw;padding:10px 16px;border-radius:12px;background:#1b2740f2;border:1px solid #5b7bb5;color:#fff;font-size:13px;font-weight:700;z-index:300;opacity:0;pointer-events:none;text-align:center}#toast.on{animation:toastK 2.6s ease both}@keyframes toastK{0%{opacity:0;transform:translate(-50%,20px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,10px)}}
+.battle-scene>.cutin{position:absolute!important;left:0;right:0;top:38%;z-index:8;pointer-events:none;padding:10px 0;background:linear-gradient(90deg,transparent,var(--c) 18%,var(--c) 82%,transparent);color:#0b0f19;font-weight:1000;font-size:22px;letter-spacing:.06em;text-align:center;text-transform:uppercase;text-shadow:0 1px 0 #ffffff88;animation:cutK 1.2s cubic-bezier(.2,.9,.2,1) both}@keyframes cutK{0%{transform:translateX(-110%) skewX(-14deg);opacity:0}16%{transform:translateX(0) skewX(-14deg);opacity:1}80%{transform:translateX(0) skewX(-14deg);opacity:1}100%{transform:translateX(110%) skewX(-14deg);opacity:0}}
+.zoomp{animation:zoomK .45s ease}@keyframes zoomK{0%,100%{transform:scale(1)}30%{transform:scale(1.045)}}
+.fx-dance{animation:danceK 1s ease!important}@keyframes danceK{0%{transform:none}12%{transform:translateY(-26px) rotate(-8deg)}25%{transform:translateY(0) scaleY(.92)}37%{transform:translateY(-26px) rotate(8deg)}50%{transform:translateY(0) scaleY(.92)}62%{transform:translateY(-32px) rotate(-6deg)}75%{transform:none}87%{transform:translateY(-14px) rotate(4deg)}100%{transform:none}}
+.eqbars{position:absolute;top:-8px;left:50%;transform:translateX(-50%);display:flex;gap:3px;align-items:flex-end;height:30px;z-index:3}.eqbars i{width:5px;height:100%;border-radius:2px;background:linear-gradient(#ffd36b,#ff6a00);transform-origin:bottom;animation:eqK .2s ease-in-out infinite alternate}.eqbars i:nth-child(2){animation-delay:-.08s}.eqbars i:nth-child(3){animation-delay:-.15s}.eqbars i:nth-child(4){animation-delay:-.05s}.eqbars i:nth-child(5){animation-delay:-.12s}@keyframes eqK{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+.is-stunned{animation:stunK .45s linear infinite!important}@keyframes stunK{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+/* hiệu năng: nền động chạy bằng transform (GPU) thay vì background-position */
+.battle-scene::before{inset:-100px;will-change:transform}
+@keyframes gridMove{to{transform:translate(28px,28px)}}@keyframes bgRise{to{transform:translateY(-76px)}}@keyframes bgFall{to{transform:translateY(84px)}}
+.bg-neon::before{animation-name:gridMove34!important}@keyframes gridMove34{to{transform:translate(34px,34px)}}.bg-lava::before{animation-name:bgRise46!important}@keyframes bgRise46{to{transform:translateY(-92px)}}
+@keyframes burnPulse{from{transform:scale(1)}to{transform:scale(1.06)}}.unit-phone{will-change:transform}
+/* nút */
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}button:active:not(:disabled){transform:scale(.96)}button:disabled{opacity:.42;filter:saturate(.55);cursor:not-allowed}
+.action-grid{grid-template-columns:1fr 1fr!important;gap:10px}.combat-btn{min-height:56px;border-radius:14px;font-size:15px;transition:transform .08s,filter .15s}.combat-btn.attack,.combat-btn.defend{min-height:64px;font-size:17px}.combat-btn.attack{order:1}.combat-btn.defend{order:2}
+.combat-btn.self-destruct{grid-column:1/-1;order:3;position:relative;overflow:hidden;font-size:14px;border-color:#ffd36b99;background:linear-gradient(145deg,#4a3a12,#251d0e)}.combat-btn.self-destruct::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:var(--cdp,0%);background:linear-gradient(90deg,#ffd36b,#ff8a4d);transition:width .3s}
+.combat-btn[data-rk=legend]{box-shadow:0 0 14px #ffc46b66}.combat-btn[data-rk=mythic]{box-shadow:0 0 16px #ff687d88;border-color:#ff687d}.combat-btn[data-rk=ultra]{box-shadow:0 0 18px #62e0efaa;border-color:#62e0ef}.combat-btn[data-rk=secret]{box-shadow:0 0 20px #fffc;border-color:#fff}
+.combat-btn.retreat{grid-column:1/-1;order:4;min-height:44px;font-size:13px}
+.actions{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px}.actions .btn{min-height:48px;padding:8px 6px;font-size:13px}
+@media(max-width:640px){.tabs{backdrop-filter:none!important;background:#0a111ff7!important}.bag-card{grid-template-columns:42px 1fr auto}}
+@media(max-width:640px){
+ .tabs{flex-wrap:nowrap!important;gap:2px!important;background:#0a111f!important;padding:6px 4px calc(6px + env(safe-area-inset-bottom))!important}
+ .tab{flex:1 1 0!important;min-width:0!important;padding:6px 1px!important;font-size:10px!important;letter-spacing:-.2px}
+ .tab span:last-child{white-space:nowrap}.tab .ti{font-size:20px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="brand-mark" id="brandMark">S</div><div><strong id="brandName">PHONE FIGHTER</strong><small id="brandChip">upd7 release</small></div></div>
+ <nav class="tabs"><button class="tab" data-tab="home"><span class="ti">🏠</span><span>Home</span></button><button class="tab active" data-tab="test"><span class="ti">🧪</span><span>Test</span></button><button class="tab" data-tab="dungeon"><span class="ti">⚔️</span><span>Dungeon</span></button><button class="tab" data-tab="tower"><span class="ti">🏰</span><span>Tháp</span></button><button class="tab" data-tab="gacha"><span class="ti">🎰</span><span>Gacha</span></button><button class="tab" data-tab="edit"><span class="ti">🎒</span><span>Balo</span></button><button class="tab" data-tab="account"><span class="ti">👤</span><span>Tài khoản</span></button></nav>
+ <div class="metrics"><span>Tải <b id="topLoad">25%</b></span><span>Nhiệt <b id="topTemp">36.5°C</b></span><span>Pin <b id="topBattery">85%</b></span><span>👤 <b id="topUser">Khách</b></span><span class="coin-pill">💎 <b id="topGems">0</b></span><button class="btn" id="audioBtn" aria-label="Âm thanh và hiệu ứng" style="padding:6px 10px;min-height:0">🔊</button><span class="coin-pill">🪙 <b id="topCoins">0</b></span></div>
+</header>
+<div class="hidden" id="legacyStage">
+ <div class="stage-head"><div class="status"><i class="dot" id="statusDot"></i><span id="statusText">Sẵn sàng · Mô phỏng</span></div><div class="actions"><button class="btn" id="autoBtn">Tự tăng tải: Tắt</button><button class="btn danger" id="boomBtn">Mô phỏng bung máy</button><button class="btn good" id="restoreBtn">Khôi phục</button></div></div>
+ <div class="arena" id="arena"><div class="spotlight"></div><canvas id="fx"></canvas><div class="phone" id="phone">
+  <div class="back"><div class="antenna a"></div><div class="antenna b"></div><div class="camera-island"><span class="lens"></span><span class="lens"></span><span class="lens"></span><span class="flash"></span></div><div class="camera-label">PRO CAMERA SYSTEM</div><div class="back-logo">SAMSUNG</div></div>
+  <div class="front"><div class="screen-glow"></div><div class="camera-hole"></div><div class="screen-ui"><div><div class="screen-time" id="mockTime">09:41</div><div class="screen-date">Wednesday, December 13</div></div><div class="screen-apps"><i class="app-icon"></i><i class="app-icon"></i><i class="app-icon"></i><i class="app-icon"></i></div></div></div><div class="heat" id="heat"></div>
+ </div><div id="parts"></div></div>
+ 
+</div>
+<section class="card panel" id="panel-home">
+ <div class="panel-head"><div><div class="panel-title">Tổng quan thiết bị</div><div class="muted">Chọn kịch bản sử dụng để thay đổi mức tải mô phỏng.</div></div><span class="pill">Phone Fighter upd7</span></div>
+ <div class="equipBox"></div>
+ <details class="control howto"><summary><strong>📖 Cách chơi nhanh</strong></summary><ol><li>Đánh <b>⚔️ Dungeon</b> hoặc <b>🏰 Tháp</b> để kiếm xu 🪙 và kim cương 💎.</li><li>Vào <b>🎰 Gacha</b>: 5 xu một máy, 3 xu một trang bị. Bật 💎 để tăng tỉ lệ đồ hiếm.</li><li>Mỗi lượt chọn Đánh, Phòng thủ (nguội 2 lượt) hoặc Kỹ năng của máy.</li><li>Lắp trang bị ngay ở Home để máy mạnh hơn.</li><li>Đăng ký ở <b>👤 Tài khoản</b> để giữ xu, máy và trang bị.</li></ol></details>
+ <div class="game-buttons"><button class="game-btn active" data-game="stress">Stress Test</button><button class="game-btn" data-game="freefire">Free Fire</button><button class="game-btn" data-game="lienquan">Liên Quân</button><button class="game-btn" data-game="genshin">Genshin Impact</button></div>
+ <div class="control-grid" data-controls="home"></div><p class="note">Các chỉ số FPS, nhiệt độ và pin là giá trị mô phỏng để trải nghiệm giao diện, không phải kết quả đo phần cứng thật.</p>
+</section>
+<section class="card panel active" id="panel-test">
+ <div class="panel-head"><div><div class="panel-title">Stress test & môi trường</div><div class="muted">Điều chỉnh tải, pin và nhiệt độ phòng theo thời gian thực.</div></div><span class="pill">LIVE SIMULATION</span></div>
+ <div class="equipBox"></div>
+ <div class="telemetry"><div class="tile"><small>FPS mô phỏng</small><b id="fps">60 FPS</b></div><div class="tile"><small>Nhiệt độ SoC</small><b id="temp">36.5°C</b></div><div class="tile"><small>Mức pin</small><b id="battery">85%</b></div><div class="tile"><small>Nhiệt độ phòng</small><b id="ambient">26°C</b></div></div>
+ <div class="game-buttons"><button class="game-btn active" data-game="stress">Stress Test</button><button class="game-btn" data-game="freefire">Free Fire</button><button class="game-btn" data-game="lienquan">Liên Quân</button><button class="game-btn" data-game="genshin">Genshin Impact</button></div>
+ <div class="control-grid" data-controls="test"></div><p class="note">Khi chọn 100%, mô phỏng hiệu ứng bung vỏ và linh kiện bằng hoạt ảnh trên màn hình. Đây chỉ là hiệu ứng đồ họa, không tác động đến điện thoại thật.</p>
+</section>
+<section class="card panel" id="panel-dungeon">
+ <div class="panel-head"><div><div class="panel-title">⚔️ Dungeon</div><div class="muted">6 tầng · mỗi tầng một đối thủ riêng · thưởng xu 🪙 và 💎</div></div><span class="pill" id="runState">CHƯA BẮT ĐẦU</span></div>
+ <div class="dmap" id="dMap"></div>
+ <div id="slotDungeon"><div id="combatCore"><div class="section-row"><span class="muted">🎨 Nền chiến đấu</span><select class="machine-select" id="bgSelect" style="max-width:60%"></select></div>
+ <div class="control machine-select-row"><label for="machineSelect"><strong>Điện thoại xuất trận</strong></label><select id="machineSelect" class="machine-select"><option value="j5">Samsung Galaxy J5 Prime · Khởi đầu</option></select><small id="machineStats" class="muted">Máy khởi đầu · Sát thương 22 · Phòng thủ 10</small></div>
+ <div class="dungeon-hero">
+  <div class="section-row"><strong id="floorTitle">Tầng 1/4 · Hành lang băng giá</strong><span class="coin-pill">🪙 <b id="dungeonCoins">0</b></span></div>
+  <div class="battle-scene" id="battleScene"><canvas id="fxCanvas"></canvas><div id="flashLayer"></div>
+   <div class="scene-top"><span id="sceneStage">DUNGEON · TẦNG 1</span><span id="sceneTag">ĐỐI THỦ</span></div>
+   <div class="scene-versus"><div class="scene-unit player-unit"><div class="unit-phone" id="playerPhone">📱</div><b id="playerSceneName">Samsung Galaxy J5 Prime</b><small>ĐIỆN THOẠI CỦA BẠN</small></div><div class="versus-mark">VS</div><div class="scene-unit enemy-unit"><div class="unit-phone enemy-phone" id="enemyPhone">📱</div><b id="enemySceneName">Samsung Galaxy J5 Prime</b><small id="enemySceneRole">ĐỐI THỦ · COMMON</small></div></div>
+   <div class="scene-caption" id="sceneCaption">Bạn bước vào tầng đầu tiên của Dungeon.</div>
+  </div>
+  <div class="boss-panel"><div class="boss-art" aria-hidden="true"></div><div class="boss-info"><strong id="bossName">Samsung Galaxy J5 Prime</strong><small id="bossDesc">Đối thủ ở tầng 1 · Samsung Galaxy J5 Prime.</small><div class="muted">HP đối thủ: <b id="enemyHpText">100/100</b></div><div class="health-bar"><i id="enemyHpBar" style="width:100%"></i></div><span class="boss-phase" id="bossPhase">ĐANG CHỜ</span></div></div>
+  <div class="combat-status"><div class="section-row"><span>HP điện thoại của bạn</span><b id="playerHpText">100/100</b></div><div class="health-bar"><i id="playerHpBar" style="width:100%"></i></div></div>
+  <div class="section-row"><span class="muted" id="floorHint">Bắt đầu để vào trận.</span><span class="reward" id="rewardText">Tầng thường: +1 xu · Boss cuối: +8 xu</span></div>
+ </div>
+ <div class="actions"><button class="btn primary" id="startDungeon">Bắt đầu Dungeon</button><button class="btn" id="nextFloor" disabled>Tầng tiếp theo</button><button class="btn danger" id="resetDungeon">Chơi lại</button></div>
+ <div class="action-grid"><button class="combat-btn attack" id="attackAction" disabled>⚔️ Tấn công</button><button class="combat-btn defend" id="defendAction" disabled>🛡️ Phòng thủ</button><button class="combat-btn retreat" id="retreatAction" disabled>🏳️ Bỏ cuộc</button><button class="combat-btn self-destruct" id="skillAction" disabled>☢️ Tự hủy · Hy sinh 50% HP</button></div>
+ <div id="towerCards" class="cards-row hidden"></div>
+ <div class="control"><div class="section-row"><strong>Nhật ký chiến đấu</strong><span class="muted">Theo lượt</span></div><div class="log" id="dungeonLog"><p>• Chọn Bắt đầu Dungeon để vào tầng 1.</p></div></div>
+</div></div>
+ <div class="hidden"><div class="section-row"><span class="pill" id="modePill">DUNGEON THƯỜNG</span><button class="btn" id="modeSwitch">Chuyển sang Solo Tháp</button></div></div>
+ <p class="note">6 tầng, mỗi tầng một đối thủ riêng: J5 Prime, Nokia 1280 (giáp dày), Redmi Note 5 (chí mạng), Vsmart Joy (tự hồi máu), OPPO A5 (hút máu) và Boss Galaxy A03. Đối thủ mạnh lên theo sức mạnh máy bạn chọn. Mỗi máy có 1 kỹ năng riêng với thời gian hồi chiêu tính theo lượt (bắt đầu tầng mới là dùng được ngay). Qua tầng được hồi 20% HP.</p>
+</section>
+<section class="card panel" id="panel-tower">
+ <div class="panel-head"><div><div class="panel-title">🏰 Solo Tháp</div><div class="muted">Leo vô tận · chọn thẻ nâng cấp · Boss mỗi 5 tầng</div></div><span class="pill" id="towerBest">KỶ LỤC: TẦNG 0</span></div>
+ <div class="tinfo" id="tInfo"></div>
+ <div id="slotTower"></div>
+ <p class="note">Thắng mỗi tầng +1 xu và +1 💎. Boss (tầng 5, 15, 25…) +4 xu, tầng 10, 20, 30… +10 xu. Trước khi leo và sau mỗi tầng bạn chọn 1 trong 3 thẻ nâng cấp, chỉ có hiệu lực trong lượt leo này. Tầng 60 là Boss Genshin Impact full đồ họa: máy Rare trở xuống thua ngay, cần Legend trở lên. Thua thì làm lại từ tầng 1, xu và kỷ lục được giữ.</p>
+ <div class="hidden"><button class="btn" id="towerGo">🏰 Leo tháp</button></div>
+</section>
+<section class="card panel" id="panel-gacha">
+ <div class="panel-head"><div><div class="panel-title">Gacha · Triệu hồi điện thoại</div><div class="muted">Mỗi lượt quay tốn 5 xu vàng. Kết quả được lưu trong lịch sử trên thiết bị này.</div></div><span class="coin-pill">🪙 <b id="gachaCoins">0</b> xu</span></div>
+ <div class="gacha-banner" id="gachaBanner"><canvas id="gfxCanvas"></canvas><div class="pill">PHONE SUMMON · PREMIUM CAPSULE</div><div class="gacha-orb" id="gachaOrb">✦</div><strong id="gachaStatus">Sẵn sàng triệu hồi</strong><div class="muted">Chạm nút bên dưới để mở capsule</div><div class="gacha-result" id="gachaResult"><div class="machine-icon" id="resultIcon">📱</div><strong id="resultName">Tên máy</strong><div id="resultRarity" class="pill">RARITY</div></div></div>
+ <div class="actions"><button class="btn primary" id="rollGacha">✦ Gacha · 5 xu</button><button class="btn good" id="rollQuick">⚡ Quay nhanh x10 · 50 xu</button><button class="btn" id="clearGachaHistory">Xóa lịch sử</button></div>
+ <label class="muted"><input type="checkbox" id="useGem"> 💎 Dùng 1 💎 mỗi lượt để tăng tỉ lệ máy và trang bị hiếm (Rare trở lên ×1.6)</label>
+ <label class="muted"><input type="checkbox" id="fastAnim"> ⚡ Bỏ qua hoạt ảnh khi quay 1 lần</label>
+ <div class="control hidden" id="quickResult"></div>
+ <div class="panel-head"><div><div class="panel-title">Danh sách máy & tỷ lệ</div><div class="muted">Tỷ lệ theo hạng · các máy cùng hạng chia đều.</div></div></div>
+<div class="machine-grid" id="machineGrid"></div>
+<div class="control" id="oddsBox"></div>
+ <div class="control"><div class="section-row"><strong>🔧 Gacha trang bị</strong><span class="muted">3 xu / lượt</span></div><div id="eqStatus" class="muted">Quạt tản nhiệt, sạc dự phòng, ốp lưng... dùng cho Home, Test và Dungeon.</div><div class="actions"><button class="btn primary" id="rollEquip">🔧 Quay trang bị · 3 xu</button><button class="btn good" id="rollEquip10">⚡ x10 · 30 xu</button></div><div id="eqOdds" class="note"></div><div class="odds-grid" id="eqList"></div></div>
+ <div class="control"><div class="section-row"><strong>Lịch sử quay</strong><span class="muted" id="historyCount">0 lượt</span></div><div class="history" id="gachaHistory"><p class="note">Chưa có lượt quay nào.</p></div></div>
+ <div class="control"><strong>Đăng nhập bằng Google</strong><div class="muted" id="loginStatus">Chưa đăng nhập. Đăng nhập Google cần cấu hình OAuth Client ID của chủ website.</div><div class="login-row"><input id="googleClientId" placeholder="Dán Google OAuth Client ID vào đây"><button class="btn" id="saveGoogleClient">Lưu Client ID</button></div><div id="googleButton"></div><p class="note">Để bật đăng nhập thật, tạo OAuth Client ID loại Web trong Google Cloud Console và thêm nguồn gốc GitHub Pages vào Authorized JavaScript origins. Không nhập mật khẩu Google vào trang này.</p></div>
+</section>
+<section class="card panel" id="panel-account">
+ <div class="panel-head"><div><div class="panel-title">Tài khoản</div><div class="muted">Đăng ký / đăng nhập để giữ xu, máy đã quay và lịch sử.</div></div><span class="pill" id="accPill">KHÁCH</span></div>
+ <div class="control" id="accForm"><input class="acc-input" id="accUser" placeholder="Tên tài khoản (a-z, 0-9, _)" autocomplete="username" autocapitalize="none"><input class="acc-input" id="accPass" type="password" placeholder="Mật khẩu (từ 4 ký tự)" autocomplete="current-password"><div class="actions"><button class="btn primary" id="accLogin">Đăng nhập</button><button class="btn good" id="accRegister">Đăng ký</button></div></div>
+ <div class="control hidden" id="accIn"><strong id="accName"></strong><div class="muted">Tiến trình tự động lưu sau mỗi trận / lượt quay.</div><div class="actions"><button class="btn danger" id="accLogout">Đăng xuất</button><button class="btn" id="accExport">Xuất mã lưu</button><button class="btn" id="accImport">Nhập mã lưu</button></div><textarea class="acc-input" id="saveCode" rows="3" placeholder="Mã lưu hiện ra ở đây · dán mã vào đây rồi bấm Nhập"></textarea></div>
+ <div class="muted" id="accMsg"></div>
+ <p class="note">Tài khoản hiện lưu ngay trên trình duyệt của thiết bị này (chưa có máy chủ) nên không tự đồng bộ giữa các máy. Muốn chuyển sang thiết bị khác, dùng Xuất / Nhập mã lưu. Xóa dữ liệu trình duyệt sẽ mất tài khoản. Khi đăng ký, tiến trình khách hiện tại được chuyển sang tài khoản mới.</p>
+</section>
+<section class="card panel" id="panel-edit">
+ <div class="panel-head"><div><div class="panel-title">🎒 Balo</div><div class="muted">Điện thoại và trang bị bạn đang sở hữu · chạm để lắp.</div></div><span class="pill" id="bagCount">0</span></div>
+ <div class="bag-tabs"><button class="btn primary" data-bag="machines">📱 Điện thoại</button><button class="btn" data-bag="items">🔧 Trang bị</button></div>
+ <div class="bag-grid" id="bagMachines"></div>
+ <div class="hidden" id="bagItems"></div>
+ <div class="hidden">
+ <div class="colors"><button class="color-btn active" data-color="silver">Titanium Silver</button><button class="color-btn" data-color="black">Titanium Black</button><button class="color-btn" data-color="blue">Titanium Blue</button><button class="color-btn" data-color="green">Jade Green</button></div>
+ <div class="actions"><button class="btn primary" id="backView">Mặt lưng</button><button class="btn" id="frontView">Mặt trước</button><button class="btn" id="toggleSound">Âm thanh: Bật</button></div>
+ <div class="control-grid" data-controls="edit"></div><div class="control"><label>Lực văng hiệu ứng <b id="forceLabel">1.0×</b></label><input type="range" id="force" min="0.6" max="1.8" step="0.1" value="1"></div>
+ <p class="note">Logo SAMSUNG và thiết kế mặt lưng trong bản mô phỏng là yếu tố nhận diện minh họa; đây không phải bản dựng CAD hay hình ảnh sản phẩm chính thức.</p>
+
+ </div>
+</section>
+<div class="footer">SAMSUNG FLAGSHIP LAB · Fan-made interactive concept · Không phải công cụ benchmark thực tế</div>
+</div>
+<div class="sheet hidden" id="audioSheet"><div class="sheet-card">
+ <div class="section-row"><strong>🔊 Âm thanh &amp; hiệu ứng</strong><button class="btn" id="audioClose">Đóng</button></div>
+ <label class="sl">Âm lượng tổng<input type="range" id="aMaster" min="0" max="100"></label>
+ <label class="sl">Hiệu ứng âm thanh<input type="range" id="aSfx" min="0" max="100"></label>
+ <label class="sl">Nhạc nền<input type="range" id="aMusic" min="0" max="100"></label>
+ <div class="actions"><button class="btn" id="aMute">Âm thanh: Bật</button><button class="btn" id="aVib">Rung: Bật</button></div>
+ <label class="sl">Chất lượng hiệu ứng hình ảnh<select class="machine-select" id="aQual"><option value="high">Cao (đẹp nhất)</option><option value="low">Thấp (máy yếu)</option><option value="off">Tắt hạt</option></select></label>
+ <label class="muted"><input type="checkbox" id="aShake"> Rung màn hình khi đòn mạnh</label>
+ <button class="btn good" id="aTest">▶ Nghe thử</button>
+</div></div>
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const profiles={stress:{name:'Stress Test',load:25,fps:60},freefire:{name:'Free Fire',load:48,fps:120},lienquan:{name:'Liên Quân',load:56,fps:120},genshin:{name:'Genshin Impact',load:78,fps:60}};
+const floors=[{name:'Hành lang băng giá',hint:'Khởi động lõi. Giữ tải dưới 70% để tích lũy tiến độ.',limit:62},{name:'Lò phản ứng đỏ',hint:'Nhiệt môi trường tăng. Dùng kỹ năng làm mát khi cần.',limit:67},{name:'Mê cung silicon',hint:'Nhiễu tải thất thường. Cân bằng hiệu năng và nhiệt độ.',limit:70},{name:'Boss · Rồng Quá Nhiệt',hint:'Tầng cuối! Giữ lõi ổn định cho đến khi thanh tiến độ đầy.',limit:72}];
+const store={get(k,d){try{let v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let user=localStorage.getItem('sfl_session')||'';try{if(user&&!(store.get('sfl_accounts',{}))[user])user=''}catch(e){user=''}
+const dataKey=()=>'sfl_data_'+(user||'guest');
+function loadData(){let d=store.get(dataKey(),null);if(d)return d;if(!user)return{coins:Number(localStorage.getItem('sfl_coins')||0),owned:store.get('sfl_owned_machines',['j5']),machine:localStorage.getItem('sfl_active_machine')||'j5',history:store.get('sfl_gacha_history',[])};return{coins:0,owned:['j5'],machine:'j5',history:[]}}
+const D=loadData();const state={tab:'test',game:'stress',load:25,battery:85,ambient:26,temp:36.5,fps:60,auto:false,exploded:false,sound:true,force:1,view:'back',color:'silver',last:performance.now(),batteryAcc:0,run:false,finished:false,floor:0,progress:0,integrity:100,score:0,skill:true,log:[],coins:D.coins,enemyHp:100,playerHp:100,defending:false,floorCleared:false,history:D.history||[],machine:D.machine||'j5',ownedMachines:D.owned||['j5'],skillUsed:false,buff:{atk:0,inv:0,next:0},frozen:false,dodge:false,turn:0,burnTimer:null,cd:0,tbest:D.tbest||0,mode:"dungeon",tf:1,tb:{atk:0,hp:0,def:0,cd:0,vamp:0},cards:null,defCool:0,meteor:false,stunned:false,quiet:false,lock:0,snap:{},gems:D.gems||0,bg:D.bg||"auto",items:D.items||[],equip:D.equip||{}};
+const phone=$('#phone'),heat=$('#heat'),partsRoot=$('#parts'),arena=$('#arena'),canvas=$('#fx'),ctx=canvas.getContext('2d');
+const parts=[['chip','8s G4'],['battery','BATTERY'],['camera-part','CAM'],['glass','GLASS'],['glass','GLASS'],['chip','VC'],['camera-part','LENS']].map(([c,t])=>{let e=document.createElement('div');e.className='part '+c;e.textContent=t;partsRoot.append(e);return{e,x:0,y:0,vx:0,vy:0,r:0,vr:0,active:false}});
+function makeControls(){const html=(kind)=>`<div class="control"><label>Mức tải SoC <b class="loadLabel">${state.load}%</b></label><input class="loadRange" type="range" min="0" max="100" value="${state.load}"><div class="presets"><button class="preset" data-load="25">25%</button><button class="preset" data-load="50">50%</button><button class="preset" data-load="75">75%</button><button class="preset" data-load="100">100%</button></div></div><div class="control"><label>Mức pin <b class="batLabel">${state.battery}%</b></label><input class="batRange" type="range" min="0" max="100" value="${state.battery}"></div><div class="control"><label>Nhiệt độ phòng <b class="ambLabel">${state.ambient}°C</b></label><input class="ambRange" type="range" min="15" max="45" value="${state.ambient}"></div>`;
+$$('[data-controls]').forEach(el=>{el.innerHTML=html(el.dataset.controls);el.querySelector('.loadRange').addEventListener('input',e=>setLoad(+e.target.value));el.querySelector('.batRange').addEventListener('input',e=>setBattery(+e.target.value));el.querySelector('.ambRange').addEventListener('input',e=>setAmbient(+e.target.value));el.querySelectorAll('[data-load]').forEach(b=>b.addEventListener('click',()=>setLoad(+b.dataset.load)));});}
+function sync(){let target=state.ambient+state.load*.48+(100-state.battery)*.025-eqBonus().cool;state.temp=+(state.temp*.78+target*.22).toFixed(1);let p=profiles[state.game];state.fps=state.exploded?0:Math.max(15,Math.min(p.fps,Math.round(p.fps-Math.max(0,state.load-48)*.72)));
+$('#topLoad').textContent=state.load+'%';$('#topTemp').textContent=state.temp.toFixed(1)+'°C';$('#topBattery').textContent=state.battery+'%';$('#topCoins').textContent=state.coins;$('#dungeonCoins').textContent=state.coins;$('#gachaCoins').textContent=state.coins;$('#fps').textContent=state.fps+' FPS';$('#temp').textContent=state.temp.toFixed(1)+'°C';$('#battery').textContent=state.battery+'%';$('#ambient').textContent=state.ambient+'°C';
+$$('.loadRange').forEach(x=>x.value=state.load);$$('.loadLabel').forEach(x=>x.textContent=state.load+'%');$$('.batRange').forEach(x=>x.value=state.battery);$$('.batLabel').forEach(x=>x.textContent=state.battery+'%');$$('.ambRange').forEach(x=>x.value=state.ambient);$$('.ambLabel').forEach(x=>x.textContent=state.ambient+'°C');
+$('#autoBtn').textContent='Tự tăng tải: '+(state.auto?'Bật':'Tắt');$('#toggleSound').textContent='Âm thanh: '+(state.sound?'Bật':'Tắt');$('#forceLabel').textContent=state.force.toFixed(1)+'×';heat.style.opacity=state.exploded?0:Math.max(0,Math.min(.72,(state.load-35)/80));
+let danger=state.exploded||state.temp>78;$('#statusDot').className='dot'+(danger?' danger':state.temp>60||state.load>75?' warn':'');$('#statusText').textContent=state.exploded?'Đã bung máy · Hiệu ứng mô phỏng':danger?'Cảnh báo nhiệt độ cao':state.temp>60?'Nhiệt độ tăng · Theo dõi tải':'Sẵn sàng · '+p.name;
+}
+function setLoad(v){state.load=Math.max(0,Math.min(100,Math.round(v)));state.auto=false;if(state.load>=100){sync();explode();return;}if(state.exploded)restore();sync();}
+function setBattery(v){state.battery=Math.max(0,Math.min(100,Math.round(v)));sync();}function setAmbient(v){state.ambient=Math.max(15,Math.min(45,Math.round(v)));sync();}
+function setTab(t){state.tab=t;$$('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));$$('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+t));}
+$$('.tab').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
+$$('.game-btn').forEach(b=>b.addEventListener('click',()=>{state.game=b.dataset.game;$$('.game-btn').forEach(x=>x.classList.toggle('active',x.dataset.game===state.game));setLoad(profiles[state.game].load);}));
+function explode(){if(state.exploded)return;state.exploded=true;state.auto=false;sound();phone.style.opacity='0';parts.forEach((p,i)=>{let a=i*2.399;p.x=0;p.y=0;p.vx=Math.cos(a)*(110+Math.random()*170)*state.force;p.vy=Math.sin(a)*(110+Math.random()*170)*state.force-80;p.r=0;p.vr=(Math.random()-.5)*450;p.active=true;p.e.classList.add('show')});sync();}
+function restore(){state.exploded=false;state.load=25;state.auto=false;phone.style.opacity='1';parts.forEach(p=>{p.active=false;p.e.classList.remove('show');p.e.style.transform='translate(-50%,-50%)'});sync();}
+$('#boomBtn').addEventListener('click',explode);$('#restoreBtn').addEventListener('click',restore);$('#autoBtn').addEventListener('click',()=>{if(state.exploded)restore();state.auto=!state.auto;sync()});
+function resize(){let r=arena.getBoundingClientRect();canvas.width=Math.max(1,Math.floor(r.width*devicePixelRatio));canvas.height=Math.max(1,Math.floor(r.height*devicePixelRatio));ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);}new ResizeObserver(resize).observe(arena);resize();
+function sound(){sfx.explode()}
+$('#force').addEventListener('input',e=>{state.force=+e.target.value;sync()});$('#toggleSound').addEventListener('click',()=>{state.sound=!state.sound;audioSync();sync()});
+$$('.color-btn').forEach(b=>b.addEventListener('click',()=>{state.color=b.dataset.color;$$('.color-btn').forEach(x=>x.classList.toggle('active',x===b));let colors={silver:['#f6f7fa','#d8dde5','#aeb8c7','#8995a6'],black:['#566171','#283242','#111925','#080e17'],blue:['#c8e3f5','#739bbd','#345d80','#24435f'],green:['#d4e9df','#8ab7a2','#426e5c','#315746']};let c=colors[state.color];['--shell1','--shell2','--shell3','--shellEdge'].forEach((v,i)=>document.documentElement.style.setProperty(v,c[i]));}));
+$('#backView').addEventListener('click',()=>{phone.classList.remove('front-view');state.view='back'});$('#frontView').addEventListener('click',()=>{phone.classList.add('front-view');state.view='front'});
+function persist(){store.set(dataKey(),{coins:state.coins,owned:state.ownedMachines,machine:state.machine,history:state.history.slice(0,60),items:state.items,equip:state.equip,tbest:state.tbest,gems:state.gems,bg:state.bg})}function saveCoins(){persist();sync();const g=$('#topGems');if(g)g.textContent=state.gems}
+function log(msg){state.log.unshift('• '+msg);state.log=state.log.slice(0,20);$('#dungeonLog').innerHTML=state.log.map(x=>`<p>${x}</p>`).join('');}
+
+const R={starter:{n:'STARTER',c:'#93a4ba',p:0},common:{n:'COMMON',c:'#9aa8b8',p:20},rare:{n:'RARE',c:'#bd8cff',p:9},legend:{n:'LEGEND',c:'#ffc46b',p:5},mythic:{n:'MYTHIC',c:'#ff687d',p:2},ultra:{n:'ULTRA MYTHIC',c:'#62e0ef',p:.75},secret:{n:'SECRET',c:'#ffffff',p:.01}};
+const TIERS=['common','rare','legend','mythic','ultra','secret'];
+const mk=(id,name,rk,attack,defense,hp,icon,skill,sd)=>({id,name,rk,rarity:R[rk].n,attack,defense,hp,icon,skill,sd});
+const machineCatalog={};
+[mk('j5','Samsung Galaxy J5 Prime','starter',24,11,105,'📱','Tự hủy','58 sát thương, hy sinh 50% HP'),
+ mk('a03','Samsung Galaxy A03','common',32,17,115,'📱','Cường hóa','+50% sát thương trong 3 lượt'),
+ mk('note7','Samsung Galaxy Note 7','common',36,10,85,'🔥','Bốc cháy','10 giây: mỗi 2 giây bạn -1 HP, đối thủ -1 HP'),
+ mk('infinix','Infinix Hot 50 Pro','rare',40,24,135,'❄️','Tia băng','Bắn tia băng, đối thủ mất lượt đánh kế tiếp'),
+ mk('realme','realme Narzo 50i Prime','rare',44,18,118,'🌀','Nhảy xoay','Nhảy lên xoay tròn đánh mạnh, né đòn kế tiếp'),
+ mk('s24','Samsung Galaxy S24 Ultra','legend',60,33,165,'✨','Galaxy AI','Hồi 35% HP, đòn kế tiếp x2'),
+ mk('blackshark','Black Shark 5 Pro','legend',62,26,140,'🦈','Hàm Cá Mập','2 cú cắn x1.4 và +50% sát thương 2 lượt'),
+ mk('redmagic','Redmagic 8S Pro','mythic',80,40,190,'🔴','Redmagic Gầm','Triệu hồi logo Redmagic gầm lên, sát thương cực mạnh'),
+ mk('iqoo','iQOO 15','ultra',98,55,245,'🎵','Sóng Âm','Nhảy theo nhạc rồi bắn sóng âm x3.2, đối thủ choáng 1 lượt'),
+ mk('rog','ASUS ROG Phone 9 Pro','ultra',105,52,230,'⚡','Overclock','4 đòn liên tiếp'),
+ mk('nokia','Nokia 3310 · Bất Diệt','secret',130,90,400,'💎','Gạch Bất Diệt','Miễn sát thương 3 lượt, đòn kế tiếp x3')].forEach(m=>machineCatalog[m.id]=m);
+const enemies=[
+ {name:'Samsung Galaxy J5 Prime',icon:'📱',hp:85,atk:9,type:'basic',desc:'Đối thủ cơ bản, không chiêu đặc biệt.'},
+ {name:'Nokia 1280 · Cục Gạch',icon:'🧱',hp:130,atk:8,type:'armor',desc:'Giáp dày: nhận ít hơn 30% sát thương.'},
+ {name:'Redmi Note 5 · Nóng Máy',icon:'🌡️',hp:120,atk:11,type:'crit',desc:'25% cơ hội đánh chí mạng x1.7.'},
+ {name:'Vsmart Joy · Tự Sửa',icon:'💚',hp:140,atk:12,type:'heal',desc:'Cứ 3 lượt lại bỏ đánh để hồi 12% HP.'},
+ {name:'OPPO A5 · Pin Trâu',icon:'🔋',hp:170,atk:14,type:'drain',desc:'Mỗi đòn hút 25% sát thương thành máu.'},
+ {name:'Samsung Galaxy A03',icon:'👑',hp:250,atk:19,type:'boss',desc:'BOSS: mỗi 4 lượt tung ĐÒN TỐI HẬU x1.8.'}];
+const CD={j5:5,a03:4,note7:5,infinix:4,realme:4,s24:5,blackshark:5,redmagic:6,rog:5,iqoo:5,nokia:7};const TOTAL=enemies.length,pf=m=>Math.max(.8,(m.attack+m.defense+m.hp/4)/57);
+function currentMachine(){const b=machineCatalog[state.machine]||machineCatalog.j5,q=eqBonus();const T=state.mode==='tower'?state.tb:{atk:0,hp:0,def:0,cd:0,vamp:0};return{...b,attack:Math.round(b.attack*(1+T.atk)),hp:Math.round(b.hp*(1+q.hpMul+T.hp)),defense:b.defense+q.def+T.def,cd:Math.max(2,(CD[b.id]||4)-T.cd)}}
+function renderMachineSelect(){const sel=$('#machineSelect');if(!sel)return;const owned=[...new Set(['j5',...(state.ownedMachines||[])])].filter(id=>machineCatalog[id]);
+ const _k=owned.join('|');if(sel.dataset.k!==_k){sel.dataset.k=_k;sel.innerHTML=owned.map(id=>`<option value="${id}">${machineCatalog[id].icon} ${machineCatalog[id].name} · ${machineCatalog[id].rarity}</option>`).join('');}
+ if(!owned.includes(state.machine))state.machine='j5';sel.value=state.machine;const m=currentMachine();
+ $('#machineStats').textContent=`${m.rarity} · Tấn công ${m.attack} · Phòng thủ ${m.defense} · HP ${m.hp} · Kỹ năng: ${m.skill} (${m.sd}) · Hồi chiêu ${m.cd} lượt`}
+$('#machineSelect').addEventListener('change',e=>{if(state.run){e.target.value=state.machine;return}state.machine=e.target.value;persist();renderMachineSelect();resetDungeon()});
+function towerEnemy(){const f=state.tf,boss=f%5===0,b={...(boss?enemies[5]:enemies[(f-1)%5])},q=eqBonus(),b0=machineCatalog[state.machine]||machineCatalog.j5,p=pf({attack:b0.attack,defense:b0.defense+q.def,hp:Math.round(b0.hp*(1+q.hpMul))}),g=1+(f-1)*TW.hp,ga=1+(f-1)*TW.atk;
+ return{...b,name:boss?'Boss Tháp · '+b.name:b.name,type:boss?'boss':b.type,hp:Math.round(b.hp*(1+(p-1)*.35)*Math.min(1,.6+f*.08)*g*(boss?0.65:1)),attack:Math.round(b.atk*(1+(p-1)*.2)*Math.min(1,.6+f*.08)*ga*(boss?0.75:1)),role:boss?`BOSS THÁP · TẦNG ${f}`:`THÁP · TẦNG ${f}`}}
+function floorEnemy(){if(state.mode==='tower'){const r=towerEnemy();return state.tf===60?{...r,name:'Genshin Impact · Full đồ họa',icon:'🌌',type:'genshin',desc:'Boss tầng 60. Chiêu 1: Phá hiệu năng (-80 HP). Chiêu 2: Tự hồi 20 HP. Chiêu 3: Bay lên trời triệu hồi sao băng, lượt sau rơi xuống -100 HP (hãy phòng thủ). Máy Rare trở xuống thua ngay.'}:r}return(()=>{const b=enemies[state.floor]||enemies[0],p=pf(currentMachine());return{...b,hp:Math.round(b.hp*(1+(p-1)*.9)),attack:Math.round(b.atk*(1+(p-1)*.6)),role:state.floor===TOTAL-1?'BOSS · FINAL':`ĐỐI THỦ · TẦNG ${state.floor+1}`}})()}
+function sceneTransition(){sfx.enter();const s=$('#battleScene');s.classList.remove('scene-change');void s.offsetWidth;s.classList.add('scene-change')}
+function fx(sel,cls,ms){const el=$(sel);if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),ms||1000)}
+const unitEl=s=>$(s==='enemy'?'#enemyPhone':'#playerPhone');
+function pop(side,txt,cls){const u=unitEl(side);if(!u)return;const s=document.createElement('span');s.className='pop '+(cls||'');s.textContent=txt;u.parentElement.append(s);setTimeout(()=>s.remove(),1000)}
+function lunge(side){const u=unitEl(side),c=side==='enemy'?'lunge-l':'lunge-r';u.classList.remove('lunge-l','lunge-r');void u.offsetWidth;u.classList.add(c);setTimeout(()=>u.classList.remove(c),420)}
+function hurt(side){const u=unitEl(side);u.classList.remove('hurt');void u.offsetWidth;u.classList.add('hurt');setTimeout(()=>u.classList.remove('hurt'),420)}
+function roar(){const s=$('#battleScene'),o=document.createElement('div');o.className='roar';o.innerHTML='<span>🔴 REDMAGIC<br><small>GẦM!!!</small></span>';s.append(o);fx('#battleScene','shake',700);setTimeout(()=>o.remove(),1400)}
+function dungeonUi(){const m=currentMachine(),e=floorEnemy(),dead=state.playerHp<=0,tw=state.mode==='tower',boss=tw?state.tf%5===0:state.floor===TOTAL-1;
+ $('#floorTitle').textContent=tw?`🏰 Tháp · Tầng ${state.tf} · ${e.name}`:state.finished?'Dungeon hoàn thành':`Tầng ${state.floor+1}/${TOTAL} · ${e.name}`;
+ $('#bossName').textContent=e.name;$('#bossDesc').textContent=e.desc;$('#enemySceneName').textContent=e.name;$('#enemySceneRole').textContent=e.role;$('#enemyPhone').textContent=e.icon;
+ $('#playerSceneName').textContent=m.name;$('#playerPhone').textContent=m.icon;$('#playerPhone').classList.toggle('skin-spin',m.id==='realme');
+ $('#sceneStage').textContent=tw?`SOLO THÁP · TẦNG ${state.tf}`:`DUNGEON · TẦNG ${state.floor+1}/${TOTAL}`;$('#sceneTag').textContent=boss?(tw?'BOSS THÁP':'FINAL BOSS'):'ĐỐI THỦ';
+ $('#sceneCaption').textContent=boss&&!tw?'Cửa ải cuối mở ra: Samsung Galaxy A03 xuất hiện!':`Bạn chạm trán ${e.name}.`;
+ $('#enemyHpText').textContent=Math.max(0,state.enemyHp)+'/'+e.hp;setBar('#enemyHpBar',Math.max(0,state.enemyHp)/e.hp*100);
+ $('#playerHpText').textContent=state.playerHp+'/'+m.hp;setBar('#playerHpBar',state.playerHp/m.hp*100);
+ $('#enemyPhone').classList.toggle('is-frozen',state.frozen);$('#enemyPhone').classList.toggle('is-stunned',state.stunned);const burn=!!state.burnTimer;$('#playerPhone').classList.toggle('is-burning',burn);$('#enemyPhone').classList.toggle('is-burning',burn);
+ $('#bossPhase').textContent=state.finished?'BOSS DEFEATED':dead?'BẠN ĐÃ THUA':state.floorCleared?'TẦNG ĐÃ VƯỢT QUA':state.run?'ĐANG GIAO TRANH':'ĐANG CHỜ';
+ $('#runState').textContent=state.finished?'HOÀN THÀNH':dead?'THUA':state.run?'ĐANG CHƠI':state.floorCleared?'ĐÃ VƯỢT TẦNG':'CHƯA BẮT ĐẦU';
+ const bf=(state.buff.atk>0?` · 💪 +50% (${state.buff.atk-1} lượt)`:'')+(state.buff.inv>0?` · 💎 miễn sát thương (${state.buff.inv})`:'')+(state.frozen?' · ❄️ đối thủ đóng băng':'');
+ $('#floorHint').textContent=state.finished?`Bạn đã chinh phục cả ${TOTAL} tầng!`:dead?'Bấm Chơi lại để thử lần nữa.':state.floorCleared?(state.cards?'Chọn 1 thẻ nâng cấp bên dưới.':'Nhận thưởng thành công. Sang tầng tiếp theo khi sẵn sàng.'):state.run?'Chọn chiêu của bạn trong lượt này.'+bf+(state.meteor?' · ⚠️ SAO BĂNG SẮP RƠI -100 HP: hãy Phòng thủ!':''):(state.cards?'Chọn 1 thẻ khởi đầu bên dưới rồi bắt đầu.':'Nhấn Bắt đầu Dungeon để vào trận.');
+ $('#startDungeon').disabled=state.run||state.floorCleared||state.finished||dead||!!(tw&&state.cards);$('#nextFloor').disabled=!state.floorCleared||state.finished||!!state.cards;
+ $('#attackAction').disabled=!state.run;$('#defendAction').disabled=!state.run||state.defCool>0;$('#defendAction').textContent=state.defCool>0?`🛡️ Nguội ${state.defCool}`:'🛡️ Phòng thủ';$('#retreatAction').disabled=!state.run;
+ $('#skillAction').disabled=!state.run||state.cd>0;$('#skillAction').textContent=state.cd>0?`${m.icon} ${m.skill} · hồi chiêu ${state.cd} lượt`:`${m.icon} ${m.skill} · ${m.sd}`;$('#skillAction').title=m.sd;$('#skillAction').dataset.rk=m.rk;$('#skillAction').style.setProperty('--cdp',(state.cd>0?Math.min(100,state.cd/Math.max(1,m.cd)*100):0)+'%');
+ $('#rewardText').textContent=tw?`Tầng ${state.tf}: +${state.tf%10===0?10:state.tf%5===0?4:1} xu + 💎 · hồi 12% HP`:boss?'Boss cuối: +8 xu, +5 💎':'Tầng thường: +1 xu, +1 💎 · hồi 20% HP';renderMachineSelect();updateModeUi();sync()}
+function resetDungeon(){if(!keepSnap)state.snap={};stopBurn();state.tf=1;state.tb={atk:0,hp:0,def:0,cd:0,vamp:0};state.cards=null;state.run=false;state.finished=false;state.floor=0;state.progress=0;state.integrity=100;state.score=0;state.enemyHp=floorEnemy().hp;state.playerHp=currentMachine().hp;state.defending=false;state.floorCleared=false;state.skillUsed=false;state.frozen=false;state.dodge=false;state.buff={atk:0,inv:0,next:0};state.turn=0;state.cd=0;state.defCool=0;state.meteor=false;state.stunned=false;state.load=42;state.temp=36.5;state.log=[];
+ $('#dungeonLog').innerHTML=`<p>• ${currentMachine().name} sẵn sàng. Chọn Bắt đầu để vào trận.</p>`;if(state.mode==='tower')offerCards();dungeonUi()}
+function beginFloor(){if(state.mode==='tower'&&state.tf===60&&['starter','common','rare'].includes(currentMachine().rk)){stopBurn();state.run=false;state.floorCleared=false;state.enemyHp=floorEnemy().hp;state.playerHp=0;sfx.lose();log('🌌 Genshin Impact FULL đồ họa! Máy Rare trở xuống không chịu nổi: đơ, nóng và sập nguồn. Bạn thua! Cần máy Legend trở lên.');dungeonUi();return}const e=floorEnemy();stopBurn();state.run=true;state.floorCleared=false;state.enemyHp=e.hp;state.playerHp=Math.min(currentMachine().hp,Math.max(1,state.playerHp));state.defending=false;state.skillUsed=false;state.frozen=false;state.dodge=false;state.buff={atk:0,inv:0,next:0};state.turn=0;state.cd=0;state.defCool=0;state.meteor=false;state.stunned=false;
+ log(state.mode!=='tower'&&state.floor===TOTAL-1?'CẢNH BÁO: BOSS SAMSUNG GALAXY A03!':`Đối thủ xuất hiện: ${e.name}. ${e.desc}`);sceneTransition();dungeonUi()}
+const BURN={ticks:5,every:2000,self:1,foe:1};
+function stopBurn(){if(state.burnTimer){clearInterval(state.burnTimer);state.burnTimer=null}}
+function startBurn(){stopBurn();let n=0;state.burnTimer=setInterval(()=>{if(!state.run){stopBurn();return}n++;state.playerHp=Math.max(1,state.playerHp-BURN.self);state.enemyHp=Math.max(0,state.enemyHp-BURN.foe);pop('player','-'+BURN.self);pop('enemy','-'+BURN.foe);sfx.burnTick();vfx.fire('enemy');vfx.fire('player');log(`🔥 Bốc cháy ${n}/${BURN.ticks}: bạn -${BURN.self} HP, đối thủ -${BURN.foe} HP.`);if(state.enemyHp<=0){stopBurn();clearFloor();return}if(n>=BURN.ticks){stopBurn();log('🔥 Ngọn lửa đã tắt.')}dungeonUi()},BURN.every)}
+function hit(raw){const e=floorEnemy();let d=raw*(.9+Math.random()*.2);if(state.buff.atk>0)d*=1.5;if(state.buff.next>0){d*=state.buff.next;state.buff.next=0}if(e.type==='armor')d*=.7;d=Math.max(1,Math.round(d));state.enemyHp=Math.max(0,state.enemyHp-d);if(!state.quiet){pop('enemy','-'+d);hurt('enemy');fxHit('enemy',d)}if(state.mode==='tower'&&state.tb.vamp>0){const h=Math.max(1,Math.round(d*state.tb.vamp));state.playerHp=Math.min(currentMachine().hp,state.playerHp+h);pop('player','+'+h,'heal')}return d}
+function enemyTurn(){const e=floorEnemy(),m=currentMachine();state.turn++;
+ if(state.frozen){state.frozen=false;pop('enemy','❄️ MẤT LƯỢT');log(`❄️ ${e.name} bị đóng băng nên mất lượt!`)}
+ else if(state.stunned){state.stunned=false;pop('enemy','💫 CHOÁNG');log(`💫 ${e.name} bị sóng âm làm choáng nên mất lượt!`)}
+ else if(e.type==='heal'&&state.turn%3===0){const h=Math.round(e.hp*.12);state.enemyHp=Math.min(e.hp,state.enemyHp+h);pop('enemy','+'+h,'heal');sfx.heal();vfx.heal('enemy');log(`💚 ${e.name} tự sửa chữa, hồi ${h} HP.`)}
+ else if(e.type==='genshin'){genshinTurn(e,m)}
+ else{let base=e.attack*(.9+Math.random()*.2),tag='';if(e.type==='crit'&&Math.random()<.25){base*=1.7;tag=' CHÍ MẠNG!'}if(e.type==='boss'&&state.turn%4===0){base*=1.8;tag=' ĐÒN TỐI HẬU!'}
+  if(state.dodge){pop('player','NÉ!','good');sfx.dodge();log(`🌀 Bạn né được đòn của ${e.name}!`)}
+  else if(state.buff.inv>0){pop('player','MIỄN','good');sfx.gong2();log(`💎 Đòn của ${e.name} không xuyên nổi lớp vỏ!`)}
+  else{const red=m.defense*(state.defending?1.2:.4),dmg=Math.max(1,Math.round(base*(state.defending?.5:1)-red));state.playerHp=Math.max(0,state.playerHp-dmg);lunge('enemy');pop('player','-'+dmg,tag?'crit':'');hurt('player');fxHit('player',dmg,!!tag);log(`${e.name} phản công: -${dmg} HP${tag}${state.defending?' (đã giảm nhờ phòng thủ)':''}.`);
+   if(e.type==='drain'){const h=Math.round(dmg*.25);if(h){state.enemyHp=Math.min(e.hp,state.enemyHp+h);log(`🔋 ${e.name} hút ${h} HP.`)}}}}
+ state.dodge=false;state.defending=false;if(state.buff.atk>0)state.buff.atk--;if(state.buff.inv>0)state.buff.inv--;
+ if(state.playerHp<=0){state.run=false;state.floorCleared=false;stopBurn();sfx.lose();vfx.flash('#ff1e3c66');log('Điện thoại của bạn đã hết HP. Chọn Chơi lại để thử lần nữa.'+(state.mode==='tower'?` Kỷ lục tháp: tầng ${state.tbest}.`:''))}}
+function clearFloor(){if(state.floorCleared)return;state.run=false;state.floorCleared=true;stopBurn();sfx.win();vfx.celebrate();setTimeout(()=>sfx.coin(),520);const tw=state.mode==='tower',boss=tw?false:state.floor===TOTAL-1,reward=tw?(state.tf%10===0?10:state.tf%5===0?4:1):boss?8:1,m=currentMachine();state.coins+=reward;const gem=tw?(state.tf===60?30:state.tf%10===0?6:state.tf%5===0?3:1):boss?5:1;state.gems+=gem;if(tw&&state.tf>state.tbest)state.tbest=state.tf;
+ if(!boss)state.playerHp=Math.min(m.hp,state.playerHp+Math.round(m.hp*(tw?.12:.2)));saveCoins();
+ log((boss?'Đã đánh bại Boss Samsung Galaxy A03! ':`Đã vượt qua tầng ${tw?state.tf:state.floor+1}! `)+`Nhận +${reward} xu vàng và +${gem} 💎.`);
+ if(boss){state.finished=true;log(`CHÚC MỪNG! Bạn đã hoàn thành Dungeon ${TOTAL}/${TOTAL}.`)}if(tw)offerCards();dungeonUi()}
+function act(fn){if(!state.run)return;const _n=performance.now();if(_n<state.lock&&!window.__SFL_TEST)return;state.lock=_n+230;fn();if(!state.run)return;if(state.enemyHp<=0){clearFloor();return}enemyTurn();if(state.cd>0)state.cd--;if(state.defCool>0)state.defCool--;state.skillUsed=state.cd>0;dungeonUi()}
+const skillFx={
+ j5(m){const c=Math.ceil(state.playerHp/2);state.playerHp=Math.max(1,state.playerHp-c);const d=hit(58);fx('#battleScene','shake',600);log(`☢️ J5 PRIME TỰ HỦY: gây ${d} sát thương, hy sinh ${c} HP!`)},
+ a03(){state.buff.atk=4;log('💪 A03 Cường hóa: +50% sát thương trong 3 lượt tới.')},
+ note7(){startBurn();log(`🔥 Note 7 bốc cháy! Trong ${BURN.ticks*BURN.every/1000} giây: mỗi ${BURN.every/1000} giây bạn -${BURN.self} HP, đối thủ -${BURN.foe} HP.`)},
+ infinix(m){const d=hit(m.attack*1.2);state.frozen=true;fx('#enemyPhone','fx-ice',900);log(`❄️ Tia băng! Gây ${d} sát thương, đối thủ bị đóng băng và mất lượt kế tiếp.`)},
+ realme(m){const d=hit(m.attack*1.8);state.dodge=true;fx('#playerPhone','fx-spin',1000);log(`🌀 Nhảy xoay! Gây ${d} sát thương và né đòn kế tiếp.`)},
+ s24(m){const h=Math.round(m.hp*.35);state.playerHp=Math.min(m.hp,state.playerHp+h);state.buff.next=2;pop('player','+'+h,'heal');log(`✨ Galaxy AI: hồi ${h} HP, đòn đánh kế tiếp x2!`)},
+ blackshark(m){let t=0;for(let i=0;i<2;i++)t+=hit(m.attack*1.4);state.buff.atk=3;fx('#enemyPhone','shake',500);log(`🦈 Hàm Cá Mập: 2 cú cắn, tổng ${t} sát thương, +50% sát thương trong 2 lượt tới!`)},
+ redmagic(m){roar();const d=hit(m.attack*3.5);log(`🔴 REDMAGIC GẦM LÊN! Gây ${d} sát thương!`)},
+ iqoo(m){state.quiet=true;const d=hit(m.attack*3.2);state.quiet=false;state.stunned=true;setTimeout(()=>{pop('enemy','-'+d);hurt('enemy');fxHit('enemy',d,true)},1000);log(`🎵 Sóng Âm: iQOO nhảy theo nhạc rồi bắn sóng âm, gây ${d} sát thương và làm đối thủ choáng 1 lượt!`)},
+ rog(m){let t=0;for(let i=0;i<4;i++)t+=hit(m.attack*.95);fx('#playerPhone','fx-spin',700);log(`⚡ Overclock: 4 đòn liên tiếp, tổng ${t} sát thương!`)},
+ nokia(){state.buff.inv=3;state.buff.next=3;log('💎 Gạch Bất Diệt: miễn sát thương 3 lượt, đòn kế tiếp x3!')}};
+$('#startDungeon').addEventListener('click',()=>{if(state.finished||state.run||state.floorCleared||state.playerHp<=0||state.cards)return;setTab(state.mode==='tower'?'tower':'dungeon');beginFloor()});
+$('#attackAction').addEventListener('click',()=>act(()=>{lunge('player');sfx.swing();const m=currentMachine(),e=floorEnemy(),c=Math.random()<.1,d=hit(m.attack*(c?1.5:1));if(c)pop('enemy','CHÍ MẠNG!','crit');log(`${m.name} tấn công ${e.name}, gây ${d} sát thương${c?' (CHÍ MẠNG)':''}.`)}));
+$('#defendAction').addEventListener('click',()=>{if(state.defCool>0||!state.run)return;act(()=>{const m=currentMachine();state.defending=true;state.defCool=3;fx('#playerPhone','guard',800);pop('player','🛡️','good');sfx.shield();vfx.shield('player');log(`${m.name} dựng khiên: đòn kế tiếp giảm 50% và cộng phòng thủ. Không hồi máu, nguội 2 lượt.`)})});
+$('#skillAction').addEventListener('click',()=>{if(!state.run||state.skillUsed)return;act(()=>{const m=currentMachine();state.cd=m.cd+1;state.skillUsed=true;skillFx[m.id](m)})});
+$('#retreatAction').addEventListener('click',()=>{if(!state.run)return;state.run=false;state.floorCleared=false;stopBurn();log('Bạn đã bỏ cuộc. Không nhận xu cho tầng này.');dungeonUi()});
+$('#nextFloor').addEventListener('click',()=>{if(!state.floorCleared||state.finished)return;if(state.mode==='tower')state.tf++;else state.floor++;beginFloor()});
+$('#resetDungeon').addEventListener('click',resetDungeon);
+function renderHistory(){const el=$('#gachaHistory');$('#historyCount').textContent=state.history.length+' lượt';if(!state.history.length){el.innerHTML='<p class="note">Chưa có lượt quay nào.</p>';return}el.innerHTML=state.history.slice(0,30).map(h=>`<div class="history-item"><span>${h.icon} ${h.name}</span><b>${h.rarity}</b><small>${h.time}</small></div>`).join('')}
+function renderGachaInfo(){const total=TIERS.reduce((s,k)=>s+R[k].p,0),all=Object.values(machineCatalog);
+ $('#machineGrid').innerHTML=all.filter(m=>m.rk!=='starter').map(m=>{const n=all.filter(x=>x.rk===m.rk).length;return `<div class="machine-card"><span class="pill" style="border-color:${R[m.rk].c};color:${R[m.rk].c}">${m.rarity}</span><div class="machine-icon">${m.icon}</div><strong>${m.name}</strong><small>${+(R[m.rk].p/n).toFixed(3)}% · ${m.skill}: ${m.sd} · hồi ${CD[m.id]} lượt</small></div>`}).join('');
+ $('#oddsBox').innerHTML='<strong>Bảng tỷ lệ Gacha</strong>'+TIERS.map(k=>`<div class="odds-line"><span style="color:${R[k].c}">${R[k].n}</span><b>${R[k].p}%</b></div>`).join('')+`<div class="odds-line"><span>Không trúng máy</span><b>${(100-total).toFixed(2)}%</b></div><p class="note">Tỷ lệ tính theo hạng; các máy cùng hạng chia đều. Phần còn lại là lượt không trúng, không hoàn xu.</p>`}
+function pickPrize(bst){let n=Math.random()*100,a=0;for(const k of TIERS){a+=R[k].p*(bst&&k!=='common'?1.6:1);if(n<a){const pool=Object.values(machineCatalog).filter(m=>m.rk===k);return pool[Math.floor(Math.random()*pool.length)]}}return null}
+function rollGacha(){if(state.coins<5){$('#gachaStatus').textContent='Không đủ xu · Cần 5 xu';return}const boost=gemBoost(1);if(boost===null)return;
+ const btn=$('#rollGacha');btn.disabled=true;state.coins-=5;saveCoins();$('#gachaBanner').classList.add('rolling');sfx.gachaRoll();gfx.charge();$('#gachaResult').className='gacha-result';$('#gachaStatus').textContent='Đang mở capsule...';
+ setTimeout(()=>{const m=pickPrize(boost),res=$('#gachaResult'),total=TIERS.reduce((s,k)=>s+R[k].p,0),time=new Date().toLocaleString('vi-VN');
+  if(m){const dup=state.ownedMachines.includes(m.id);$('#resultIcon').textContent=m.icon;$('#resultName').textContent=m.name;$('#resultRarity').textContent=m.rarity;res.className='gacha-result show '+m.rk;sfx.reveal(m.rk);gfx.reveal(m.rk);
+   $('#gachaStatus').textContent=dup?'✨ Bạn đã có máy này rồi!':'✨ CHÚC MỪNG! BẠN ĐÃ NHẬN ĐƯỢC MÁY';state.history.unshift({name:m.name,rarity:m.rarity,icon:m.icon,time});
+   if(!dup)state.ownedMachines.push(m.id);if(!state.run&&state.floor===0&&!state.floorCleared){state.machine=m.id;renderMachineSelect();resetDungeon()}else renderMachineSelect()}
+  else{$('#resultIcon').textContent='🌫️';$('#resultName').textContent='Chưa trúng máy';$('#resultRarity').textContent='NO DROP · '+(100-total).toFixed(2)+'%';res.className='gacha-result show';sfx.nodrop();$('#gachaStatus').textContent='Lần này capsule không có máy. Chúc may mắn lần sau!';state.history.unshift({name:'Không trúng máy',rarity:'NO DROP',icon:'🌫️',time})}
+  persist();renderHistory();$('#gachaBanner').classList.remove('rolling');btn.disabled=false},($('#fastAnim')&&$('#fastAnim').checked)?0:1900)}
+$('#rollGacha').addEventListener('click',rollGacha);
+$('#clearGachaHistory').addEventListener('click',()=>{state.history=[];persist();renderHistory()});
+const ek=(id,name,icon,slot,rk,desc,o)=>({id,name,icon,slot,rk,desc,cool:0,drain:1,hpMul:0,def:0,...o});
+const equipCatalog={};[
+ ek('fan_mini','Quạt tản nhiệt mini','🌬️','cool','common','Giảm 4°C',{cool:4}),
+ ek('fan_peltier','Quạt bán dẫn','🧊','cool','rare','Giảm 9°C',{cool:9}),
+ ek('water','Tản nhiệt nước','💧','cool','legend','Giảm 15°C',{cool:15}),
+ ek('pow5','Sạc dự phòng 5000mAh','🔋','power','common','Hao pin -30%',{drain:.7}),
+ ek('pow20','Sạc dự phòng 20000mAh','🔌','power','rare','Hao pin -60%',{drain:.4}),
+ ek('gan','Sạc GaN siêu tốc','⚡','power','legend','Hao pin -80%',{drain:.2}),
+ ek('case1','Ốp chống sốc','🛡️','case','common','+10% HP Dungeon',{hpMul:.1}),
+ ek('case2','Ốp giáp Titan','🪖','case','rare','+20% HP, +4 phòng thủ',{hpMul:.2,def:4}),
+ ek('case3','Khung Carbon Kevlar','🧬','case','legend','+35% HP, +8 phòng thủ',{hpMul:.35,def:8}),
+ ek('case0','Ốp lưng nhựa','📱','case','common','+5% HP Dungeon',{hpMul:.05}),ek('glass1','Kính cường lực King Kong','🪟','glass','rare','+6 phòng thủ, +5% HP',{def:6,hpMul:.05})].forEach(x=>equipCatalog[x.id]=x);
+const SLOTS={cool:'Tản nhiệt',power:'Sạc / pin',case:'Ốp lưng',glass:'Kính cường lực'},EQT=[['common',30],['rare',12],['legend',4]];
+function eqBonus(){const o={cool:0,drain:1,hpMul:0,def:0};for(const s in SLOTS){const x=equipCatalog[(state.equip||{})[s]];if(x&&(state.items||[]).includes(x.id)){o.cool+=x.cool;o.drain*=x.drain;o.hpMul+=x.hpMul;o.def+=x.def}}return o}
+function renderEquip(){const m=baseMachine(),b=machineCatalog[state.machine]||machineCatalog.j5;
+ const html=`<div class="control"><div class="section-row"><strong>${m.icon} ${m.name}</strong><span class="pill" style="border-color:${R[m.rk].c};color:${R[m.rk].c}">${m.rarity}</span></div><div class="muted">Đang trang bị · Tấn công ${m.attack} · Phòng thủ ${m.defense} · HP ${m.hp} · Kỹ năng ${m.skill} · hồi ${m.cd} lượt</div><div class="eq-grid">`+Object.keys(SLOTS).map(s=>{const own=(state.items||[]).filter(id=>equipCatalog[id]&&equipCatalog[id].slot===s);return `<label class="muted">${SLOTS[s]}<select class="machine-select eqSel" data-slot="${s}"><option value="">— Chưa lắp —</option>${own.map(id=>`<option value="${id}"${state.equip[s]===id?' selected':''}>${equipCatalog[id].icon} ${equipCatalog[id].name} · ${equipCatalog[id].desc}</option>`).join('')}</select></label>`}).join('')+`</div><div class="muted">${(()=>{const q=eqBonus();return q.cool||q.drain<1||q.hpMul||q.def?`Hiệu ứng: ${q.cool?`❄️ -${q.cool}°C `:''}${q.drain<1?`🔋 hao pin -${Math.round((1-q.drain)*100)}% `:''}${q.hpMul?`❤️ +${Math.round(q.hpMul*100)}% HP `:''}${q.def?`🛡️ +${q.def} phòng thủ`:''}`:'Chưa lắp trang bị nào. Quay ở tab Gacha.'})()}</div></div>`;
+ $$('.equipBox').forEach(el=>el.innerHTML=html);
+ const l=$('#eqList');if(l)l.innerHTML=Object.values(equipCatalog).map(x=>`<div class="odds-line"><span>${x.icon} ${x.name}${(state.items||[]).includes(x.id)?' ✅':''}</span><b style="color:${R[x.rk].c}">${R[x.rk].n}</b></div>`).join('')}
+function renderEqOdds(){const t=EQT.reduce((s,e)=>s+e[1],0);$('#eqOdds').textContent='Tỷ lệ: '+EQT.map(e=>R[e[0]].n+' '+e[1]+'%').join(' · ')+` · Không trúng ${100-t}%. Trang bị cùng hạng chia đều.`}
+document.addEventListener('change',e=>{const s=e.target;if(!s.classList||!s.classList.contains('eqSel'))return;if(state.run){renderEquip();return}state.equip[s.dataset.slot]=s.value;sfx.equip();persist();renderEquip();resetDungeon()});
+function equipOnce(bst){const st=$('#eqStatus');if(state.coins<3){st.textContent='Không đủ xu · Cần 3 xu';return null}
+ state.coins-=3;let n=Math.random()*100,a=0,tier=null;for(const [k,p] of EQT){a+=p*(bst&&k!=='common'?1.6:1);if(n<a){tier=k;break}}
+ if(!tier){saveCoins();st.textContent='🌫️ Lần này không trúng trang bị.';sfx.nodrop();return 0}
+ const pool=Object.values(equipCatalog).filter(x=>x.rk===tier),it=pool[Math.floor(Math.random()*pool.length)],dup=state.items.includes(it.id);let eq=false;
+ if(!dup){state.items.push(it.id);const cur=equipCatalog[state.equip[it.slot]];if((!cur||TIERS.indexOf(it.rk)>TIERS.indexOf(cur.rk))&&!state.run&&state.floor===0&&!state.floorCleared){state.equip[it.slot]=it.id;eq=true}}
+ sfx.reveal(it.rk);saveCoins();st.textContent=`✨ ${it.icon} ${it.name} (${R[it.rk].n}) · ${it.desc}${dup?' · đã có rồi':eq?' · đã tự lắp':' · hãy lắp ở Home'}`;renderEquip();if(eq)resetDungeon();return{it,dup,eq}}
+$('#rollEquip').addEventListener('click',()=>{if(state.coins<3){equipOnce();return}const b=gemBoost(1);if(b===null)return;$('#eqStatus').style.whiteSpace='normal';equipOnce(b)});
+$('#rollEquip10').addEventListener('click',()=>{const st=$('#eqStatus');if(state.coins<30){st.textContent='Không đủ xu · Cần 30 xu';return}const b=gemBoost(10);if(b===null)return;let none=0;const L=[];for(let i=0;i<10;i++){const r=equipOnce(b);if(r===0)none++;else if(r)L.push(`${r.it.icon} ${r.it.name} (${R[r.it.rk].n})${r.dup?' · trùng':' · ✨ MỚI'}`)}st.style.whiteSpace='pre-line';st.textContent='⚡ Quay x10 trang bị:\n'+(L.join('\n')||'Không có món nào')+(none?`\n🌫️ Không trúng ×${none}`:'')});
+const TW={hp:0.26,atk:0.15};
+const CARDS=[{k:'atk',n:'💪 +12% tấn công',f:T=>{T.atk+=.12}},{k:'atk',n:'⚔️ +20% tấn công, -5% HP',f:T=>{T.atk+=.2;T.hp-=.05}},{k:'hp',n:'❤️ +15% HP tối đa và hồi 15%',f:T=>{T.hp+=.15},heal:.15},{k:'def',n:'🛡️ +4 phòng thủ',f:T=>{T.def+=4}},{k:'heal',n:'🩹 Sửa chữa: hồi 35% HP',heal:.35},{k:'cd',n:'⏱️ Tăng tốc: hồi chiêu -1 lượt',f:T=>{T.cd+=1}},{k:'vamp',n:'🩸 Hút máu: hồi 8% sát thương gây ra',f:T=>{T.vamp+=.08}}];
+function offerCards(){const pool=CARDS.map((c,i)=>i).filter(i=>!(CARDS[i].k==='cd'&&state.tb.cd>=3)&&!(CARDS[i].k==='vamp'&&state.tb.vamp>=.3));for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}state.cards=pool.slice(0,3)}
+function updateModeUi(){applyBg();paintUnits();refreshPanels();const _g=$('#topGems');if(_g)_g.textContent=state.gems;const tw=state.mode==='tower';$('#modePill').textContent=tw?'SOLO THÁP':'DUNGEON THƯỜNG';$('#modeSwitch').textContent=tw?'Về Dungeon thường':'Chuyển sang Solo Tháp';$('#modeSwitch').disabled=state.run;$('#towerBest').textContent='KỶ LỤC: TẦNG '+state.tbest;$('#towerGo').disabled=state.run;{const tf=tw?state.tf:(state.snap&&state.snap.tower?state.snap.tower.tf:1);$('#towerGo').textContent=tf>1?'🏰 Tiếp tục leo (tầng '+tf+')':'🏰 Leo tháp'}
+ const c=$('#towerCards');c.classList.toggle('hidden',!state.cards);if(state.cards)c.innerHTML='<strong>🃏 Chọn 1 thẻ nâng cấp</strong>'+state.cards.map((k,i)=>`<button class="btn card-pick" data-i="${i}">${CARDS[k].n}</button>`).join('');
+ if(tw){const T=state.tb;$('#machineStats').textContent+=` · 🃏 ATK +${Math.round(T.atk*100)}% · HP +${Math.round(T.hp*100)}% · Giáp +${T.def} · Hồi chiêu -${T.cd} · Hút máu ${Math.round(T.vamp*100)}%`}}
+let keepSnap=false;const SNAPK=['floor','tf','tb','cards','enemyHp','playerHp','floorCleared','finished','skillUsed','cd','defCool','stunned','frozen','dodge','buff','turn','defending','meteor'];
+function setMode(m){if(state.run||state.mode===m)return;stopBurn();const k=state.mode,o={};SNAPK.forEach(x=>o[x]=JSON.parse(JSON.stringify(state[x]===undefined?null:state[x])));o.logHtml=$('#dungeonLog').innerHTML;state.snap[k]=o;state.mode=m;const s=state.snap[m];keepSnap=true;
+ if(s){SNAPK.forEach(x=>state[x]=JSON.parse(JSON.stringify(s[x])));state.playerHp=Math.min(state.playerHp,currentMachine().hp);$('#dungeonLog').innerHTML=s.logHtml;dungeonUi()}else resetDungeon();keepSnap=false}
+document.querySelector('.tab[data-tab="dungeon"]').addEventListener('click',()=>setMode('dungeon'));
+$('#modeSwitch').addEventListener('click',()=>setMode(state.mode==='tower'?'dungeon':'tower'));
+$('#towerGo').addEventListener('click',()=>{if(state.run)return;setMode('tower');setTab('tower');placeCore('tower')});
+$('#towerCards').addEventListener('click',e=>{const b=e.target.closest('.card-pick');if(!b||!state.cards)return;const c=CARDS[state.cards[+b.dataset.i]];if(c.f)c.f(state.tb);const m=currentMachine();if(c.heal)state.playerHp=Math.min(m.hp,state.playerHp+Math.round(m.hp*c.heal));state.cards=null;log('🃏 Đã chọn: '+c.n);sfx.card();dungeonUi()});
+const BG=[{id:'lab',n:'🧪 Phòng Lab'},{id:'forest',n:'🌲 Rừng mạch điện'},{id:'lava',n:'🌋 Núi lửa'},{id:'ice',n:'❄️ Băng giá'},{id:'space',n:'🌌 Không gian'},{id:'neon',n:'🌆 Thành phố neon'}];
+$('#bgSelect').innerHTML='<option value="auto">🎲 Tự đổi theo tầng</option>'+BG.map(b=>`<option value="${b.id}">${b.n}</option>`).join('');
+function applyBg(){const s=$('#battleScene');if(!s)return;const tw=state.mode==='tower',i=tw?Math.floor((state.tf-1)/5):state.floor,id=state.bg&&BG.some(b=>b.id===state.bg)?state.bg:BG[i%BG.length].id;s.className=s.className.replace(/\bbg-\w+/g,'').replace(/\s+/g,' ').trim()+' bg-'+id;const sel=$('#bgSelect');if(sel&&sel.value!==(state.bg||'auto'))sel.value=state.bg||'auto'}
+$('#bgSelect').addEventListener('change',e=>{state.bg=e.target.value;persist();applyBg()});
+const fa=$('#fastAnim');fa.checked=localStorage.getItem('sfl_fast')==='1';fa.addEventListener('change',()=>localStorage.setItem('sfl_fast',fa.checked?'1':'0'));
+function quickGacha(n){const cost=5*n,out=$('#quickResult');if(state.coins<cost){$('#gachaStatus').textContent=`Không đủ xu · Cần ${cost} xu`;return}const boost=gemBoost(n);if(boost===null)return;
+ state.coins-=cost;const time=new Date().toLocaleString('vi-VN'),lines=[];let none=0,best=null;
+ for(let i=0;i<n;i++){const m=pickPrize(boost);if(!m){none++;state.history.unshift({name:'Không trúng máy',rarity:'NO DROP',icon:'🌫️',time});continue}
+  const dup=state.ownedMachines.includes(m.id);if(!dup){state.ownedMachines.push(m.id);if(!best||TIERS.indexOf(m.rk)>TIERS.indexOf(best.rk))best=m}
+  lines.push(`<div class="odds-line"><span>${m.icon} ${m.name}${dup?' · trùng':' · ✨ MỚI'}</span><b style="color:${R[m.rk].c}">${m.rarity}</b></div>`);state.history.unshift({name:m.name,rarity:m.rarity,icon:m.icon,time})}
+ if(best&&!state.run&&state.floor===0&&!state.floorCleared){state.machine=best.id;renderMachineSelect();resetDungeon()}else renderMachineSelect();
+ saveCoins();renderHistory();out.classList.remove('hidden');if(best){sfx.reveal(best.rk);gfx.reveal(best.rk)}else sfx.coin();out.innerHTML=`<strong>⚡ Kết quả quay x${n}</strong>`+lines.join('')+(none?`<div class="odds-line"><span>🌫️ Không trúng máy</span><b>×${none}</b></div>`:'');
+ $('#gachaStatus').textContent=best?`✨ Quay nhanh x${n}: nhận máy mới ${best.name}!`:`Quay nhanh x${n}: ${lines.length} máy, ${none} lượt không trúng`}
+$('#rollQuick').addEventListener('click',()=>quickGacha(10));
+function genshinTurn(e,m){let dmg=0,msg='';
+ if(state.meteor){state.meteor=false;sfx.meteor();vfx.meteor();dmg=100;msg='☄️ Sao băng từ trời giáng xuống!'}
+ else{const r=Math.random();
+  if(r<.4){sfx.glitch();vfx.glitch();dmg=80;msg='🎮 Phá hiệu năng: máy bạn giật lag nặng!'}
+  else if(r<.65){state.enemyHp=Math.min(e.hp,state.enemyHp+20);pop('enemy','+20','heal');sfx.heal();vfx.heal('enemy');log('✨ Genshin Impact tự hồi +20 HP.');return}
+  else{state.meteor=true;pop('enemy','⬆️ BAY LÊN');sfx.charge();vfx.charge();log('🌠 Genshin Impact bay lên trời, triệu hồi sao băng! Lượt sau sẽ rơi xuống (-100 HP): hãy Phòng thủ!');return}}
+ if(state.dodge){pop('player','NÉ!','good');sfx.dodge();log(`🌀 Bạn né được: ${msg}`)}
+ else if(state.buff.inv>0){pop('player','MIỄN','good');sfx.gong2();log(`💎 Vỏ máy chặn được: ${msg}`)}
+ else{const d=Math.max(1,Math.round(dmg*(state.defending?.5:1)-m.defense*(state.defending?1.2:.4)));state.playerHp=Math.max(0,state.playerHp-d);lunge('enemy');pop('player','-'+d,'crit');hurt('player');fxHit('player',d,true);log(`${msg} Bạn mất ${d} HP${state.defending?' (đã giảm nhờ phòng thủ)':''}.`)}}
+function gemBoost(n){const c=$('#useGem');if(!c||!c.checked)return false;if(state.gems<n){$('#gachaStatus').textContent=`Không đủ 💎 (cần ${n}). Bỏ chọn tăng tỉ lệ, hoặc đánh thêm tầng để lấy 💎.`;return null}state.gems-=n;return true}
+(function(){const tb=document.querySelector('.tabs');if(tb&&window.matchMedia&&matchMedia('(max-width:640px)').matches)document.body.append(tb)})();
+/* ===== ÂM THANH (Web Audio, tự tạo, không cần file) ===== */
+const aset=Object.assign({master:.8,sfx:.9,music:.4,vib:true,quality:((navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||(navigator.deviceMemory&&navigator.deviceMemory<=3))?'low':'high',shake:true,on:true},store.get('sfl_audio',{}));state.sound=aset.on!==false;
+const saveA=()=>store.set('sfl_audio',aset);
+let AC=null,busM,busS,busMu,NB=null;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();const cp=AC.createDynamicsCompressor();cp.threshold.value=-16;cp.knee.value=18;cp.ratio.value=5;busM=AC.createGain();busS=AC.createGain();busMu=AC.createGain();busS.connect(busM);busMu.connect(busM);busM.connect(cp);cp.connect(AC.destination);applyVol()}catch(e){AC=null}}
+ if(AC&&AC.state==='suspended')try{AC.resume()}catch(e){}return AC}
+function applyVol(){if(!AC)return;busM.gain.value=state.sound?aset.master:0;busS.gain.value=aset.sfx;busMu.gain.value=aset.music}
+const mf=n=>440*Math.pow(2,(n-69)/12);
+function envG(g,t,a,d,v){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(v,.0002),t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)}
+function tone(f,d,o){o=o||{};const c=ac();if(!c||!state.sound)return;const t=o.at!==undefined?o.at:c.currentTime+(o.t0||0),a=o.a||.005,os=c.createOscillator(),g=c.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(f,t);if(o.to)os.frequency.exponentialRampToValueAtTime(Math.max(o.to,12),t+d);if(o.det)os.detune.value=o.det;envG(g,t,a,d,o.v===undefined?.3:o.v);os.connect(g);g.connect(o.dest||busS);os.start(t);os.stop(t+d+a+.05)}
+function noise(d,o){o=o||{};const c=ac();if(!c||!state.sound)return;if(!NB){NB=c.createBuffer(1,c.sampleRate*1.5,c.sampleRate);const b=NB.getChannelData(0);for(let i=0;i<b.length;i++)b[i]=Math.random()*2-1}
+ const t=o.at!==undefined?o.at:c.currentTime+(o.t0||0),a=o.a||.003,s=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();s.buffer=NB;s.loop=true;fl.type=o.type||'lowpass';fl.frequency.setValueAtTime(o.f||1000,t);if(o.to)fl.frequency.exponentialRampToValueAtTime(Math.max(o.to,20),t+d);fl.Q.value=o.q||1;envG(g,t,a,d,o.v===undefined?.3:o.v);s.connect(fl);fl.connect(g);g.connect(o.dest||busS);s.start(t);s.stop(t+d+a+.05)}
+const vib=p=>{if(aset.vib&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}};
+const chord=(ns,base,d,o)=>ns.forEach((n,i)=>tone(mf(base+n),d,Object.assign({t0:(o&&o.gap||0)*i},o)));
+const sfx={
+ click(){tone(880,.05,{type:'triangle',v:.1,to:640})},
+ swing(){noise(.15,{type:'bandpass',f:500,to:3200,q:.9,v:.22})},
+ hit(d){const s=Math.min(1,(d||40)/160);tone(160,.17,{v:.5,to:44});noise(.13,{f:2600,to:300,v:.28+.2*s});tone(320,.07,{type:'square',v:.07});vib(14+Math.round(26*s))},
+ crit(){sfx.hit(200);tone(1320,.28,{type:'triangle',v:.18,t0:.02});tone(1760,.4,{v:.13,t0:.05});noise(.28,{type:'highpass',f:6500,v:.1});vib([18,28,40])},
+ hurt(d){const s=Math.min(1,(d||20)/120);tone(110,.28,{type:'sawtooth',v:.24,to:55});noise(.2,{f:900,to:180,v:.3});tone(70,.3,{v:.35+.2*s,to:35});vib([30,20,60])},
+ shield(){tone(1200,.32,{type:'square',v:.09,to:880});tone(1810,.3,{type:'triangle',v:.12});tone(2400,.2,{v:.08,t0:.03});noise(.09,{type:'highpass',f:5000,v:.14})},
+ gong2(){tone(330,.5,{type:'triangle',v:.2,to:220});noise(.1,{type:'highpass',f:4000,v:.1})},
+ heal(){chord([0,4,7,12,16],72,.4,{v:.12,gap:.06})},
+ dodge(){noise(.22,{type:'bandpass',f:800,to:3000,q:2,v:.2});tone(700,.18,{v:.1,to:1500})},
+ boom(){noise(.95,{f:3200,to:60,v:.55,q:.7});tone(95,.85,{v:.7,to:26});noise(.3,{type:'highpass',f:3000,v:.18});vib([60,30,110])},
+ explode(){sfx.boom();setTimeout(()=>sfx.boom(),170)},
+ buff(){chord([0,4,7,12,16],60,.34,{type:'sawtooth',v:.07,gap:.06});noise(.5,{type:'highpass',f:4000,to:9000,v:.06})},
+ ignite(){noise(.8,{type:'bandpass',f:1600,to:300,q:.7,v:.33});for(let i=0;i<7;i++)noise(.03,{type:'highpass',f:3000,v:.26,t0:.05+Math.random()*.65});tone(62,.7,{type:'sawtooth',v:.14})},
+ burnTick(){noise(.1,{type:'highpass',f:2600,v:.22});tone(180,.12,{type:'sawtooth',v:.09,to:90})},
+ freeze(){[2093,2637,3136,3951].forEach((f,i)=>tone(f,.45,{v:.09,t0:i*.05,to:f*.97}));noise(.38,{type:'highpass',f:7000,v:.18});tone(300,.28,{v:.2,to:110})},
+ spin(){tone(300,.5,{type:'sawtooth',v:.1,to:1300});tone(1300,.5,{type:'sawtooth',v:.1,to:300,t0:.5});noise(1,{type:'bandpass',f:600,to:2600,q:1.2,v:.14})},
+ ai(){chord([0,3,7,10,14,19],76,.14,{type:'square',v:.06,gap:.05});sfx.heal()},
+ chomp(){[0,.2].forEach(t0=>{noise(.09,{f:1800,v:.4,t0});tone(125,.12,{type:'square',v:.28,to:55,t0})})},
+ roar(){tone(75,1.35,{type:'sawtooth',v:.46,to:40});tone(150,1.25,{type:'sawtooth',v:.2,to:78,det:30});noise(1.25,{f:1300,to:180,v:.32,q:2});tone(44,1.4,{v:.6});vib([100,40,140,40,190])},
+ overclock(){for(let i=0;i<4;i++){tone(mf(64+i*4)*2,.11,{type:'sawtooth',v:.13,t0:i*.09});noise(.06,{type:'highpass',f:4200,v:.24,t0:i*.09})}tone(2400,.3,{type:'square',v:.08,t0:.4,to:600})},
+ gong(){[110,165.5,220,277.2,330].forEach(f=>tone(f,1.7,{v:.17}));tone(55,2,{v:.4});noise(.15,{f:2000,v:.2})},
+ charge(){tone(200,1,{type:'sawtooth',v:.13,to:900});noise(1,{type:'bandpass',f:400,to:3200,q:1,v:.14})},
+ meteor(){tone(2300,.7,{v:.14,to:170});noise(1.1,{f:2600,to:50,v:.7,t0:.62});tone(72,1,{v:.7,to:24,t0:.62});setTimeout(()=>vib([120,40,160]),620)},
+ glitch(){for(let i=0;i<9;i++)tone(200+Math.random()*2200,.04,{type:'square',v:.09,t0:i*.03});noise(.28,{type:'highpass',f:5000,v:.2});vib([20,10,20,10,40])},
+ coin(){tone(1319,.1,{type:'square',v:.09});tone(1976,.28,{type:'square',v:.09,t0:.07})},
+ win(){chord([0,4,7,12,16],60,.5,{type:'triangle',v:.13,gap:.09});chord([0,4,7,12],72,.7,{type:'square',v:.04,gap:.09,t0:.1});noise(.6,{type:'highpass',f:6000,v:.07,t0:.35});vib([30,40,30,40,90])},
+ lose(){[0,-3,-7,-12].forEach((n,i)=>tone(mf(64+n),.55,{type:'sawtooth',v:.11,t0:i*.18,to:mf(64+n)*.94}));tone(55,1,{v:.4,t0:.3,to:30});vib([200,60,120])},
+ enter(){tone(110,.55,{type:'sawtooth',v:.1,to:240});noise(.45,{type:'bandpass',f:300,to:1300,v:.13})},
+ card(){tone(988,.12,{type:'triangle',v:.13});tone(1480,.3,{type:'triangle',v:.13,t0:.08})},
+ equip(){tone(500,.08,{type:'square',v:.1});tone(900,.12,{type:'triangle',v:.11,t0:.05});noise(.05,{type:'highpass',f:5000,v:.1})},
+ gachaRoll(){tone(150,1.8,{type:'sawtooth',v:.1,to:950});noise(1.8,{type:'bandpass',f:300,to:5200,q:1.5,v:.12});for(let i=0;i<16;i++)tone(1000+i*85,.03,{type:'square',v:.05,t0:i*.11})},
+ nodrop(){tone(220,.45,{type:'triangle',v:.14,to:110});tone(165,.55,{type:'triangle',v:.11,to:80,t0:.15})},
+ reveal(rk){const sp=(n,b)=>{for(let i=0;i<n;i++)tone(mf(b+Math.floor(Math.random()*14)),.35,{v:.06,t0:.1+i*.06})};
+  if(rk==='common'||rk==='starter'){tone(mf(76),.4,{v:.14});tone(mf(83),.55,{v:.11,t0:.08});return}
+  if(rk==='rare'){chord([0,4,7,12],79,.6,{type:'triangle',v:.13,gap:.07});sp(6,86);return}
+  if(rk==='legend'){chord([0,4,7,12,16],72,.9,{type:'triangle',v:.13,gap:.08});chord([0,7,12],60,1.1,{type:'sawtooth',v:.05});tone(55,.8,{v:.4});sp(10,84);noise(.6,{type:'highpass',f:6000,v:.09,t0:.2});vib([40,30,80]);return}
+  if(rk==='mythic'){sfx.boom();chord([0,3,7,12,15],60,1.4,{type:'sawtooth',v:.07,gap:.09,t0:.15});chord([0,4,7,12,16,19],76,1,{type:'triangle',v:.12,gap:.07,t0:.3});sp(14,84);vib([60,40,100,40,160]);return}
+  noise(1.2,{type:'bandpass',f:400,to:4000,q:1,v:.16});[0,7,12,19,24].forEach((n,i)=>{tone(mf(48+n),2.2,{type:'sine',v:.12,a:.5,t0:.1});tone(mf(60+n)*1.003,2.2,{type:'sine',v:.07,a:.6,t0:.1})});setTimeout(()=>{sfx.boom();chord([0,4,7,12,16,19,24],72,1.2,{type:'triangle',v:.12,gap:.06});sp(20,84)},700);setTimeout(()=>sfx.boom(),1100);vib([80,40,120,40,200,60,260])},
+ skill(id){({j5:sfx.boom,a03:sfx.buff,note7:sfx.ignite,infinix:sfx.freeze,realme:sfx.spin,s24:sfx.ai,blackshark:sfx.chomp,redmagic:sfx.roar,rog:sfx.overclock,iqoo:sfx.iqoo,nokia:sfx.gong}[id]||sfx.buff)()}
+};
+function fxHit(side,d,crit){const strong=!!crit||d>currentMachine().attack*1.35;if(side==='enemy'){strong?sfx.crit():sfx.hit(d);vfx.hit('enemy',strong,d)}else{sfx.hurt(d);vfx.hit('player',!!crit,d)}if(strong&&aset.shake)fx('#battleScene','shake',300)}
+/* ===== NHẠC NỀN (tự sinh, lặp theo chủ đề nền) ===== */
+const TR={menu:{bpm:76,root:57,sc:[0,2,3,5,7,8,10],wave:'sine',bass:[0,-1,-1,-1,4,-1,-1,-1],arp:[0,2,4,2,5,4,2,1],kick:0,hat:0},
+ lab:{bpm:104,root:45,sc:[0,2,3,5,7,8,10],wave:'square',bass:[0,-1,0,-1,0,-1,3,-1],arp:[0,2,4,6,4,2,3,1],kick:1,hat:1},
+ forest:{bpm:84,root:50,sc:[0,2,3,5,7,9,10],wave:'triangle',bass:[0,-1,-1,0,-1,-1,4,-1],arp:[0,4,2,5,3,6,2,4],kick:0,hat:1},
+ lava:{bpm:122,root:40,sc:[0,1,4,5,7,8,11],wave:'sawtooth',bass:[0,0,-1,0,1,-1,0,3],arp:[0,2,1,4,2,1,5,4],kick:1,hat:1},
+ ice:{bpm:70,root:54,sc:[0,2,3,5,7,8,10],wave:'sine',bass:[0,-1,-1,-1,-1,-1,4,-1],arp:[6,4,2,4,5,3,2,0],kick:0,hat:0},
+ space:{bpm:64,root:48,sc:[0,2,4,6,7,9,11],wave:'triangle',bass:[0,-1,-1,-1,-1,-1,-1,-1],arp:[0,4,7,4,9,7,4,2],kick:0,hat:0},
+ neon:{bpm:112,root:45,sc:[0,3,5,7,10],wave:'sawtooth',bass:[0,0,0,-1,0,0,3,-1],arp:[0,2,4,2,5,4,2,0],kick:1,hat:1}};
+const music=(()=>{let cur='',trk=null,tm=0,nt=0,step=0,tr=null;
+ const deg=(d)=>{const n=tr.sc.length;return tr.root+tr.sc[((d%n)+n)%n]+12*Math.floor(d/n)};
+ function play(s,t){const p=s%8,dur=60/(tr.bpm)/2,d=trk;
+  if(tr.kick&&p%2===0){tone(130,.16,{at:t,v:.15,to:42,dest:d})}
+  if(tr.hat&&p%2===1){noise(.04,{at:t,type:'highpass',f:8000,v:.035,dest:d})}
+  const b=tr.bass[p];if(b>=0)tone(mf(deg(b)-12),dur*1.8,{at:t,type:tr.wave==='sine'?'triangle':tr.wave,v:.1,dest:d});
+  if(Math.random()>.12)tone(mf(deg(tr.arp[p]+(s%32>=16?2:0))+12),dur*.9,{at:t,type:tr.wave==='sawtooth'?'square':tr.wave,v:.045,a:.01,dest:d});
+  if(p===0&&(s/8)%2===0)[0,2,4].forEach(i=>tone(mf(deg(i)),dur*15,{at:t,v:.035,a:.7,dest:d}))}
+ function tick(){const c=AC;if(!c||!tr||!trk)return;while(nt<c.currentTime+.3){play(step,Math.max(nt,c.currentTime));nt+=60/tr.bpm/2;step++}}
+ function want(){if(!state.sound||aset.music<.02||document.hidden)return '';const tab=state.tab,boss=state.run&&(floorEnemy().type==='boss'||floorEnemy().type==='genshin');if(tab!=='dungeon')return 'menu';const m=$('#battleScene').className.match(/bg-(\w+)/);return (m?m[1]:'lab')+(boss?'!':'')}
+ function stop(){clearInterval(tm);tm=0;if(trk){const o=trk;try{o.gain.setTargetAtTime(0,AC.currentTime,.15)}catch(e){}setTimeout(()=>{try{o.disconnect()}catch(e){}},900);trk=null}cur=''}
+ function refresh(){const w=want();if(w===cur&&(tm||!w))return;if(!w){stop();return}if(!ac())return;stop();cur=w;const boss=w.endsWith('!'),k=w.replace('!','');tr=Object.assign({},TR[k]||TR.lab);if(boss){tr.bpm=Math.round(tr.bpm*1.28);tr.kick=1;tr.hat=1;tr.root-=2;tr.wave='sawtooth'}
+  trk=AC.createGain();trk.gain.value=0;trk.connect(busMu);trk.gain.setTargetAtTime(1,AC.currentTime,.4);nt=AC.currentTime+.1;step=0;tm=setInterval(tick,80)}
+ return{refresh,stop}})();
+function audioSync(){aset.on=state.sound;saveA();applyVol();music.refresh();updateAudioUi()}
+function updateAudioUi(){$('#aMaster').value=Math.round(aset.master*100);$('#aSfx').value=Math.round(aset.sfx*100);$('#aMusic').value=Math.round(aset.music*100);$('#aMute').textContent='Âm thanh: '+(state.sound?'Bật':'Tắt');$('#aVib').textContent='Rung: '+(aset.vib?'Bật':'Tắt');$('#aQual').value=aset.quality;$('#aShake').checked=aset.shake;$('#audioBtn').textContent=state.sound?'🔊':'🔇'}
+$('#audioBtn').addEventListener('click',()=>{ac();$('#audioSheet').classList.remove('hidden');updateAudioUi()});
+$('#audioClose').addEventListener('click',()=>$('#audioSheet').classList.add('hidden'));
+$('#audioSheet').addEventListener('click',e=>{if(e.target.id==='audioSheet')e.target.classList.add('hidden')});
+[['aMaster','master'],['aSfx','sfx'],['aMusic','music']].forEach(([id,k])=>$('#'+id).addEventListener('input',e=>{aset[k]=e.target.value/100;saveA();applyVol();music.refresh()}));
+$('#aMute').addEventListener('click',()=>{state.sound=!state.sound;audioSync();sync()});
+$('#aVib').addEventListener('click',()=>{aset.vib=!aset.vib;saveA();updateAudioUi();vib(40)});
+$('#aQual').addEventListener('change',e=>{aset.quality=e.target.value;saveA()});
+$('#aShake').addEventListener('change',e=>{aset.shake=e.target.checked;saveA()});
+$('#aTest').addEventListener('click',()=>{ac();sfx.crit();setTimeout(()=>sfx.reveal('legend'),350);vfx.hit('enemy',true,120)});
+['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{if(state.sound){ac();music.refresh()}},{passive:true}));
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,.tab');if(b&&b.classList.contains('combat-btn'))vib(10);if(b&&!b.classList.contains('combat-btn')&&!/^(rollGacha|rollQuick|rollEquip|rollEquip10)$/.test(b.id))sfx.click();setTimeout(()=>music.refresh(),30)});
+document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden){try{AC.suspend()}catch(e){}}else{try{AC.resume()}catch(e){}music.refresh()}});
+/* ===== HIỆU ỨNG HÌNH ẢNH (hạt, tia, sóng xung kích) ===== */
+function Engine(cvSel,boxSel){const cv=$(cvSel);if(!cv||!cv.getContext)return null;const ctx=cv.getContext('2d');if(!ctx)return null;let W=0,H=0,P=[],raf=0,lt=0,slow=0;
+ function size(){const b=$(boxSel);if(!b)return;const dpr=Math.min(2,window.devicePixelRatio||1);W=b.clientWidth;H=b.clientHeight;if(!W||!H)return;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+ window.addEventListener('resize',size);
+ const lim=()=>aset.quality==='off'?0:aset.quality==='low'?.45:1;
+ function add(o){const l=lim();if(!l)return;if(l<1&&o.t!=='ring'&&o.t!=='beam'&&Math.random()>l)return;if(P.length>420)return;P.push(Object.assign({x:0,y:0,vx:0,vy:0,g:0,l:0,m:.6,s:3,c:'#fff',t:'dot',dr:.97,r:0,vr:0,a:1,ad:true},o));if(!raf){lt=performance.now();raf=requestAnimationFrame(loop)}}
+ function draw(p,k){const x=p.x,y=p.y;ctx.fillStyle=ctx.strokeStyle=p.c;
+  switch(p.t){
+   case'dot':ctx.beginPath();ctx.arc(x,y,Math.max(.4,p.s*(1-k*.6)),0,6.283);ctx.fill();break;
+   case'spark':ctx.lineWidth=p.s*(1-k*.7);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-p.vx*.05,y-p.vy*.05);ctx.stroke();break;
+   case'ring':{const rad=p.rad*(1-Math.pow(1-k,3));ctx.lineWidth=Math.max(.5,p.s*(1-k));ctx.beginPath();ctx.arc(x,y,rad,0,6.283);ctx.stroke();break}
+   case'shard':ctx.save();ctx.translate(x,y);ctx.rotate(p.r);ctx.beginPath();ctx.moveTo(0,-p.s*1.6);ctx.lineTo(p.s*.7,p.s);ctx.lineTo(-p.s*.7,p.s);ctx.closePath();ctx.fill();ctx.restore();break;
+   case'rect':ctx.save();ctx.translate(x,y);ctx.rotate(p.r);ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore();break;
+   case'star':ctx.save();ctx.translate(x,y);ctx.rotate(p.r);ctx.beginPath();const s=p.s*(1-k*.5);ctx.moveTo(0,-s*1.6);ctx.lineTo(s*.3,-s*.3);ctx.lineTo(s*1.6,0);ctx.lineTo(s*.3,s*.3);ctx.lineTo(0,s*1.6);ctx.lineTo(-s*.3,s*.3);ctx.lineTo(-s*1.6,0);ctx.lineTo(-s*.3,-s*.3);ctx.closePath();ctx.fill();ctx.restore();break;
+   case'wave':ctx.lineWidth=Math.max(1,p.s*(1-k*.5));ctx.lineCap='round';ctx.beginPath();ctx.arc(x,y,p.rad*(.7+k*.5),p.ang-p.sp,p.ang+p.sp);ctx.stroke();break;
+   case'text':ctx.font='900 '+Math.round(p.s*(1-k*.3))+'px system-ui';ctx.textAlign='center';ctx.fillText(p.txt||'♪',x,y);break;
+   case'beam':{ctx.lineWidth=Math.max(.5,p.s*(1-k));ctx.lineCap='round';ctx.beginPath();ctx.moveTo(p.x,p.y);if(p.zig){const n=7;for(let i=1;i<n;i++){const f=i/n;ctx.lineTo(p.x+(p.x2-p.x)*f+(Math.random()-.5)*26,p.y+(p.y2-p.y)*f+(Math.random()-.5)*26)}}ctx.lineTo(p.x2,p.y2);ctx.stroke();break}
+   case'slash':{const f=Math.min(1,k*4),ex=p.x+Math.cos(p.r)*p.len*f,ey=p.y+Math.sin(p.r)*p.len*f,cx=p.x+Math.cos(p.r)*p.len*.5*f-Math.sin(p.r)*p.len*.22,cy=p.y+Math.sin(p.r)*p.len*.5*f+Math.cos(p.r)*p.len*.22;ctx.lineWidth=p.s*(1-k);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.quadraticCurveTo(cx,cy,ex,ey);ctx.stroke();break}
+   case'ray':ctx.lineWidth=p.s*(1-k);ctx.beginPath();ctx.moveTo(x+Math.cos(p.r)*p.len*.15*k,y+Math.sin(p.r)*p.len*.15*k);ctx.lineTo(x+Math.cos(p.r)*p.len*(.3+.7*Math.min(1,k*2.2)),y+Math.sin(p.r)*p.len*(.3+.7*Math.min(1,k*2.2)));ctx.stroke();break}}
+ function loop(now){const raw=(now-lt)/1000,dt=Math.min(.05,raw);lt=now;if(raw>.034&&P.length>25){if(++slow>40&&aset.quality==='high'){aset.quality='low';saveA();toast('Máy hơi chậm nên game tự giảm hiệu ứng cho mượt (chỉnh lại ở nút 🔊).')}}else if(slow>0)slow--;if(!W)size();ctx.clearRect(0,0,W,H);
+  for(let i=P.length-1;i>=0;i--){const p=P[i];p.l+=dt;if(p.l>=p.m){P.splice(i,1);continue}const k=p.l/p.m,f=Math.pow(p.dr,dt*60);p.vx*=f;p.vy=p.vy*f+p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;ctx.globalAlpha=Math.max(0,p.a*(1-k*k));ctx.globalCompositeOperation=p.ad?'lighter':'source-over';draw(p,k)}
+  ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';if(P.length)raf=requestAnimationFrame(loop);else{raf=0;ctx.clearRect(0,0,W,H)}}
+ const pick=a=>Array.isArray(a)?a[Math.floor(Math.random()*a.length)]:a;
+ return{w:()=>W||$(boxSel).clientWidth,h:()=>H||$(boxSel).clientHeight,
+  burst(x,y,n,o){o=o||{};for(let i=0;i<n;i++){const a=o.ang!==undefined?o.ang+(Math.random()-.5)*(o.spread||.8):Math.random()*6.283,v=(o.v0||60)+Math.random()*((o.v1||200)-(o.v0||60));add({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,m:(o.m||.6)*(.7+Math.random()*.6),s:(o.s||3)*(.6+Math.random()*.8),c:pick(o.c||'#fff'),t:o.t||'dot',txt:o.txt?pick(o.txt):'',g:o.g||0,dr:o.dr||.95,vr:(Math.random()-.5)*(o.vr||0),r:Math.random()*6,ad:o.ad!==false})}},
+  ring(x,y,rad,c,s,m){add({x,y,rad,c,s:s||4,m:m||.5,t:'ring'})},
+  wave(x,y,x2,y2,c,s,m){const dx=x2-x,dy=y2-y;add({x,y,vx:dx/m,vy:dy/m,dr:1,ang:Math.atan2(dy,dx),sp:.7,rad:36,c,s:s||7,m,t:'wave'})},
+  beam(x,y,x2,y2,c,s,m,zig){add({x,y,x2,y2,c,s:s||6,m:m||.3,t:'beam',zig})},
+  slash(x,y,len,ang,c,s){add({x,y,len,r:ang,c,s:s||5,m:.32,t:'slash'})},
+  rays(x,y,n,c,len){for(let i=0;i<n;i++)add({x,y,r:i*6.283/n+Math.random()*.2,len:len||150,c:pick(c),s:3,m:.8,t:'ray'})},
+  confetti(x,y,n,cols,o){o=o||{};for(let i=0;i<n;i++)add({x:x+(Math.random()-.5)*(o.sx||0),y,vx:(Math.random()-.5)*(o.vx||260),vy:-(o.vy0||80)-Math.random()*(o.vy1||260),g:o.g||420,m:(o.m||1.3)+Math.random()*.6,s:5+Math.random()*4,c:pick(cols),t:'rect',vr:14,dr:.985,ad:false})},
+  size}}
+const E=Engine('#fxCanvas','#battleScene'),G=Engine('#gfxCanvas','#gachaBanner');
+const pos=side=>{const s=$('#battleScene').getBoundingClientRect(),u=unitEl(side).getBoundingClientRect();return{x:u.left-s.left+u.width/2,y:u.top-s.top+u.height/2}};
+function flashL(c){const f=$('#flashLayer');if(!f||aset.quality==='off')return;f.style.background=c;f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}
+const vfx={flash:flashL,
+ hit(side,strong,d){if(!E)return;const p=pos(side),c=side==='enemy'?['#fff','#ffd36b','#ff8a4d']:['#ff4d6d','#ff9aa8','#fff'];E.burst(p.x,p.y,strong?28:12,{v0:90,v1:strong?360:220,m:.5,s:2.6,c,t:'spark',dr:.9});E.slash(p.x-32,p.y-36,strong?100:70,.85,strong?'#fff':'#ffffffcc',strong?5:3);if(strong){E.ring(p.x,p.y,76,'#fff',4,.35);flashL(side==='enemy'?'#ffffff33':'#ff1e3c44')}},
+ heal(side){if(!E)return;const p=pos(side);E.burst(p.x,p.y+20,16,{v0:20,v1:70,m:.9,s:3,c:['#55d69a','#b9ffd9','#fff'],g:-110,ang:-1.57,spread:2.4});E.ring(p.x,p.y,56,'#55d69a',3,.6)},
+ shield(side){if(!E)return;const p=pos(side);E.ring(p.x,p.y,66,'#62e0ef',5,.55);E.ring(p.x,p.y,50,'#d7f8ff',3,.45);E.burst(p.x,p.y,14,{v0:40,v1:130,m:.5,s:2.5,c:['#62e0ef','#fff'],t:'spark'})},
+ ice(side){if(!E)return;const p=pos(side);E.burst(p.x,p.y,26,{v0:60,v1:260,m:.9,s:4,c:['#8ee9ff','#fff','#c9f4ff'],t:'shard',vr:12,g:160,dr:.92});E.ring(p.x,p.y,84,'#8ee9ff',4,.5)},
+ fire(side){if(!E)return;const p=pos(side);E.burst(p.x,p.y+16,10,{v0:25,v1:90,m:.8,s:3.4,c:['#ffb347','#ff5a1f','#ffd36b'],g:-150,ang:-1.57,spread:1.4})},
+ charge(){if(!E)return;const p=pos('enemy');E.burst(p.x,p.y+30,24,{v0:30,v1:110,m:1,s:3.5,c:['#ffd36b','#fff','#c4a3ff'],g:-190,ang:-1.57,spread:1.2});E.ring(p.x,p.y,70,'#ffd36b',4,.7);flashL('#ffd36b22')},
+ meteor(){if(!E)return;const p=pos('player'),W=E.w();for(let i=0;i<7;i++)setTimeout(()=>{const sx=W*(.35+Math.random()*.65),tx=p.x+(Math.random()-.5)*60,ty=p.y+(Math.random()-.5)*40;E.beam(sx+90,-30,tx,ty,'#ffb347',6,.28);E.beam(sx+90,-30,tx,ty,'#fff',2,.2);setTimeout(()=>{E.burst(tx,ty,14,{v0:80,v1:300,m:.6,s:3,c:['#fff','#ffb347','#ff5a1f'],t:'spark'});E.ring(tx,ty,60,'#ff8a4d',4,.4)},230)},i*80);setTimeout(()=>{flashL('#ff8a4d66');fx('#battleScene','shake',420)},620)},
+ glitch(){if(!E)return;const W=E.w(),H=E.h();for(let i=0;i<22;i++)E.burst(Math.random()*W,Math.random()*H,1,{v0:0,v1:30,m:.4,s:12+Math.random()*16,c:['#00e5ff','#ff2bd6','#fff'],t:'rect',ad:false,vr:0});flashL('#00e5ff33')},
+ celebrate(){const b=E;if(b){const W=b.w();b.confetti(W/2,-10,34,['#ffd36b','#ff6ec7','#62e0ef','#55d69a','#fff'],{sx:W*.7,vx:160,vy0:10,vy1:80,g:300,m:1.7})}},
+ skill(id){if(!E)return;const a=pos('player'),b=pos('enemy'),W=E.w(),H=E.h();
+  switch(id){
+   case'j5':E.burst(b.x,b.y,44,{v0:110,v1:440,m:.8,s:3,c:['#fff','#ffb347','#ff5a1f'],t:'spark',dr:.92});E.ring(b.x,b.y,120,'#ffb347',7,.55);E.ring(a.x,a.y,70,'#ff5a1f',5,.4);flashL('#ffb34788');break;
+   case'a03':E.ring(a.x,a.y,60,'#ffd36b',4,.5);E.ring(a.x,a.y,86,'#fff3b0',3,.75);E.burst(a.x,a.y,20,{v0:40,v1:120,m:.9,s:3,c:['#ffd36b','#fff'],g:-120});break;
+   case'note7':vfx.fire('player');vfx.fire('enemy');flashL('#ff5a1f33');break;
+   case'infinix':E.beam(a.x,a.y,b.x,b.y,'#8ee9ff',10,.45);E.beam(a.x,a.y,b.x,b.y,'#fff',3,.35);setTimeout(()=>vfx.ice('enemy'),160);flashL('#8ee9ff55');break;
+   case'realme':for(let i=0;i<26;i++)setTimeout(()=>{const r=i*.55;E.burst(a.x+Math.cos(r)*42,a.y+Math.sin(r)*42-i*3,2,{v0:10,v1:50,m:.5,s:3,c:['#5ee6c6','#fff']})},i*28);setTimeout(()=>vfx.hit('enemy',true,100),520);break;
+   case's24':vfx.heal('player');E.ring(a.x,a.y,84,'#b69cff',3,.75);E.burst(a.x,a.y,18,{v0:30,v1:100,m:.8,s:3,c:['#b69cff','#fff'],t:'star',vr:6});break;
+   case'blackshark':E.slash(b.x-54,b.y-54,130,.9,'#ff4d6d',8);setTimeout(()=>E.slash(b.x+54,b.y-54,130,2.2,'#fff',8),150);E.burst(b.x,b.y,26,{v0:90,v1:320,m:.5,s:2.6,c:['#ff4d6d','#fff'],t:'spark'});break;
+   case'redmagic':flashL('#ff1e3c66');[40,90,150,230].forEach((r,i)=>setTimeout(()=>E.ring(W/2,H/2,r*2.2,'#ff3b57',9,.7),i*120));E.burst(b.x,b.y,56,{v0:120,v1:480,m:.8,s:3.2,c:['#ff3b57','#fff','#ffb347'],t:'spark'});break;
+   case'rog':for(let i=0;i<4;i++)setTimeout(()=>{E.beam(b.x+(Math.random()-.5)*90,0,b.x+(Math.random()-.5)*30,b.y,'#7df9ff',7,.26,true);E.burst(b.x,b.y,12,{v0:80,v1:260,m:.4,s:2.4,c:['#7df9ff','#fff'],t:'spark'});flashL('#7df9ff33')},i*110);break;
+   case'nokia':E.ring(a.x,a.y,66,'#62e0ef',6,.85);E.ring(a.x,a.y,52,'#fff',3,.85);E.burst(a.x,a.y,22,{v0:40,v1:150,m:.7,s:2.8,c:['#62e0ef','#fff'],t:'spark'});break}}};
+const gpos=()=>{const s=$('#gachaBanner').getBoundingClientRect(),u=$('#gachaOrb').getBoundingClientRect();return{x:u.left-s.left+u.width/2,y:u.top-s.top+u.height/2}};
+const TC={common:['#c3cfdd','#fff'],starter:['#c3cfdd'],rare:['#bd8cff','#e3d1ff','#fff'],legend:['#ffc46b','#fff3c4','#fff'],mythic:['#ff687d','#ffb0bb','#fff'],ultra:['#62e0ef','#c9f8ff','#fff'],secret:['#fff','#ffd36b','#ff6ec7','#62e0ef','#55d69a']};
+const gfx={charge(){if(!G)return;let n=0;const iv=setInterval(()=>{const g=gpos(),W=G.w(),H=G.h();for(let i=0;i<3;i++){const a=Math.random()*6.283,d=Math.max(W,H)*.5,x=g.x+Math.cos(a)*d,y=g.y+Math.sin(a)*d;G.burst(x,y,1,{ang:a+3.14159,spread:0,v0:d*.9,v1:d*1.1,m:.9,s:3,c:['#c4b5fd','#fff','#8b5cf6'],dr:1})}if(++n>26)clearInterval(iv)},65)},
+ reveal(rk){if(!G)return;const g=gpos(),c=TC[rk]||TC.common,n={common:10,starter:10,rare:26,legend:46,mythic:76,ultra:100,secret:150}[rk]||10;G.burst(g.x,g.y,n,{v0:60,v1:rk==='common'?160:380,m:1,s:3.2,c,t:'star',vr:8,dr:.93});G.ring(g.x,g.y,rk==='common'?80:130,c[0],5,.6);
+  if(rk!=='common'&&rk!=='starter'){G.rays(g.x,g.y,rk==='rare'?10:20,c,170);G.confetti(g.x,g.y-20,n,c,{sx:100,vx:300,vy0:120,vy1:260,g:380})}
+  if(rk==='mythic'||rk==='ultra'||rk==='secret')[0,1,2].forEach(i=>setTimeout(()=>G.ring(g.x,g.y,100+i*60,c[i%c.length],6,.7),i*160));
+  fx('#gachaBanner','gflash',700)}};
+function setBar(sel,pct){const b=$(sel);if(!b)return;b.style.width=pct+'%';b.parentElement.style.setProperty('--gw',pct+'%')}
+function paintUnits(){const pl=$('#playerPhone'),en=$('#enemyPhone'),sc=$('#battleScene');if(!pl||!en||!sc)return;const m=currentMachine(),e=floorEnemy(),boss=e.type==='boss'||e.type==='genshin';pl.style.setProperty('--rc',R[m.rk].c);en.style.setProperty('--rc',e.type==='genshin'?'#ffd36b':boss?'#ff4d6d':'#8fa4c8');en.classList.toggle('big-boss',boss);en.classList.toggle('boss-aura',boss);en.classList.toggle('genshin-aura',e.type==='genshin');sc.classList.toggle('lowhp',!!state.run&&state.playerHp/m.hp<.3);music.refresh()}
+Object.keys(skillFx).forEach(k=>{const o=skillFx[k];skillFx[k]=function(m){sfx.skill(k);vfx.skill(k);if(['legend','mythic','ultra','secret'].includes(m.rk)){cutIn(m.skill,R[m.rk].c,m.icon);fx('#battleScene','zoomp',450);sfx.sub();vfx.legend(k,R[m.rk].c)}return o.call(this,m)}});
+updateAudioUi();
+const BRAND={j5:['SAMSUNG','Snapdragon 625','DUAL CAMERA','sam'],a03:['SAMSUNG','Unisoc T606','DUAL CAMERA','sam'],note7:['SAMSUNG','Exynos 8890','IRIS SCANNER','sam'],s24:['SAMSUNG','Snapdragon 8 Gen 3','PRO CAMERA SYSTEM','sam'],infinix:['INFINIX','Helio G100','AI CAMERA','infinix'],realme:['realme','Unisoc T612','DUAL CAMERA','realme'],blackshark:['BLACK SHARK','Snapdragon 8 Gen 1','GAMING SERIES','shark'],redmagic:['REDMAGIC','Snapdragon 8 Gen 2','COOLING FAN · 120W','redmagic'],rog:['ROG','Snapdragon 8 Elite','REPUBLIC OF GAMERS','rog'],iqoo:['iQOO','Snapdragon 8 Elite Gen 5','MONSTER CHIP','iqoo'],nokia:['NOKIA','Series 30','CONNECTING PEOPLE','nokia']};
+function baseMachine(){const b=machineCatalog[state.machine]||machineCatalog.j5,q=eqBonus();return{...b,hp:Math.round(b.hp*(1+q.hpMul)),defense:b.defense+q.def,cd:CD[b.id]||4}}
+function paintBrand(){const b=machineCatalog[state.machine]||machineCatalog.j5,i=BRAND[b.id]||BRAND.j5,ph=$('#phone');$('#brandName').textContent=b.name.toUpperCase();$('#brandChip').textContent=i[1]+' · '+b.rarity;$('#brandMark').textContent=i[0][0].toUpperCase();
+ if(ph){const lg=ph.querySelector('.back-logo'),lb=ph.querySelector('.camera-label');if(lg){lg.textContent=i[0];lg.style.fontSize=i[0].length>8?'11px':''}if(lb)lb.textContent=i[2];if(i[3]==='sam')ph.removeAttribute('data-skin');else ph.setAttribute('data-skin',i[3])}}
+let _ek='';
+function refreshPanels(){const k=state.machine+'|'+JSON.stringify(state.equip)+'|'+state.items.length+'|'+state.ownedMachines.length;if(k!==_ek){_ek=k;renderEquip();paintBrand();if(state.tab==='edit')renderBag()}
+ const st=$('#startDungeon');if(st)st.textContent=state.mode==='tower'?'🏰 Bắt đầu leo':'⚔️ Bắt đầu Dungeon';
+ if(state.mode==='dungeon'){const dm=$('#dMap');if(dm){const h=enemies.map((e,i)=>{const done=state.finished||i<state.floor||(i===state.floor&&state.floorCleared),cur=i===state.floor&&!done;return `<div class="node${done?' done':''}${cur?' cur':''}${i===enemies.length-1?' boss':''}"><span>${done?'✅':e.icon}</span><small>T${i+1}</small></div>`}).join('<i class="lk"></i>');if(dm.dataset.s!==h){dm.dataset.s=h;dm.innerHTML=h}}}
+ else{const ti=$('#tInfo');if(ti){const T=state.tb,nb=Math.ceil(state.tf/5)*5,c=[['🏰','Tầng '+state.tf],['🏆','Kỷ lục '+state.tbest],['👑','Boss kế: tầng '+nb+(nb===60?' (Genshin)':'')]];if(T.atk)c.push(['💪','+'+Math.round(T.atk*100)+'% ATK']);if(T.hp)c.push(['❤️',(T.hp>0?'+':'')+Math.round(T.hp*100)+'% HP']);if(T.def)c.push(['🛡️','+'+T.def+' Giáp']);if(T.cd)c.push(['⏱️','Hồi chiêu -'+T.cd]);if(T.vamp)c.push(['🩸','Hút máu '+Math.round(T.vamp*100)+'%']);const h=c.map(x=>`<span class="chip">${x[0]} ${x[1]}</span>`).join('');if(ti.dataset.s!==h){ti.dataset.s=h;ti.innerHTML=h}}}}
+let bagTab='machines';
+function renderBag(){if(!$('#bagMachines'))return;const own=new Set(state.ownedMachines),all=Object.values(machineCatalog),ord=['starter',...TIERS];
+ $('#bagCount').textContent=`${own.size}/${all.length} máy · ${state.items.length}/${Object.keys(equipCatalog).length} đồ`;
+ $('#bagMachines').innerHTML=all.sort((a,b)=>ord.indexOf(b.rk)-ord.indexOf(a.rk)).map(m=>{const has=own.has(m.id),on=state.machine===m.id;return `<div class="bag-card${has?'':' lock'}${on?' on':''}" style="--rc:${R[m.rk].c}"><div class="bag-ico">${has?m.icon:'❔'}</div><div class="bag-info"><b>${has?m.name:'???'}</b><span class="rk">${m.rarity}</span><small>${has?`ATK ${m.attack} · DEF ${m.defense} · HP ${m.hp}<br>✨ ${m.skill} · hồi ${CD[m.id]} lượt`:'Chưa sở hữu · quay Gacha để nhận'}</small></div>${has?`<button class="btn ${on?'':'primary'}" data-bm="${m.id}"${on||state.run?' disabled':''}>${on?'Đang dùng':'Trang bị'}</button>`:''}</div>`}).join('');
+ const eq=state.equip||{};$('#bagItems').innerHTML=Object.keys(SLOTS).map(s=>`<div class="control"><div class="section-row"><strong>${SLOTS[s]}</strong><span class="muted">${eq[s]&&equipCatalog[eq[s]]?'Đang lắp: '+equipCatalog[eq[s]].name:'Chưa lắp'}</span></div><div class="bag-grid">`+Object.values(equipCatalog).filter(x=>x.slot===s).map(x=>{const has=state.items.includes(x.id),on=eq[s]===x.id;return `<div class="bag-card${has?'':' lock'}${on?' on':''}" style="--rc:${R[x.rk].c}"><div class="bag-ico">${has?x.icon:'❔'}</div><div class="bag-info"><b>${has?x.name:'???'}</b><span class="rk">${R[x.rk].n}</span><small>${has?x.desc:'Chưa có · quay Gacha trang bị'}</small></div>${has?`<button class="btn ${on?'':'primary'}" data-bi="${x.id}"${state.run?' disabled':''}>${on?'Tháo':'Lắp'}</button>`:''}</div>`}).join('')+'</div></div>').join('')}
+document.addEventListener('click',e=>{const q=e.target.closest?e.target:null;if(!q)return;const bm=q.closest('[data-bm]'),bi=q.closest('[data-bi]'),bt=q.closest('[data-bag]');
+ if((bm||bi)&&state.run){toast('Đang chiến đấu, hãy kết thúc trận trước khi đổi đồ.');return}
+ if(bm){state.machine=bm.dataset.bm;sfx.equip();persist();renderMachineSelect();resetDungeon();renderBag();toast('Đã trang bị '+currentMachine().name)}
+ if(bi){const x=equipCatalog[bi.dataset.bi];state.equip[x.slot]=state.equip[x.slot]===x.id?'':x.id;sfx.equip();persist();renderEquip();resetDungeon();renderBag()}
+ if(bt){bagTab=bt.dataset.bag;$$('[data-bag]').forEach(b=>b.classList.toggle('primary',b===bt));$('#bagMachines').classList.toggle('hidden',bagTab!=='machines');$('#bagItems').classList.toggle('hidden',bagTab!=='items')}});
+function toast(msg){let el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';document.body.append(el)}el.textContent=msg;el.classList.remove('on');void el.offsetWidth;el.classList.add('on')}
+function placeCore(k){const c=$('#combatCore'),s=$(k==='tower'?'#slotTower':'#slotDungeon');if(c&&s&&c.parentElement!==s){s.appendChild(c);if(E)E.size()}}
+const tabsEl=document.querySelector('.tabs');
+tabsEl.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;const k=b.dataset.tab;if((k==='dungeon'||k==='tower')&&state.run&&k!==state.mode){e.stopPropagation();toast('Đang chiến đấu! Hãy kết thúc trận (hoặc bấm Bỏ cuộc) trước khi sang '+(k==='tower'?'Solo Tháp':'Dungeon')+'.')}},true);
+tabsEl.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;const k=b.dataset.tab;if(k==='dungeon'||k==='tower'){setMode(k);placeCore(k);dungeonUi()}if(k==='edit')renderBag()});
+function cutIn(txt,c,icon){const s=$('#battleScene');if(!s||aset.quality==='off')return;const d=document.createElement('div');d.className='cutin';d.style.setProperty('--c',c);d.innerHTML=`<span>${icon} ${txt}</span>`;s.append(d);setTimeout(()=>d.remove(),1250)}
+function eqBars(){const u=unitEl('player');if(!u)return;const d=document.createElement('div');d.className='eqbars';d.innerHTML='<i></i><i></i><i></i><i></i><i></i><i></i>';u.parentElement.append(d);setTimeout(()=>d.remove(),1000)}
+sfx.sub=()=>{tone(46,1,{v:.5,to:30});noise(.3,{f:700,to:80,v:.22})};
+sfx.iqoo=()=>{[0,.22,.44,.66].forEach(t0=>{tone(130,.16,{v:.34,to:42,t0});noise(.04,{type:'highpass',f:8000,v:.07,t0:t0+.11})});[0,.44].forEach(t0=>chord([0,4,7,11],64,.3,{type:'square',v:.05,t0}));tone(mf(76),.12,{type:'triangle',v:.12,t0:.22});tone(mf(79),.12,{type:'triangle',v:.12,t0:.66});tone(200,.45,{type:'sawtooth',v:.1,to:1500,t0:.55});noise(.45,{type:'bandpass',f:500,to:4200,q:1,v:.12,t0:.55});tone(70,.9,{v:.7,to:28,t0:1});noise(.5,{f:2500,to:80,v:.45,t0:1});tone(110,.8,{type:'sawtooth',v:.2,to:55,t0:1});setTimeout(()=>vib([60,40,150]),1000)};
+vfx.waveHit=()=>{if(!E)return;const b=pos('enemy');E.ring(b.x,b.y,130,'#ff9a3c',8,.6);E.ring(b.x,b.y,90,'#fff',4,.45);E.burst(b.x,b.y,34,{v0:90,v1:380,m:.7,s:2.8,c:['#ff9a3c','#ffd36b','#fff'],t:'spark'});E.burst(b.x,b.y,10,{v0:40,v1:160,m:1,s:16,c:['#ff9a3c','#fff'],t:'text',txt:['♪','♫','♬'],g:-60});flashL('#ff9a3c55');fx('#battleScene','shake',380)};
+vfx.legend=(k,c)=>{if(!E)return;const a=pos('player');E.rays(a.x,a.y,18,[c,'#fff'],210);E.ring(a.x,a.y,110,c,6,.6);flashL(c+'33')};
+const _vs=vfx.skill;vfx.skill=function(id){_vs(id);if(!E)return;const a=pos('player'),b=pos('enemy');
+ if(id==='iqoo'){fx('#playerPhone','fx-dance',1000);eqBars();for(let i=0;i<14;i++)setTimeout(()=>E.burst(a.x+(Math.random()-.5)*60,a.y-40,1,{v0:30,v1:70,m:1.1,s:16,c:['#ff9a3c','#ffd36b','#fff','#ff6a00'],t:'text',txt:['♪','♫','♬','♩'],g:-70,ang:-1.57,spread:1.2,dr:.99}),i*60);[0,1,2,3,4].forEach(i=>setTimeout(()=>E.wave(a.x+30,a.y,b.x-30,b.y,['#ff9a3c','#ffd36b','#fff'][i%3],8-i,.45),560+i*85));setTimeout(()=>vfx.waveHit(),1000)}
+ else if(id==='s24'){for(let i=0;i<7;i++)E.beam(a.x-90,a.y+70-i*24,a.x+90,a.y+70-i*24,'#b69cff',2,.7);E.burst(a.x,a.y,16,{v0:20,v1:90,m:.9,s:12,c:['#b69cff','#fff'],t:'text',txt:['AI','✦','01'],g:-50})}
+ else if(id==='blackshark'){E.burst(b.x-80,b.y+10,8,{v0:300,v1:520,m:.4,s:10,c:['#2cff7a','#fff'],t:'shard',ang:0,spread:.3,vr:10});setTimeout(()=>E.slash(b.x,b.y-60,130,1.57,'#2cff7a',6),240)}
+ else if(id==='nokia'){for(let i=0;i<16;i++)setTimeout(()=>E.burst(a.x+(Math.random()-.5)*120,a.y-100,1,{v0:0,v1:20,m:.8,s:14,c:['#8a93a6','#c9d1e0','#4c5a73'],t:'rect',g:900,ad:false,vr:6}),i*40)}
+ else if(id==='rog'){setTimeout(()=>{E.ring(b.x,b.y,150,'#ff2a3d',7,.5);fx('#battleScene','shake',380)},420)}
+ else if(id==='redmagic'){fx('#battleScene','shake',500)}};
+Object.assign(R,{});
+async function hashPw(pw,salt){try{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pw));return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;const s=salt+pw;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return 'x'+h}}
+function accMsg(t,bad){const el=$('#accMsg');el.textContent=t;el.style.color=bad?'var(--red)':'var(--green)'}
+function renderAccount(){const on=!!user;$('#accForm').classList.toggle('hidden',on);$('#accIn').classList.toggle('hidden',!on);$('#accPill').textContent=on?'ĐÃ ĐĂNG NHẬP':'KHÁCH';$('#accName').textContent=on?'👤 '+user:'';$('#topUser').textContent=user||'Khách'}
+function applyData(d){stopBurn();state.coins=Number(d.coins)||0;let o=(Array.isArray(d.owned)?d.owned:[]).filter(id=>machineCatalog[id]);if(!o.includes('j5'))o.unshift('j5');state.ownedMachines=[...new Set(o)];state.machine=state.ownedMachines.includes(d.machine)?d.machine:'j5';state.tbest=Number(d.tbest)||0;state.bg=d.bg||"auto";state.gems=Number(d.gems)||0;state.snap={};state.history=Array.isArray(d.history)?d.history:[];state.items=(Array.isArray(d.items)?d.items:[]).filter(id=>equipCatalog[id]);state.equip=d.equip&&typeof d.equip==="object"?d.equip:{};renderHistory();renderMachineSelect();resetDungeon();sync()}
+$('#accRegister').addEventListener('click',async()=>{const u=$('#accUser').value.trim().toLowerCase(),p=$('#accPass').value;
+ if(!/^[a-z0-9_]{3,20}$/.test(u))return accMsg('Tên tài khoản 3–20 ký tự: chữ không dấu, số hoặc _',true);if(p.length<4)return accMsg('Mật khẩu tối thiểu 4 ký tự.',true);
+ const acc=store.get('sfl_accounts',{});if(acc[u])return accMsg('Tên này đã có người dùng.',true);const salt=Math.random().toString(36).slice(2);acc[u]={salt,hash:await hashPw(p,salt)};store.set('sfl_accounts',acc);
+ user=u;localStorage.setItem('sfl_session',u);persist();$('#accPass').value='';renderAccount();accMsg('Đã tạo tài khoản và lưu tiến trình hiện tại.')});
+$('#accLogin').addEventListener('click',async()=>{const u=$('#accUser').value.trim().toLowerCase(),p=$('#accPass').value,rec=store.get('sfl_accounts',{})[u];
+ if(!rec||(await hashPw(p,rec.salt))!==rec.hash)return accMsg('Sai tên tài khoản hoặc mật khẩu.',true);
+ user=u;localStorage.setItem('sfl_session',u);$('#accPass').value='';applyData(loadData());renderAccount();accMsg('Đăng nhập thành công, đã tải xu và máy của bạn.')});
+$('#accLogout').addEventListener('click',()=>{persist();user='';localStorage.removeItem('sfl_session');applyData(loadData());renderAccount();accMsg('Đã đăng xuất.')});
+$('#accExport').addEventListener('click',()=>{persist();$('#saveCode').value=btoa(unescape(encodeURIComponent(JSON.stringify(store.get(dataKey(),{})))));accMsg('Hãy sao chép mã bên dưới để chuyển sang thiết bị khác.')});
+$('#accImport').addEventListener('click',()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob($('#saveCode').value.trim()))));if(typeof d.coins!=='number'||!Array.isArray(d.owned))throw 0;applyData(d);persist();accMsg('Đã nhập mã lưu thành công.')}catch(e){accMsg('Mã lưu không hợp lệ.',true)}});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Google Identity Services: requires the site's own OAuth Web Client ID.
+function initGoogle(){let id=localStorage.getItem('sfl_google_client_id')||'';$('#googleClientId').value=id;if(!id){$('#loginStatus').textContent='Chưa đăng nhập. Hãy thêm OAuth Client ID để bật Google Sign-In.';return;}if(!window.google?.accounts?.id){let sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.defer=true;sc.onload=()=>initGoogle();document.head.appendChild(sc);return;}google.accounts.id.initialize({client_id:id,callback:(response)=>{try{let payload=JSON.parse(atob(response.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));$('#loginStatus').textContent='Đã đăng nhập: '+(payload.name||payload.email||'Google account');localStorage.setItem('sfl_google_profile',JSON.stringify({name:payload.name,email:payload.email,picture:payload.picture}));}catch(e){$('#loginStatus').textContent='Không đọc được hồ sơ Google.';}}});$('#googleButton').innerHTML='';google.accounts.id.renderButton($('#googleButton'),{theme:'filled_black',size:'large',shape:'pill',text:'signin_with'});}
+$('#saveGoogleClient').addEventListener('click',()=>{let id=$('#googleClientId').value.trim();if(!id){$('#loginStatus').textContent='Bạn chưa nhập OAuth Client ID.';return;}localStorage.setItem('sfl_google_client_id',id);$('#loginStatus').textContent='Đã lưu Client ID. Đang tải Google Sign-In...';initGoogle();});
+function frame(now){let dt=Math.min(.05,Math.max(.001,(now-state.last)/1000));state.last=now;if(state.auto&&!state.exploded){state.load=Math.min(100,state.load+dt*13);if(state.load>=100)explode();else sync();}
+ if(!state.exploded&&state.load>55&&state.battery>0){state.batteryAcc+=dt*(state.load-50)*.012*eqBonus().drain;if(state.batteryAcc>=1){let d=Math.floor(state.batteryAcc);state.batteryAcc-=d;state.battery=Math.max(0,state.battery-d);sync();}}
+ if(state.tab!=='test'&&state.tab!=='home'){requestAnimationFrame(frame);return}let w=arena.clientWidth,h=arena.clientHeight;ctx.clearRect(0,0,w,h);parts.forEach(p=>{if(!p.active)return;p.vy+=420*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;let bx=w*.42,by=h*.38;if(Math.abs(p.x)>bx){p.x=Math.sign(p.x)*bx;p.vx*=-.55}if(Math.abs(p.y)>by){p.y=Math.sign(p.y)*by;p.vy*=-.4;p.vx*=.8}p.e.style.transform=`translate(calc(-50% + ${p.x}px),calc(-50% + ${p.y}px)) rotate(${p.r}deg)`;});requestAnimationFrame(frame);}
+makeControls();renderMachineSelect();resetDungeon();renderHistory();renderGachaInfo();renderAccount();renderEquip();renderEqOdds();sync();initGoogle();requestAnimationFrame(frame);
+})();
+</script>
+</body></html>
